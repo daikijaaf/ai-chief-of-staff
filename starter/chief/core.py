@@ -913,8 +913,19 @@ def import_records(register, records, extractor=None, now=None,
                    force_confirmation=False):
     """Exactly-once import: already-processed records are skipped via
     per-source hashes; the source watermark advances to the newest
-    timestamp seen. Returns measured counts."""
-    extractor = extractor or RuleExtractor()
+    timestamp seen. Returns measured counts.
+
+    Default extractor: hybrid (rules + LLM for missed/ambiguous)
+    when CHIEF_LLM_BASE_URL and CHIEF_LLM_MODEL are configured,
+    rule-only otherwise. Every ingestion path (CLI import, inbox,
+    webhook, watcher, Graph) funnels through here, so the default
+    applies everywhere; pass extractor= to override (tests, eval)."""
+    if extractor is None:
+        try:
+            from .adapters.llm import default_extractor
+            extractor = default_extractor()
+        except Exception:
+            extractor = RuleExtractor()
     now = now or utcnow()
     stats = {"records": 0, "skipped": 0, "extracted": 0, "added": 0,
              "merged": 0, "status_updates": 0, "needs_confirmation": 0,
@@ -1791,6 +1802,11 @@ def add_decision(register, title, why="", options="", premises="",
     # owner decision queue as a needs-confirmation question.
     item_id, _ = register.add_item(
         "decision", title, due=review_date, now=now, dedup=False,
+        # The decision item itself enters the owner queue when
+        # irreversible (benchmark regression: previously only the
+        # companion question was flagged, so the decision read as
+        # not needing confirmation).
+        needs_confirmation=(reversible is False),
         check_premises=False,
         meta={"why": why, "options": options, "premises": premises,
               "outcome": None, "confidence": "observed",

@@ -167,16 +167,20 @@ under test is software components, not a person. API spend: $0
 
 - Reasoning (premise deduction, 10 cases): 100%
 - Context/premise reading (3 cases): 100%
-- Extraction (500 held-out lines, rule extractor): precision
-  0.995, recall 0.458, F1 62.7%
+- Extraction (500 held-out lines): rule-only precision 0.995,
+  recall 0.458, F1 62.7%; hybrid (default when an LLM is
+  configured, rules first + LLM on 374 ambiguous lines, chunked
+  25) precision 0.831, recall 0.957, F1 88.9%. API about $0.07
+  estimated for the hybrid measurement
+  (`starter/eval/hybrid-extraction-results.json`).
 - Prediction (60 synthetic items scored before due dates):
   ranking AUC 1.000. Caveat: outcomes were generated from the
   same risk factors the predictor uses, so this verifies ranking
   plumbing, not foresight.
-- Social routing (4 synthetic scenarios): 75%. One irreversible
-  decision did not land in the owner queue as expected; routing
-  discipline, not empathy, is what this measures.
-- Mean proxy: 87.5%
+- Social routing (4 synthetic scenarios): 100% (was 75%; the
+  irreversible decision item itself now enters the owner queue,
+  regression-tested). Routing discipline, not empathy.
+- Mean proxy: 97.8% (was 87.5%)
 
 Limits: tiny case counts except extraction; synthetic labels;
 same-model caveat on extraction data; prediction design circular.

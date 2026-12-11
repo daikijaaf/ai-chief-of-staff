@@ -481,6 +481,20 @@ class PremiseGateAllPathsTest(unittest.TestCase):
         self.assertTrue(any("Owner decision required (irreversible)"
                             in q["title"] for q in queue))
 
+    def test_irreversible_decision_item_itself_in_owner_queue(self):
+        # Benchmark regression (social routing 75%): the decision
+        # item itself must be flagged, not only its companion
+        # question.
+        item_id = core.add_decision(
+            self.reg, "Sign 3-year vendor contract", now=T0,
+            reversible=False)
+        self.assertTrue(self.reg.get(item_id)["needs_confirmation"])
+        self.assertIn(item_id,
+                      [q["id"] for q in self.reg.decision_queue(now=T0)])
+        ok_id = core.add_decision(self.reg, "Reschedule internal sync",
+                                  now=T0, reversible=True)
+        self.assertFalse(self.reg.get(ok_id)["needs_confirmation"])
+
 
 class WeightedLabelLedgerTest(unittest.TestCase):
     def setUp(self):

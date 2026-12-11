@@ -1,4 +1,9 @@
-"""LLM extractor adapter (optional; rules remain the default).
+"""LLM extractor adapter (hybrid is the default when configured).
+
+Ingestion defaults to HybridExtractor whenever CHIEF_LLM_BASE_URL
+and CHIEF_LLM_MODEL are set; with no LLM configured it falls back
+to rule-only extraction, whose natural-phrasing recall is measured
+far lower (0.436-0.458 held-out vs hybrid 0.989 on the small set).
 
 Implements the Extractor interface against any OpenAI-compatible
 chat-completions endpoint configured by environment variables:
@@ -151,3 +156,17 @@ class HybridExtractor(Extractor):
                 seen.add(key)
                 merged.append(item)
         return merged
+
+
+def llm_configured(env=None):
+    env = os.environ if env is None else env
+    return bool(env.get("CHIEF_LLM_BASE_URL") and env.get("CHIEF_LLM_MODEL"))
+
+
+def default_extractor(env=None):
+    """Default ingestion extractor: hybrid when an LLM endpoint is
+    configured, rule-only otherwise (documented fallback, counted
+    in docs/13 as the low-recall path)."""
+    if llm_configured(env):
+        return HybridExtractor()
+    return RuleExtractor()

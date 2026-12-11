@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from chief import capability, core  # noqa: E402
-from chief.adapters.llm import HybridExtractor  # noqa: E402
+from chief.adapters.llm import HybridExtractor, default_extractor  # noqa: E402
 from chief.core import Extracted, FakeExtractor, Register, parse_dt  # noqa: E402
 
 T0 = parse_dt("2026-12-12")
@@ -41,6 +41,19 @@ class HybridExtractorTest(unittest.TestCase):
         kinds = [i.kind for i in items]
         self.assertEqual(kinds.count("action"), 1)
         self.assertIn("question", kinds)
+
+
+class DefaultExtractorTest(unittest.TestCase):
+    def test_hybrid_when_llm_configured(self):
+        ex = default_extractor({"CHIEF_LLM_BASE_URL": "http://x",
+                                "CHIEF_LLM_MODEL": "m"})
+        self.assertIsInstance(ex, HybridExtractor)
+
+    def test_rule_only_fallback_when_unconfigured(self):
+        from chief.core import RuleExtractor
+        self.assertIsInstance(default_extractor({}), RuleExtractor)
+        self.assertIsInstance(
+            default_extractor({"CHIEF_LLM_MODEL": "m"}), RuleExtractor)
 
 
 class CapabilityTest(unittest.TestCase):

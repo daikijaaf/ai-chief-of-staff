@@ -86,7 +86,7 @@ evidence-bound diagnosis scorecard, one-page board report).
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests   # 78 tests, stdlib only
+python3 -m unittest discover -s tests   # 81 tests, stdlib only
 ```
 
 ## What it deliberately does not do
@@ -126,10 +126,14 @@ CHIEF_GRAPH_TOKEN=... python3 -m chief graph-import --team <id> --channel <id>
 ```
 
 Graph setup (least-privilege read-only scopes) is documented in
-`chief/adapters/graph.py`; the LLM extractor
-(`CHIEF_LLM_BASE_URL/API_KEY/MODEL`, OpenAI-compatible) validates
-strict JSON and falls back to rules, counted, in
-`chief/adapters/llm.py`. Always-on deployment units (systemd,
+`chief/adapters/graph.py`. Ingestion defaults to the hybrid
+extractor (rules first, LLM only for missed/ambiguous records)
+whenever `CHIEF_LLM_BASE_URL` and `CHIEF_LLM_MODEL` are set
+(`CHIEF_LLM_API_KEY`, OpenAI-compatible, strict JSON validated,
+fallbacks counted, in `chief/adapters/llm.py`). With no LLM
+configured, ingestion is rule-only: that fallback is documented
+low-recall (0.436-0.458 natural held-out vs hybrid 0.957 on the
+500-line sample), so configure an LLM for real chat. Always-on deployment units (systemd,
 launchd, cron, Docker) are in [deploy/](deploy/README.md).
 
 ## Measured evaluation

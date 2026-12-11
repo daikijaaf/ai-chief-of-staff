@@ -11,10 +11,20 @@
   },
   "extraction": {
     "lines": 500,
-    "precision": 0.995,
-    "recall": 0.458,
-    "f1": 0.627,
-    "score_pct": 62.7
+    "precision": 0.831,
+    "recall": 0.957,
+    "f1": 0.889,
+    "score_pct": 88.9,
+    "rule_only": {
+      "precision": 0.995,
+      "recall": 0.458,
+      "f1": 0.627
+    },
+    "hybrid": {
+      "precision": 0.831,
+      "recall": 0.957,
+      "f1": 0.889
+    }
   },
   "prediction": {
     "items": 60,
@@ -24,9 +34,9 @@
   },
   "social_routing": {
     "cases": 4,
-    "correct": 3,
-    "score_pct": 75.0
+    "correct": 4,
+    "score_pct": 100.0
   },
-  "mean_proxy_pct": 87.5,
+  "mean_proxy_pct": 97.8,
   "note": "Proxy percentages on original synthetic tasks. Not IQ, not EQ, no normed population."
 }

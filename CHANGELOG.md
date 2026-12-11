@@ -3,6 +3,25 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.15.0
+
+- Benchmark weak points fixed. Social routing 75% -> 100%: an
+  irreversible decision item itself now enters the owner queue
+  (needs_confirmation on the decision, not only its companion
+  question), regression-tested.
+- Hybrid extraction is now the default ingestion path on every
+  route (CLI import, inbox, webhook, watcher, Graph) whenever
+  CHIEF_LLM_BASE_URL and CHIEF_LLM_MODEL are configured; rule-only
+  remains the documented fallback when no LLM is configured.
+- Hybrid measured on the benchmark's 500-line held-out sample:
+  precision 0.831 / recall 0.957 / F1 0.889 (rule-only 0.995 /
+  0.458 / 0.627). 374 ambiguous lines sent to the LLM in chunks
+  of 25; 6,781 input / 1,257 output tokens, about $0.07 estimated.
+  Same-model generation+labeling caveat unchanged; precision drop
+  is the cost of the recall gain.
+- External-style benchmark mean proxy 87.5% -> 97.8% (stored
+  hybrid measurement; benchmark itself stays deterministic).
+
 ## 1.14.0
 
 - Bulk labeled data under a $10 API cap: 9,829 new unique
