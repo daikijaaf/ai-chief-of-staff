@@ -14,7 +14,7 @@
     {
       "name": "hourly-triage",
       "cadence_hours": 1,
-      "action": "decision-queue"
+      "action": "hourly-triage"
     },
     {
       "name": "supervisor-review",

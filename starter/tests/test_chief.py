@@ -570,3 +570,80 @@ class WeightedLabelLedgerTest(unittest.TestCase):
             self.reg.add_label(9999, "x", now=T0)
         with self.assertRaises(ValueError):
             self.reg.add_label(self.item, "  ", now=T0)
+
+
+class EventLabelPredictTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.reg = Register(str(Path(self.tmp.name) / "test.db"))
+
+    def tearDown(self):
+        self.reg.close()
+        self.tmp.cleanup()
+
+    def test_every_movement_accumulates_as_event(self):
+        item, _ = self.reg.add_item("action", "Ship it", owner="a",
+                                    due="2026-01-20", source_ts=T0, now=T0)
+        self.reg.update_item(item, now=T0, blocker="waiting")
+        self.reg.add_label(item, "risk", weight=0.5, now=T0)
+        core.add_decision(self.reg, "Go", now=T0, reversible=True)
+        self.reg.close_item(item, now=T1)
+        types = [e["event_type"] for e in self.reg.list_events(limit=50)]
+        for expected in ("add", "update", "label-add", "decision"):
+            self.assertIn(expected, types)
+        item_events = self.reg.list_events(item_id=item)
+        self.assertTrue(item_events)
+        self.assertTrue(all(e["item_id"] == item for e in item_events))
+
+    def test_premise_rejection_is_an_event(self):
+        self.reg.add_premise("diet", "no pork", keywords="pork", now=T0)
+        with self.assertRaises(core.PremiseViolation):
+            self.reg.add_item("action", "Book pork dinner", now=T0)
+        events = self.reg.list_events(event_type="premise-violation")
+        self.assertEqual(len(events), 1)
+
+    def test_auto_label_derives_weighted_labels_idempotently(self):
+        item, _ = self.reg.add_item("question", "Decide?", due="2026-01-10",
+                                    source_ts=T0, now=T0)
+        added = core.auto_label(self.reg, now=T1)
+        labels = {a["label"] for a in added if a["item_id"] == item}
+        self.assertIn("overdue-risk", labels)
+        self.assertIn("decision-pending", labels)
+        assertions = [a for a in self.reg.label_assertions(item)
+                      if a["source"] == "auto"]
+        self.assertTrue(assertions)
+        self.assertTrue(all(a["source_trust"] < 1.0 for a in assertions))
+        # Second run within 24h does not flood the ledger.
+        self.assertEqual(core.auto_label(self.reg, now=T1), [])
+
+    def test_predict_scores_with_basis_and_suggestion(self):
+        risky, _ = self.reg.add_item("action", "Late and blocked",
+                                     due="2026-01-10", status="blocked",
+                                     source_ts=T0, now=T0)
+        calm, _ = self.reg.add_item("action", "Fine", owner="a",
+                                    due="2026-03-01", source_ts=T0, now=T0)
+        core.auto_label(self.reg, now=T1)
+        pred = core.predict_item(self.reg, risky, now=T1)
+        self.assertGreater(pred["risk_score"], 0.5)
+        self.assertIn("overdue", pred["basis"])
+        self.assertIn("heuristic", pred["model"])
+        ranked = core.predict_all(self.reg, now=T1)
+        self.assertEqual(ranked[0]["item_id"], risky)
+        self.assertLess(core.predict_item(self.reg, calm, now=T1)
+                        ["risk_score"], pred["risk_score"])
+
+    def test_hourly_triage_acts_on_predictions(self):
+        item, _ = self.reg.add_item("question", "Urgent decision",
+                                    due="2026-01-05", status="blocked",
+                                    source_ts=T0, now=T0)
+        result = core.run_job(
+            self.reg,
+            {"name": "hourly-triage", "cadence_hours": 1,
+             "action": "hourly-triage"}, now=T1)
+        self.assertEqual(result["status"], "ok")
+        self.assertIn("escalated", result["detail"])
+        labels = {a["label"] for a in self.reg.label_assertions(item)}
+        self.assertIn("predicted-high-risk", labels)
+        # The act itself accumulated as events for the next cycle.
+        self.assertTrue(self.reg.list_events(item_id=item,
+                                             event_type="label-add"))

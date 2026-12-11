@@ -3,6 +3,18 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.6.0
+
+- Accumulate -> label+weight -> predict -> act loop, end to end:
+  append-only event ledger (every audit movement is an event),
+  auto-labeling from events/item state (source=auto, trust below
+  human, idempotent within 24h), heuristic per-item risk prediction
+  with printed basis (hand-set weights, explicitly not a trained
+  model), and hourly triage consuming predictions (high-risk
+  escalation label + risk-ranked report), writing new events.
+  CLI: event-list, auto-label, predict.
+- Starter tests: 63.
+
 ## 1.5.0
 
 - Weighted label ledger: labels are append-only weighted assertions

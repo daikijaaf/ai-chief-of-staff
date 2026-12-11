@@ -100,6 +100,11 @@ CREATE TABLE IF NOT EXISTS labels(
   source_trust REAL NOT NULL DEFAULT 1.0,
   invalidates INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS labels_item ON labels(item_id, label);
+CREATE TABLE IF NOT EXISTS events(
+  id INTEGER PRIMARY KEY, ts TEXT NOT NULL, event_type TEXT NOT NULL,
+  item_id INTEGER, detail TEXT, meta TEXT NOT NULL DEFAULT '{}');
+CREATE INDEX IF NOT EXISTS events_item ON events(item_id, id);
+CREATE INDEX IF NOT EXISTS events_type ON events(event_type, id);
 """
 
 
@@ -152,11 +157,43 @@ class Register:
         """reversible: True/False when the action's reversibility is known,
         None when unclassified. Proxy decisions must classify; an
         unclassified audit entry is a gap, not a default."""
+        ts = fmt_dt(now or utcnow())
         self.conn.execute(
             "INSERT INTO audit(ts,action,detail,reversible) VALUES(?,?,?,?)",
-            (fmt_dt(now or utcnow()), action, detail,
+            (ts, action, detail,
              None if reversible is None else int(bool(reversible))))
+        # Event ledger: every movement that reaches the audit log is
+        # also an append-only event, the raw accumulation layer that
+        # auto-labeling and prediction read. Item id is parsed from
+        # the detail when present; unparsed events still accumulate.
+        m = re.search(r"(?:item #?|#|action |decision |question |risk |"
+                      r"commitment |watchlist |gap )(\d+)", detail or "")
+        self.conn.execute(
+            "INSERT INTO events(ts,event_type,item_id,detail,meta) "
+            "VALUES(?,?,?,?,?)",
+            (ts, action, int(m.group(1)) if m else None, detail,
+             json.dumps({"reversible": reversible})))
         self._commit()
+
+    def record_event(self, event_type, item_id=None, detail="",
+                     meta=None, now=None):
+        """Append one event explicitly (paths that do not audit)."""
+        cur = self.conn.execute(
+            "INSERT INTO events(ts,event_type,item_id,detail,meta) "
+            "VALUES(?,?,?,?,?)",
+            (fmt_dt(now or utcnow()), event_type, item_id, detail,
+             json.dumps(meta or {})))
+        self._commit()
+        return cur.lastrowid
+
+    def list_events(self, item_id=None, event_type=None, limit=100):
+        sql, args = "SELECT * FROM events WHERE 1=1", []
+        if item_id is not None:
+            sql += " AND item_id=?"; args.append(item_id)
+        if event_type:
+            sql += " AND event_type=?"; args.append(event_type)
+        sql += " ORDER BY id DESC LIMIT ?"; args.append(int(limit))
+        return [dict(r) for r in self.conn.execute(sql, args)]
 
     def add_item(self, kind, title, owner=None, due=None, deliverable=None,
                  definition_of_done=None, status="open", blocker=None,
@@ -750,12 +787,150 @@ def import_records(register, records, extractor=None, now=None,
     return stats
 
 
+# ------------------------------------------------- accumulate/label/predict
+# The loop: every movement accumulates as an event; events and item
+# state derive weighted auto-labels (source=auto, trust below human);
+# a deterministic heuristic over label vectors + event history predicts
+# per-item risk; hourly triage acts on predictions (escalation labels +
+# ranked report), which writes new events. Honest label: this is a
+# heuristic baseline with hand-set weights, NOT a trained model. It
+# exists so the accumulation substrate is exercised end to end and a
+# learned model later has labeled history to train on.
+AUTO_LABEL_TRUST = 0.5
+HIGH_RISK_THRESHOLD = 0.7
+
+
+def _recent_auto_label(register, item_id, label, now, hours=24):
+    row = register.conn.execute(
+        "SELECT MAX(created_at) FROM labels WHERE item_id=? AND label=? "
+        "AND source='auto' AND invalidates=0", (item_id, label)).fetchone()
+    last = parse_dt(row[0]) if row else None
+    return last is not None and now - last < timedelta(hours=hours)
+
+
+def auto_label(register, now=None):
+    """Derive weighted label assertions from events + item state.
+
+    Rules (inspectable, deliberately simple): overdue or due within
+    2 days -> overdue-risk; question/needs-confirmation/blocked ->
+    decision-pending; premise-violation events naming the item ->
+    premise-violation; no update in 7+ days -> stale-risk. Source is
+    'auto' with trust AUTO_LABEL_TRUST, below human assertions, so a
+    human label outweighs a derived one. Idempotent within 24h per
+    (item,label) so hourly runs do not flood the ledger."""
+    now = now or utcnow()
+    added = []
+    for item in register.list_items():
+        if item["status"] not in OPEN_STATUSES:
+            continue
+        due = parse_dt(item["due"])
+        updated = parse_dt(item["updated_at"])
+        derived = []
+        if due is not None and due < now:
+            derived.append(("overdue-risk", 0.95))
+        elif due is not None and due - now <= timedelta(days=2):
+            derived.append(("overdue-risk", 0.7))
+        if (item["kind"] == "question" or item["needs_confirmation"]
+                or item["status"] == "blocked"):
+            derived.append(("decision-pending", 0.8))
+        if updated is not None and now - updated >= timedelta(days=7):
+            derived.append(("stale-risk", 0.75))
+        violations = register.conn.execute(
+            "SELECT COUNT(*) FROM events WHERE event_type='premise-violation' "
+            "AND item_id=?", (item["id"],)).fetchone()[0]
+        if violations:
+            derived.append(("premise-violation", 0.9))
+        for label, weight in derived:
+            if _recent_auto_label(register, item["id"], label, now):
+                continue
+            register.add_label(item["id"], label, weight=weight,
+                               source="auto", source_trust=AUTO_LABEL_TRUST,
+                               now=now)
+            added.append({"item_id": item["id"], "label": label,
+                          "weight": weight})
+    return added
+
+
+def predict_item(register, item_id, now=None):
+    """Heuristic risk prediction for one item, with its basis.
+
+    Score 0..1 = weighted sum of inspectable features (due pressure,
+    staleness, blocked, needs-confirmation, missing owner/due, label
+    shares, event inactivity). Weights are hand-set constants below,
+    not learned parameters; the output says so. The point is a
+    ranked, explainable baseline over accumulated data, and a labeled
+    history (events + outcomes) that a real model can later train on."""
+    now = now or utcnow()
+    item = register.get(item_id)
+    if item is None:
+        raise ValueError(f"no item #{item_id}")
+    due = parse_dt(item["due"])
+    updated = parse_dt(item["updated_at"])
+    created = parse_dt(item["created_at"])
+    vector = register.label_vector(item_id, now=now)
+    events = register.list_events(item_id=item_id, limit=1000)
+    features = {}
+    if due is None:
+        features["missing_due"] = 0.10
+    elif due < now:
+        features["overdue"] = min(0.40, 0.25 + (now - due).days * 0.02)
+    elif due - now <= timedelta(days=2):
+        features["due_soon"] = 0.20
+    stale_days = (now - updated).days if updated else 0
+    if stale_days >= 7:
+        features["stale"] = min(0.25, 0.10 + stale_days * 0.01)
+    if item["status"] == "blocked":
+        features["blocked"] = 0.20
+    if item["needs_confirmation"]:
+        features["needs_confirmation"] = 0.10
+    if not item["owner"]:
+        features["missing_owner"] = 0.10
+    for label in ("overdue-risk", "stale-risk", "decision-pending",
+                  "premise-violation"):
+        if vector.get(label):
+            features[f"label:{label}"] = round(0.15 * vector[label], 4)
+    if not events:
+        features["no_events"] = 0.05
+    score = round(min(1.0, sum(features.values())), 4)
+    if item["status"] not in OPEN_STATUSES:
+        score = 0.0
+        suggestion = "closed: no action"
+    elif score >= HIGH_RISK_THRESHOLD:
+        suggestion = "escalate: surface to owner / decision queue now"
+    elif "overdue" in features or "due_soon" in features:
+        suggestion = "chase owner before due date"
+    elif "blocked" in features:
+        suggestion = "unblock or reassign"
+    elif "needs_confirmation" in features or "missing_owner" in features \
+            or "missing_due" in features:
+        suggestion = "complete owner/due/confirmation fields"
+    elif "stale" in features:
+        suggestion = "ping for status update"
+    else:
+        suggestion = "monitor"
+    return {"item_id": item_id, "title": item["title"],
+            "risk_score": score, "basis": features,
+            "label_vector": vector, "event_count": len(events),
+            "age_days": (now - created).days if created else None,
+            "next_action": suggestion,
+            "model": "heuristic baseline (hand-set weights, not trained)"}
+
+
+def predict_all(register, now=None, limit=20):
+    """Ranked predictions for open items, highest risk first."""
+    now = now or utcnow()
+    preds = [predict_item(register, i["id"], now=now)
+             for i in register.list_items()
+             if i["status"] in OPEN_STATUSES]
+    return sorted(preds, key=lambda x: -x["risk_score"])[:limit]
+
+
 # ------------------------------------------------------------------ scheduler
 DEFAULT_SCHEDULE = {
     "jobs": [
         {"name": "chat-check", "cadence_hours": 0.25, "action": "stale-report", "max_checks_per_task": 3},
         {"name": "directive-inbox", "cadence_hours": 0.25, "action": "directive-inbox"},
-        {"name": "hourly-triage", "cadence_hours": 1, "action": "decision-queue"},
+        {"name": "hourly-triage", "cadence_hours": 1, "action": "hourly-triage"},
         {"name": "supervisor-review", "cadence_hours": 6, "action": "supervisor-review"},
         {"name": "daily-triage", "cadence_hours": 24, "action": "decision-queue"},
         {"name": "weekly-pmo-review", "cadence_hours": 168, "action": "stale-report"},
@@ -802,6 +977,34 @@ def run_job(register, job, out_dir=None, now=None, inbox_dir=None):
             if unmeasured:
                 body += (f"\nUNMEASURED: {unmeasured} open items lack due/source_ts; "
                          "stale/blocked counts do not cover them.")
+        elif action == "hourly-triage":
+            # Autonomous use of predictions: derive auto-labels from
+            # accumulated events, predict risk, escalate high-risk
+            # items with a label assertion (a new event), and rank
+            # the report by predicted risk instead of age alone.
+            labeled = auto_label(register, now=now)
+            preds = predict_all(register, now=now)
+            escalated = []
+            for pred in preds:
+                if pred["risk_score"] >= HIGH_RISK_THRESHOLD and not \
+                        _recent_auto_label(register, pred["item_id"],
+                                           "predicted-high-risk", now):
+                    register.add_label(
+                        pred["item_id"], "predicted-high-risk",
+                        weight=pred["risk_score"], source="auto",
+                        source_trust=AUTO_LABEL_TRUST, now=now)
+                    escalated.append(pred["item_id"])
+            detail = (f"{len(labeled)} auto-labels, "
+                      f"{len(escalated)} escalated high-risk, "
+                      f"top risk {preds[0]['risk_score'] if preds else 0}")
+            body = "\n".join(
+                f"- risk {p['risk_score']:.2f} #{p['item_id']} {p['title']} "
+                f"-> {p['next_action']} (basis: "
+                f"{', '.join(p['basis']) or 'none'})" for p in preds) \
+                or "No open items."
+            body += ("\nModel: heuristic baseline (hand-set weights, "
+                     "not trained); scores rank attention, they do not "
+                     "decide.")
         elif action == "decision-queue":
             queue = register.decision_queue(now=now)
             detail = f"{len(queue)} decisions waiting"

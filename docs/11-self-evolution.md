@@ -277,3 +277,32 @@ labels table with `label-add` (including `--invalidate`),
 `label-state`, and `label-vector`, decay, and cosine similarity,
 with tests for append-only history, invalidation, decay, and
 distribution sums.
+
+## Accumulate everything, label, predict, act
+
+The full loop, now exercised end to end in the starter:
+
+1. **Accumulate.** Every movement that reaches the audit log (add,
+   update, close, decision, label, premise rejection, job run) is
+   also an append-only event in the event ledger. Nothing the system
+   does is outside the data it learns from.
+2. **Label with weights.** Auto-labeling derives weighted assertions
+   from events and item state (overdue-risk, decision-pending,
+   stale-risk, premise-violation) into the label ledger, source
+   `auto`, trust below human assertions, idempotent within a day so
+   hourly cycles do not flood the ledger.
+3. **Predict.** A deterministic heuristic over label vectors and
+   event history scores per-item risk with its basis printed
+   (features used, weights hand-set). It is labeled what it is: a
+   heuristic baseline, not a trained model. Its job is ranked,
+   explainable attention today and a labeled history tomorrow.
+4. **Act autonomously.** Hourly triage consumes predictions:
+   high-risk items are escalated with a `predicted-high-risk` label
+   assertion and the report ranks by predicted risk. Acting writes
+   new events, so the next cycle starts from richer data.
+
+The honest boundary: no model is trained yet, prediction weights are
+constants a human chose, and prediction quality is unmeasured until
+outcomes accumulate against scores. What exists is the substrate
+where learning can compound: events, weighted labels, outcomes, and
+a loop that already closes.
