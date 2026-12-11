@@ -104,3 +104,55 @@ Limits: mentions are not items; ground truth covers 17% of items;
 precision/recall are circular (overdue is an input feature) and
 verify plumbing/ranking only. Real predictive validation needs
 snapshots taken before due dates, accumulating from now.
+
+## Anonymized aggregate sync (2026-12-12 02:46 JST)
+
+Aggregates synced from the private pilot register. Counts and rates
+only: no names, titles, content, or identifiers. This section is
+refreshed as the pilot accumulates; raw data never leaves the
+owner's machine.
+
+Items: 82 total, 81 open, 1 done.
+- By kind (open): question 43, action 28, gap 6, decision 2, risk 2.
+  Done: question 1.
+- Needs confirmation: 45 of 82.
+- Known overdue (open, due before today): 6.
+
+Missing-field rates (of 82):
+- due date missing: 68 (82.9%)
+- source timestamp missing: 66 (80.5%)
+- definition of done missing: 79 (96.3%)
+- blocker missing: 2 (2.4%)
+- owner missing: 1 (1.2%)
+
+Labels (weighted assertions): 59 total, all source=auto, 0
+invalidations.
+- decision-pending: 44 assertions, mean weight 0.800
+- overdue-risk: 9 assertions, mean weight 0.867
+- predicted-high-risk: 6 assertions, mean weight 0.632
+
+Events: 65 total (label-add 59, job 5, inbox 1).
+Audit entries: 244 (add 82, update 77, label-add 59, job 16,
+inbox 4, unmeasured-source 2, correction 2, vision 1,
+decision-outcome 1). Reversible flag: 59 true, 185 unset, 0 false.
+Job runs recorded: 16. Conflicts: 0. Premises recorded: 0.
+
+Decision proxy: 2 decision items in the register plus 1
+decision-outcome audit entry (3 proxy decisions recorded in total);
+owner overturns: 0 known.
+Supervisor corrections: 5 logged, 5 applied.
+
+Prediction weights: the pilot register has no learned weight table
+yet, so prediction still runs on the initial heuristic weights
+(overdue 0.40, stale 0.25, due_soon 0.20, blocked 0.20,
+label contributions 0.15 each, missing_due 0.10,
+needs_confirmation 0.10, missing_owner 0.10, no_events 0.05).
+The one weight change learned from data so far is the escalation
+threshold: 0.7 -> 0.5 (see two-month backtest above). Online
+weight updates exist in the starter (v1.12.0) but have not yet
+moved pilot weights; with 6 known positives and 82.9% missing due
+dates, small movement is the designed behavior, not a failure.
+
+Limits unchanged: day-one pilot, small N, ground truth covers
+17.1% of items (due date present), extraction precision/recall on
+real chat NOT measured.
