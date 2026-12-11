@@ -3,6 +3,17 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.10.0
+
+- Labeled-data audit (local only, no API): 481 external lines were
+  72% English, Japanese negatives only 7, and one line overlapped
+  tuning/held-out (removed; held-out 209). Generic natural-form
+  patterns from tuning misses: tuning recall 0.690 -> 0.815,
+  held-out recall 0.428 -> 0.682, precision 1.000 both. Added a
+  70-line balanced Japanese template supplement (1.000/1.000, easy
+  by construction). Internal 185-line set: precision 0.981,
+  recall 0.993.
+
 ## 1.9.0
 
 - Data/labeling scale pipeline prototype (starter/eval/scale_pipeline.py):

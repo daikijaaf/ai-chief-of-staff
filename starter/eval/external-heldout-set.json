@@ -316,10 +316,6 @@
   "kind": "decision"
  },
  {
-  "line": "予算の承認はいつ下りますか？",
-  "kind": "question"
- },
- {
   "line": "Talent shortage in this market is a real concern.",
   "kind": "risk"
  },

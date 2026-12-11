@@ -1,0 +1,282 @@
+[
+ {
+  "line": "予算案を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "予算案を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "予算案はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "予算案の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに予算案を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "予算案の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は予算案の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "採用計画を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "採用計画を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "採用計画はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "採用計画の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに採用計画を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "採用計画の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は採用計画の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "出荷日程を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "出荷日程を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "出荷日程はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "出荷日程の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに出荷日程を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "出荷日程の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は出荷日程の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "契約書を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "契約書を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "契約書はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "契約書の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに契約書を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "契約書の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は契約書の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "価格表を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "価格表を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "価格表はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "価格表の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに価格表を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "価格表の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は価格表の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "会議資料を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "会議資料を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "会議資料はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "会議資料の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに会議資料を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "会議資料の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は会議資料の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "在庫を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "在庫を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "在庫はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "在庫の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに在庫を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "在庫の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は在庫の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "請求書を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "請求書を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "請求書はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "請求書の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに請求書を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "請求書の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は請求書の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "研修を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "研修を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "研修はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "研修の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに研修を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "研修の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は研修の話で盛り上がりました。",
+  "kind": null
+ },
+ {
+  "line": "移行計画を確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "移行計画を採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "移行計画はいつ確定しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "移行計画の遅延が全体に影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに移行計画を送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "移行計画の推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "今日は移行計画の話で盛り上がりました。",
+  "kind": null
+ }
+]

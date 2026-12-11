@@ -12,8 +12,8 @@ no names, no message content, no company data.
 - Supervisor corrections applied: 5
 - Overdue items made visible by backfill: 6
 - Extraction precision/recall on real chat: NOT measured.
-  (Generated natural-phrasing sets: precision 1.000, recall 0.428
-  held-out; see docs/13. LLM blind labeling agreed 210/210 with
+  (Generated natural-phrasing sets: precision 1.000, recall 0.682
+  held-out (209 lines after dedup audit); see docs/13. LLM blind labeling agreed 210/210 with
   generator labels, same-model caveat.)
 
 What this proves: the loop runs in a real operation and corrections

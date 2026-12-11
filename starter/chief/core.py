@@ -674,6 +674,19 @@ _PATTERNS = [
     ("risk", re.compile(r"^(.*\bmight face\b.+)$", re.I)),
     ("watchlist", re.compile(r"^(watch the\b.+)$", re.I)),
     ("question", re.compile(r"^(.+ですか[？?])$")),
+    # Audit 2026-12-12: generic natural forms from tuning-set misses.
+    ("decision", re.compile(r"^(.*(?:決定しました|決めました|ことにしました|最終決定|採用します|優先することに).+)$")),
+    ("commitment", re.compile(r"^(.*(?:責任を持って|約束通り|絶対に間に合わせ|約束します|までに.*(?:送ります|提出します|完了させます|対応します)).*)$")),
+    ("risk", re.compile(r"^(.*(?:恐れがあります|可能性があります|圧迫する|止まります).+)$")),
+    ("watchlist", re.compile(r"^(.*(?:監視しましょう|注視しましょう|注視しておきましょう|監視しておきましょう).*)$")),
+    ("decision", re.compile(r"^(.*\b(?:settled on|consensus|was chosen|we chose|we've selected|we have selected|proceeding with)\b.+)$", re.I)),
+    ("commitment", re.compile(r"^(.*\b(?:you have my word|consider it done|i pledge|you'll have .+ by)\b.+)$", re.I)),
+    ("risk", re.compile(r"^(.*\b(?:could|might|may)\s+(?:face|impact|push|delay|break|fail|lose|miss)\b.+)$", re.I)),
+    ("watchlist", re.compile(r"^(.*\b(?:let'?s (?:track|watch)|watch list|track the)\b.+)$", re.I)),
+    ("action", re.compile(r"^(please\s+\w+.+)$", re.I)),
+    ("action", re.compile(r"^([A-Z][a-z]+,\s+(?:send|review|book|run|verify|check|loop in|prepare|approve|coordinate)\b.+)$")),
+    ("question", re.compile(r"^(.*\bany (?:updates?|concerns?|blockers?)\b.*\?)$", re.I)),
+    ("question", re.compile(r"^([A-Z][a-z]+,\s+(?:do we|any update|is there|are we)\b.+\?)$")),
 ]
 
 

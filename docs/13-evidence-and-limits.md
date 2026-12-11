@@ -44,7 +44,7 @@ precision on real chat.
 ### Extraction evaluation and pilot simulation (synthetic, labeled)
 
 `starter/eval/extraction_eval.py`: 185 labeled synthetic lines.
-After the 2026-12-12 pattern expansion it scores precision 0.987 /
+After the 2026-12-12 pattern expansion it scores precision 0.981 /
 recall 0.993 and is no longer the hard test.
 
 `starter/eval/external_eval.py` (2026-12-12, external LLM-generated
@@ -55,6 +55,14 @@ natural phrasing the rule extractor's recall was 0.034 (precision
 English/Japanese patterns, tuned on a 271-line set: precision
 1.000 / recall 0.690 there, and precision 1.000 / recall 0.428 on
 a 210-line held-out set generated afterward with different topics.
+Audit (2026-12-12, local only): 481 external lines were 72% English;
+Japanese negatives were only 7 lines; one line overlapped tuning and
+held-out (removed, held-out now 209). Generic natural-form patterns
+added from tuning misses raised tuning recall to 0.815 and held-out
+recall to 0.682 at precision 1.000 on both. A 70-line Japanese
+template supplement (balanced kinds incl. negatives) scores 1.000 /
+1.000, but template lines are easy by construction and prove
+coverage of those forms only, not field accuracy.
 The tuning/held-out gap is the generalization estimate. An LLM
 classifier blind-labeling the held-out set agreed with the
 generator labels 210/210, but the same model generated and
