@@ -216,3 +216,17 @@ records evidence-backed praise and corrections. The actor applies the
 same move before proxy decisions: state the advice as if the case
 belonged to someone else, then decide. Neither agent lowers the bar
 out of sympathy for context.
+
+## Premise ledger and bulk-intake rule
+
+Two pilot findings became standing rules. First, a premise ledger:
+facts about people and cases that proposals must not violate (dietary
+limits, standing stops, settled decisions) are written once and
+checked before any proposal is presented; a dropped premise is a
+correction, not bad luck. Second, bulk intake: unopened or unverified
+items enter the register only with source, owner, and blocker stated,
+marked unverified, and ranked with a stated basis; flooding the
+decision queue with unranked, possibly duplicate items is a failure
+mode, not thoroughness. The supervisor keeps a self-diagnosis log the
+principal can pull at any time, including confidence estimates that
+move only on evidence.
