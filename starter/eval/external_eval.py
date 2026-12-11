@@ -19,6 +19,11 @@ the held-out set agreed with generator labels 210/210, but the same
 model generated and labeled, so that is agreement, not field
 accuracy. Real-chat accuracy remains unmeasured.
 
+Bulk expansion 2026-12-12 ($10 cap, est. $7.55): +9,829 unique
+lines; tuning 7,210 / held-out 3,099. Rules: 0.989/0.411 tuning,
+0.990/0.436 held-out (precision/recall) after generic patterns
+from tuning misses; before them 0.997/0.244 and 0.997/0.256.
+
 Run: python3 eval/external_eval.py
 """
 import json

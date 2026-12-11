@@ -778,6 +778,23 @@ _PATTERNS = [
     ("watchlist", re.compile(r"^(.*(?:vigilemos|sigamos|mantengamos un ojo).+)$", re.I)),
     ("action", re.compile(r"^(.*(?:por favor|¿puedes).+)$", re.I)),
     ("question", re.compile(r"^(¿(?:cuándo|sabemos|qué).+\?)$", re.I)),
+    # Bulk labeled set 2026-12-12 (9,829 lines, tuning split only):
+    # question forms without "?", gerund watchlist, approval decisions.
+    ("action", re.compile(r"^((?:can|could)\s+(?:someone|somebody|you|we get|anyone)\b.+)$", re.I)),
+    ("question", re.compile(r"^((?:should|shall|can|could|do|does|did|is|are|was|were|has|have|will|would)\s+(?:we|i|you|anyone|someone|it|there|the|this|that)\b.+)$", re.I)),
+    ("question", re.compile(r"^((?:what|who|when|where|why|how|which|whose)\b.+)$", re.I)),
+    ("watchlist", re.compile(r"^((?:keep\s+)?(?:monitoring|watching|tracking)\b.+)$", re.I)),
+    ("watchlist", re.compile(r"^(.*\b(?:need to watch|keep watch on|watch closely|monitor closely)\b.+)$", re.I)),
+    ("decision", re.compile(r"^(.*\b(?:approved|approval granted|signed off on|greenlit|finalized|agreed to|decided to|chosen|selected|adopted|confirmed that we|locked in)\b.+)$", re.I)),
+    ("risk", re.compile(r"^(if\b.+\b(?:will|would|could|may|might)\b.+)$", re.I)),
+    ("risk", re.compile(r"^(.*\b(?:at risk|risky|concern is|worry is|afraid that|danger of|threat of)\b.+)$", re.I)),
+    ("action", re.compile(r"^(@[\w-]+\s+(?:please\s+)?[a-z]+\b.+)$", re.I)),
+    ("action", re.compile(r"^([A-Z][a-z]+,\s+(?:send|review|check|prepare|update|create|finalize|compile|verify|confirm|book|run|draft|share|add|fix|pull|push|test|deploy|schedule|call|email|write|build|close|open|submit|approve|coordinate|handle|own|lead|deliver|investigate|follow|look|take|make|get|set|put|move|remove|delete|change|finish|start|stop|bring|give|show|tell|ask|ping|loop|sign|process|upload|download|print|order|pay|cancel|reschedule|arrange|organize|collect|gather|analyze|report|document|record|track|monitor|watch)\b.+)$", re.I)),
+    ("commitment", re.compile(r"^(i\s+(?:can handle|will handle|got this|am on it|'ve got|have got)\b.+)$", re.I)),
+    ("commitment", re.compile(r"^((?:私|僕|俺)が.+します[。]?)$")),
+    ("question", re.compile(r"^(.+(?:でしょうか|ですか|ますか|ないですか)[？?]?)$")),
+    ("watchlist", re.compile(r"^(.*(?:様子を見|推移を見|動向を追|チェックしてお|確認を続け).+)$")),
+    ("risk", re.compile(r"^(.*(?:遅れる恐れ|遅延の可能性|間に合わない|不足する見込み|懸念され).+)$")),
 ]
 
 

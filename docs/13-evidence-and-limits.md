@@ -164,3 +164,14 @@ judgment is NOT measured here; same-model actor/supervisor errors may
 correlate. The supervisor job, self-diagnosis log, and premise gate
 are implemented in the starter; the framing's effect is design.
 Pilot aggregates: [../PILOT-METRICS.md](../PILOT-METRICS.md).
+
+Bulk labeled set (2026-12-12, $10 API cap): 9,829 new unique
+LLM-generated/labeled natural lines (EN/JA, 16 topics, markers
+banned; 393 duplicates removed; usage 6,997 input / 300,581 output
+tokens, est. about $7.55). Tuning 7,210 lines, held-out 3,099.
+Rules before new patterns: tuning precision 0.997 / recall 0.244,
+held-out 0.997 / 0.256, far below the 209-line held-out recall of
+0.682: small-set recall overstated rule coverage at volume. After
+generic patterns tuned on tuning misses only: 0.989 / 0.411 tuning,
+0.990 / 0.436 held-out. Conclusion strengthened: rules are a
+high-precision first pass, not a natural-language extractor.

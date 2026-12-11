@@ -3,6 +3,25 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.14.0
+
+- Bulk labeled data under a $10 API cap: 9,829 new unique
+  LLM-generated/labeled natural chat lines (EN/JA, 16 topic areas,
+  markers banned), deduped against the existing set (393 duplicates
+  removed). Tuning set 271 -> 7,210 lines, held-out 209 -> 3,099.
+  API usage 6,997 input / 300,581 output tokens, estimated about
+  $7.55 at list prices (not a billing record), inside the cap.
+- Rule extractor on the enlarged sets before pattern changes:
+  tuning precision 0.997 / recall 0.244, held-out 0.997 / 0.256.
+  The earlier small-set recall (0.682 held-out) did not survive
+  scale: natural phrasing at volume is much harder for rules.
+- Cheap generic patterns from tuning misses only (question forms
+  without "?", can/could-someone actions, gerund watchlist,
+  approval decisions, if-then risks): tuning 0.989 / 0.411,
+  held-out 0.990 / 0.436. Rules alone still miss most natural
+  phrasing; hybrid/LLM extraction remains the closing mechanism.
+  Same-model generation+labeling caveat unchanged.
+
 ## 1.13.0
 
 - Capability sprint aimed at the measured gaps (extraction recall
