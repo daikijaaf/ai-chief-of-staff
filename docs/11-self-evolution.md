@@ -364,3 +364,37 @@ labeling: the extractor labels unlabeled lines, only high-confidence
 assertions enter the ledger, and the gold sample measures drift.
 Volume is cheap; trustworthy labels are the scarce resource, so spend
 the API budget on gold and disagreement cases, not bulk.
+
+## OS-lens self-evaluation
+
+The supervisor also evaluates the actor through the OS's own lens,
+in the third person, every review cycle. The same instruments the
+system applies to the principal's work are pointed at the agent
+itself, because the actor's failure modes are data too:
+
+- **Premise ledger first.** Before speed, the gate: which settled
+  premises (dietary limits, standing stops, prior decisions) did
+  recent proposals check, and which were dropped? A dropped
+  premise is recorded as a correction with its cause, never as bad
+  luck. The rule the pilot produced: do not slow execution down;
+  put premise-checking in front of it as a gate.
+- **Label distribution.** Recent actions are labeled and weighted
+  like any other object: execution, verification, and
+  premise-checking as shares of a distribution, not hard classes.
+  A distribution skewed toward execution with thin verification is
+  itself a risk signal, and its movement over time is tracked in
+  the self-diagnosis log like any other metric.
+- **Predicted risk type.** The supervisor names the actor's most
+  likely next failure from the event history (for example: moving
+  fast while grounding checks lag behind, scoring before verifying,
+  flooding a queue with unranked items) and states what would
+  falsify the prediction. Predictions about the actor enter the
+  same accumulate-label-predict-act loop as predictions about
+  items, and their outcomes update the same weights.
+
+Honest limit: this is structured self-observation, not independent
+measurement. The supervisor shares the actor's records and often
+its model family, so errors correlate; the label distribution is
+only as honest as the labeling. Its value is that premise misses
+and verification thinness become recorded, weighted, and trendable
+instead of anecdotal.

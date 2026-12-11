@@ -3,6 +3,14 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.12.2
+
+- OS-lens self-evaluation incorporated into docs/11 as part of the
+  evolution loop: premise gate first, label distribution across
+  execution / verification / premise-checking, predicted risk type
+  for the actor itself, with correlated-error limits stated.
+  Documentation only; no code change. Starter tests: 66.
+
 ## 1.12.1
 
 - Consistency pass: README title aligned to repository name;
