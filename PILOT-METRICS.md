@@ -105,7 +105,7 @@ precision/recall are circular (overdue is an input feature) and
 verify plumbing/ranking only. Real predictive validation needs
 snapshots taken before due dates, accumulating from now.
 
-## Anonymized aggregate sync (2026-12-12 02:46 JST)
+## Anonymized aggregate sync (2026-12-12 03:33 JST)
 
 Aggregates synced from the private pilot register. Counts and rates
 only: no names, titles, content, or identifiers. This section is
@@ -125,17 +125,16 @@ Missing-field rates (of 82):
 - blocker missing: 2 (2.4%)
 - owner missing: 1 (1.2%)
 
-Labels (weighted assertions): 59 total, all source=auto, 0
+Labels (weighted assertions): 60 total, all source=auto, 0
 invalidations.
 - decision-pending: 44 assertions, mean weight 0.800
 - overdue-risk: 9 assertions, mean weight 0.867
-- predicted-high-risk: 6 assertions, mean weight 0.632
+- predicted-high-risk: 7 assertions, mean weight 0.625
 
-Events: 65 total (label-add 59, job 5, inbox 1).
-Audit entries: 244 (add 82, update 77, label-add 59, job 16,
-inbox 4, unmeasured-source 2, correction 2, vision 1,
-decision-outcome 1). Reversible flag: 59 true, 185 unset, 0 false.
-Job runs recorded: 16. Conflicts: 0. Premises recorded: 0.
+Events: 72 total (label-add 60, job 9, inbox 2, weights-update 1).
+Audit entries: 251 (add 82, update 77, label-add 60, job 20,
+inbox 5, unmeasured-source 2, correction 2, vision 1,
+decision-outcome 1, supervisor-fix 1). Job runs recorded: 20. Conflicts: 0. Premises recorded: 0.
 
 Decision proxy: 2 decision items in the register plus 1
 decision-outcome audit entry (3 proxy decisions recorded in total);
