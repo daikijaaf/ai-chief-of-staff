@@ -1,0 +1,36 @@
+{
+  "kind": "generation",
+  "datetime": "2026-12-06T07:04:41+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 536,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 82,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 8,
+  "split": "tuning",
+  "question": "Why must BM25 and cosine scores be put on one scale before hybrid search combines them?",
+  "context_chunk_ids": [
+    "05-hybrid-search#0",
+    "05-hybrid-search#1",
+    "04-bm25-and-keyword-search#0",
+    "06-reranking#1",
+    "05-hybrid-search#2"
+  ],
+  "input": "Answer the question using only the sources listed below.\n\nQuestion: Why must BM25 and cosine scores be put on one scale before hybrid search combines them?\n\nSources:\n[05-hybrid-search#0] Combining Keyword and Vector Scores\nHybrid search runs keyword search and vector search on the same question and combines their scores into one ranking. Keyword search is precise for exact terms, while vector search is tolerant of paraphrase. Each covers a failure mode of the other.\n\n[05-hybrid-search#1] Score Normalization\nThe two score scales are not comparable. BM25 scores are unbounded, while cosine similarity sits between zero and one. Before combining, each score list is normalized, for example with min max scaling, and then combined with weights such as half and half. Skipping normalization lets whichever scale is larger dominate the ranking.\n\n[04-bm25-and-keyword-search#0] How BM25 Works\nBM25 is a keyword scoring function used in search engines for decades. It scores a document by how often the query terms appear in it, weighted by how rare each term is across the whole corpus. A rare term that appears several times is a strong signal. Common terms count for little.\n\n[06-reranking#1] What a Reranker Scores\nA dedicated rerank model reads the question and one candidate together and outputs a relevance score, which is more accurate than comparing separate vectors. A lightweight reranker can combine signals instead: vector cosine, keyword score, and a bonus when the exact phrase of the question appears in the passage.\n\n[05-hybrid-search#2] When Hybrid Helps and When It Does Not\nHybrid search helps most on mixed corpora, where some questions use exact technical terms and others are phrased loosely. On a small, uniform corpus the gain can be negligible, and the added complexity is only justified when an evaluation shows a real difference.\n\nRules:\n- Use only facts stated in the sources. Do not use outside knowledge.\n- If the sources do not contain the answer, reply with exactly:\n  The sources do not contain the answer.\n- Keep the answer to at most 3 sentences.\n- End your reply with exactly one final line in this form:\n  Cited: <chunk id>, <chunk id>\n  listing only the source ids you actually used, separated by commas.",
+  "output": "BM25 and cosine scores must be put on one scale before hybrid search combines them because they use incompatible scales. BM25 scores are unbounded, while cosine similarity scores are bounded between zero and one. Without normalization, whichever scale is larger would dominate the ranking unfairly.\n\nCited: 05-hybrid-search#1",
+  "cited_chunk_ids": [
+    "05-hybrid-search#1"
+  ]
+}

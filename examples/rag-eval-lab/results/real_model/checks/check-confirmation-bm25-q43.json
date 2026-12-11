@@ -1,0 +1,35 @@
+{
+  "kind": "stage2_check",
+  "split": "confirmation",
+  "mode": "bm25",
+  "question_index": 43,
+  "question": "What is the risk called drift when a language model rewrites a question, and how is it made visible?",
+  "answer_output": "According to the sources, drift is the risk that a rewritten question can quietly change the meaning when a language model rewrites a question more flexibly. This drift is made visible by logging both versions of the question during evaluation.\n\nCited: 07-query-rewrite#2",
+  "cited_chunk_ids": [
+    "07-query-rewrite#2"
+  ],
+  "valid_cited_chunk_ids": [
+    "07-query-rewrite#2"
+  ],
+  "datetime": "2026-12-06T07:06:29+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 286,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 44,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: What is the risk called drift when a language model rewrites a question, and how is it made visible?\n\nAnswer:\nAccording to the sources, drift is the risk that a rewritten question can quietly change the meaning when a language model rewrites a question more flexibly. This drift is made visible by logging both versions of the question during evaluation.\n\nCited sources:\n[07-query-rewrite#2] Model Based Rewrite\nA language model can rewrite a question more flexibly, splitting a compound question into sub questions or restating it in document language. The risk is drift: a rewritten question can quietly change the meaning. Logging both versions of the question makes drift visible during evaluation.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\n\nAll claims in the answer are directly stated in the cited source, including the definition of drift as a risk of meaning change and the method of making it visible through logging both versions.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

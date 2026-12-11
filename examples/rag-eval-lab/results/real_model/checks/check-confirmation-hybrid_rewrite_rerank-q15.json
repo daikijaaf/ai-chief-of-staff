@@ -1,0 +1,35 @@
+{
+  "kind": "stage2_check",
+  "split": "confirmation",
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 15,
+  "question": "How is mean reciprocal rank calculated and why does position matter?",
+  "answer_output": "Mean Reciprocal Rank (MRR) is calculated by assigning reciprocal scores based on the rank of the first correct source—a correct source at rank one contributes one point, at rank two contributes one-half, at rank three contributes one-third—and then averaging these scores across all questions. Position matters because MRR rewards putting the correct source early, making it the better metric when the top results matter most, such as when only a few passages are shown to a model.\n\nCited: 08-evaluation-metrics#1",
+  "cited_chunk_ids": [
+    "08-evaluation-metrics#1"
+  ],
+  "valid_cited_chunk_ids": [
+    "08-evaluation-metrics#1"
+  ],
+  "datetime": "2026-12-06T07:06:39+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 363,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 75,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: How is mean reciprocal rank calculated and why does position matter?\n\nAnswer:\nMean Reciprocal Rank (MRR) is calculated by assigning reciprocal scores based on the rank of the first correct source—a correct source at rank one contributes one point, at rank two contributes one-half, at rank three contributes one-third—and then averaging these scores across all questions. Position matters because MRR rewards putting the correct source early, making it the better metric when the top results matter most, such as when only a few passages are shown to a model.\n\nCited sources:\n[08-evaluation-metrics#1] Mean Reciprocal Rank\nMean reciprocal rank, or MRR, rewards putting the correct source early. A correct source at rank one contributes one point, at rank two a half, at rank three a third, and the scores are averaged over all questions. MRR is the better metric when the top result matters most, as it does when only a few passages are shown to a model.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\n\nAll factual claims in the answer are directly stated in the cited source, including the specific reciprocal scoring system (1 for rank 1, 1/2 for rank 2, 1/3 for rank 3), the averaging process, and the rationale for why position matters in this metric.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

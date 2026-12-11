@@ -1,0 +1,201 @@
+{
+ "url": "https://www.kuronekoyamato.co.jp/ytc/customer/",
+ "final_url": "https://www.kuronekoyamato.co.jp/ytc/customer/",
+ "fetched_at": "2026-12-07T09:04:15+09:00",
+ "http_status": 200,
+ "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+ "score": 70,
+ "earned_points": 55.5,
+ "applicable_weight": 79,
+ "html_bytes": 29008,
+ "text_chars": 776,
+ "items": [
+  {
+   "id": "G1",
+   "name": "llms.txt の有無",
+   "category": "general",
+   "weight": 8,
+   "status": "fail",
+   "fraction": 0.0,
+   "points": 0.0,
+   "detail": "/llms.txt がありません（404）",
+   "feedback": "llms.txt を置くと、エージェントがサイト構造を最初に把握できます。このリポジトリの generate 機能で下書きを作れます。"
+  },
+  {
+   "id": "G2",
+   "name": "robots.txt の AI クローラー方針",
+   "category": "general",
+   "weight": 8,
+   "status": "partial",
+   "fraction": 0.5,
+   "points": 4.0,
+   "detail": "robots.txt がありません。AI クローラーは拒否されていませんが、方針の明示もありません",
+   "feedback": "robots.txt に AI クローラー（GPTBot、ClaudeBot 等）への方針を明記すると、意図しない拒否や無制限な取得を避けられます。"
+  },
+  {
+   "id": "G3",
+   "name": "構造化データ（JSON-LD 等）",
+   "category": "general",
+   "weight": 7,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 7.0,
+   "detail": "JSON-LD が 1 件あり、型は Organization",
+   "feedback": "構造化データがあります。商品・料金・営業時間など、エージェントが判断に使う事実を型付きで増やすとさらに有効です。"
+  },
+  {
+   "id": "G4",
+   "name": "セマンティック HTML（見出し・ランドマーク・alt）",
+   "category": "general",
+   "weight": 8,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 8.0,
+   "detail": "h1 は 1 件、見出し階層の飛び なし、ランドマーク 4/4（footer, header, main, nav）、画像 41 件中 alt 属性あり 41 件",
+   "feedback": "見出しとランドマークの構造が素直で、エージェントが本文の区切りを追えます。"
+  },
+  {
+   "id": "G5",
+   "name": "meta description / OGP",
+   "category": "general",
+   "weight": 5,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 5.0,
+   "detail": "meta description あり、og:title あり、og:description あり、og:image / twitter:card あり",
+   "feedback": "ページの要約がメタ情報として揃っています。"
+  },
+  {
+   "id": "G6",
+   "name": "サイトマップ",
+   "category": "general",
+   "weight": 4,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 4.0,
+   "detail": "サイトマップが取得できます: https://www.kuronekoyamato.co.jp/sitemap.xml",
+   "feedback": "サイトマップがあります。主要ページの追加・削除に合わせて更新してください。"
+  },
+  {
+   "id": "G7",
+   "name": "フォームの label と autocomplete",
+   "category": "general",
+   "weight": 6,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 6.0,
+   "detail": "項目 2 件中 label あり 2 件、個人情報系 1 件中 autocomplete あり 1 件",
+   "feedback": "フォーム項目に label と autocomplete が付いています。"
+  },
+  {
+   "id": "G8",
+   "name": "CAPTCHA の存在（一般）",
+   "category": "general",
+   "weight": 4,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 4.0,
+   "detail": "初期 HTML に CAPTCHA の痕跡はありません",
+   "feedback": "このページ自体には CAPTCHA の障壁はありません（送信先までは見ていません）。"
+  },
+  {
+   "id": "G9",
+   "name": "初期 HTML に本文が含まれるか（JS 必須度）",
+   "category": "general",
+   "weight": 5,
+   "status": "partial",
+   "fraction": 0.45,
+   "points": 2.25,
+   "detail": "初期 HTML から抽出できた本文テキストは 776 文字です",
+   "feedback": "初期 HTML の本文が少なく、JavaScript の実行が前提のページに見えます。サーバー側で本文を HTML に含める（SSR/静的化）と、エージェントがそのまま読めます。"
+  },
+  {
+   "id": "G10",
+   "name": "トークン効率（agent tax の代理指標）",
+   "category": "general",
+   "weight": 5,
+   "status": "partial",
+   "fraction": 0.2,
+   "points": 1.0,
+   "detail": "HTML 全体 約7402 トークン ÷ 抽出本文 約643 トークン = 11.5 倍（算出方法: CJK 1 文字 = 1 トークン、その他の連続文字は 4 文字 = 1 トークンとする概算。エージェントが本文を読むために支払うオーバーヘッドの代理指標）",
+   "feedback": "本文に比べて HTML 全体が大きく、エージェントは読む量の割に費用がかかります。不要なスクリプトや重複マークアップの削減、本文の静的化が効きます。"
+  },
+  {
+   "id": "J1",
+   "name": "lang=\"ja\" 宣言",
+   "category": "japanese",
+   "weight": 5,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 5.0,
+   "detail": "<html lang=\"ja\"> が宣言されています",
+   "feedback": "言語宣言があります。"
+  },
+  {
+   "id": "J2",
+   "name": "文字コード（UTF-8 か）",
+   "category": "japanese",
+   "weight": 5,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 5.0,
+   "detail": "UTF-8 が宣言されています（解釈コーデック: utf-8）",
+   "feedback": "文字コードは UTF-8 で、エージェントがそのまま読めます。"
+  },
+  {
+   "id": "J3",
+   "name": "フォームの日本語特有の障壁",
+   "category": "japanese",
+   "weight": 10,
+   "status": "unknown",
+   "fraction": null,
+   "points": 0.0,
+   "detail": "フォームはありますが、氏名・住所・電話など日本語特有の判定対象になる項目がありません",
+   "feedback": "検索欄だけのフォームなどでは判定できません。"
+  },
+  {
+   "id": "J4",
+   "name": "日本語 CAPTCHA の不在",
+   "category": "japanese",
+   "weight": 4,
+   "status": "pass",
+   "fraction": 1.0,
+   "points": 4.0,
+   "detail": "日本語 CAPTCHA の兆候は見つかりません",
+   "feedback": "このページには日本語 CAPTCHA の障壁は見当たりません（静的 HTML の範囲）。"
+  },
+  {
+   "id": "J5",
+   "name": "画像内テキスト依存の低さ",
+   "category": "japanese",
+   "weight": 5,
+   "status": "partial",
+   "fraction": 0.05,
+   "points": 0.25,
+   "detail": "画像 41 件に対して本文テキスト 776 文字（1 画像あたり 19 文字）。画像の中にしか無い文字はエージェントが読めないため、その依存の強さの代理指標です（兆候であり断定ではありません）",
+   "feedback": "画像の量に対してテキストが少なく、バナーや図の中にだけ書かれた情報が多い可能性があります。重要な文字情報は本文テキストにも併記してください。"
+  },
+  {
+   "id": "J6",
+   "name": "日付・電話番号の機械可読性",
+   "category": "japanese",
+   "weight": 6,
+   "status": "unknown",
+   "fraction": null,
+   "points": 0.0,
+   "detail": "本文に日付・電話番号が見当たらないため判定できません",
+   "feedback": "対象が無いため判定できません。"
+  },
+  {
+   "id": "J7",
+   "name": "日本 EC 必須ページへの導線（特商法等）",
+   "category": "japanese",
+   "weight": 5,
+   "status": "unknown",
+   "fraction": null,
+   "points": 0.0,
+   "detail": "コマースサイトの兆候がないため、この項目は判定しません",
+   "feedback": "EC サイトでないため判定対象外です。"
+  }
+ ]
+}

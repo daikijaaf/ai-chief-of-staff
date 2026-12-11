@@ -1,0 +1,91 @@
+{
+  "task_index": 2,
+  "task": "What stopping conditions should a browser agent have, and why do they matter for cost?",
+  "criteria": [
+    "stopping conditions",
+    "browser agent",
+    "token budget"
+  ],
+  "datetime": "2026-12-06T07:04:10+00:00",
+  "model": "claude-haiku-4-5-20251001",
+  "evidence_passages": [
+    "[source: agents.txt#1]",
+    "[source: browser_agents.txt#1]",
+    "[source: browser_agents.txt#2]",
+    "[source: multi_agent.txt#1]",
+    "[source: browser_agents.txt#0]",
+    "[source: multi_agent.txt#2]"
+  ],
+  "prompts": {
+    "worker": "You are the research-and-synthesis worker in a small research pipeline.\nAnswer the task below using ONLY the evidence passages provided. Do not\nuse outside knowledge, and do not state anything the passages do not\nsupport.\n\nTask:\nWhat stopping conditions should a browser agent have, and why do they matter for cost?\n\nCriteria the answer must cover: stopping conditions, browser agent, token budget\n\nEvidence passages (cite them exactly in the form [source: file.txt#n],\nusing the citation shown at the start of each passage):\n\n[source: agents.txt#1] Agents need explicit stopping conditions. Common ones are: the goal is verified as met, a maximum number of steps is reached, the same failure repeats a set number of times, or a token or cost budget is exhausted. Without stopping conditions, a failing agent keeps consuming tokens and can loop indefinitely.\n\n[source: browser_agents.txt#1] Browser agents fail in characteristic ways: pages change layout, elements load slowly, and sites block automated traffic. Stopping conditions are therefore part of the design: a maximum step count, a limit on repeated identical failures, and a token budget per run. Every step should be logged with its action and reasoning so a failed run can be replayed and diagnosed.\n\n[source: browser_agents.txt#2] Safety boundaries matter because a browser agent acts in the real world. A common rule is to stop before any irreversible action, such as a purchase, a payment, a reservation, or sending a message, and to restrict the agent to an allowlist of domains for the task.\n\n[source: multi_agent.txt#1] The costs are real. Each agent is another model call, so token cost and latency multiply. Coordination failures appear: workers duplicate each other, the judge accepts weak output, or a retry loop never terminates. A multi-agent design needs explicit retry limits and a written rubric for the judge, or the extra structure adds cost without adding quality.\n\n[source: browser_agents.txt#0] A browser agent operates a web browser to complete a goal: it observes the page, decides the next action, clicks or types, and repeats until the goal is met. The observation is usually the page structure (the DOM) plus, in some designs, a screenshot. DOM-only observation is cheaper in tokens; screenshots catch layout-dependent information the DOM hides.\n\n[source: multi_agent.txt#2] The honest way to justify a multi-agent design is a comparison against a single agent doing the whole task, on the same tasks and the same scoring rubric, with cost counted in model calls. On simple tasks the single agent often matches the pipeline at a fraction of the calls; the pipeline earns its cost on tasks where independent critique or parallel specialisation changes the output.\n\nOutput format, followed exactly:\n- Write the answer as a list of claim bullets, one claim per bullet,\n  each bullet starting with \"- \".\n- Every claim bullet must end with the citation(s) of the passage(s)\n  that support it, in the exact form [source: file.txt#n]. Copy the\n  citation strings from the passages above; do not invent citation\n  strings, file names, or numbers.\n- Keep each bullet to one claim. Do not merge several claims into one\n  bullet.\n- If one of the criteria is not covered by any provided passage, write\n  exactly one bullet for it in this form:\n  - NO EVIDENCE: the provided passages do not cover <criterion>.\n- Do not add an introduction, a conclusion, headings, or any text\n  outside the bullets.\n",
+    "judge": "You are the judge in a small research pipeline. A worker produced the\nanswer below for the task, using only the evidence passages listed\nafter it. Check the answer; do not rewrite it.\n\nTask:\nWhat stopping conditions should a browser agent have, and why do they matter for cost?\n\nCriteria the answer had to cover: stopping conditions, browser agent, token budget\n\nWorker answer:\n- A browser agent should have a stopping condition when the goal is verified as met. [source: agents.txt#1]\n\n- A browser agent should have a stopping condition based on a maximum number of steps being reached. [source: agents.txt#1]\n\n- A browser agent should have a stopping condition when the same failure repeats a set number of times. [source: agents.txt#1]\n\n- A browser agent should have a stopping condition when a token or cost budget is exhausted. [source: agents.txt#1]\n\n- Stopping conditions matter for cost because without them, a failing agent keeps consuming tokens and can loop indefinitely. [source: agents.txt#1]\n\n- Browser agents fail in characteristic ways including pages changing layout, elements loading slowly, and sites blocking automated traffic, which makes stopping conditions essential to their design. [source: browser_agents.txt#1]\n\n- A token budget per run is a stopping condition that should be part of browser agent design. [source: browser_agents.txt#1]\n\n- Stopping conditions matter for cost because each step in an agent consumes tokens, and coordination failures or retry loops that lack explicit stopping conditions can multiply token cost. [source: multi_agent.txt#1]\n\nEvidence passages that were provided to the worker (citation strings\nthe worker was allowed to use):\n\n[source: agents.txt#1] Agents need explicit stopping conditions. Common ones are: the goal is verified as met, a maximum number of steps is reached, the same failure repeats a set number of times, or a token or cost budget is exhausted. Without stopping conditions, a failing agent keeps consuming tokens and can loop indefinitely.\n\n[source: browser_agents.txt#1] Browser agents fail in characteristic ways: pages change layout, elements load slowly, and sites block automated traffic. Stopping conditions are therefore part of the design: a maximum step count, a limit on repeated identical failures, and a token budget per run. Every step should be logged with its action and reasoning so a failed run can be replayed and diagnosed.\n\n[source: browser_agents.txt#2] Safety boundaries matter because a browser agent acts in the real world. A common rule is to stop before any irreversible action, such as a purchase, a payment, a reservation, or sending a message, and to restrict the agent to an allowlist of domains for the task.\n\n[source: multi_agent.txt#1] The costs are real. Each agent is another model call, so token cost and latency multiply. Coordination failures appear: workers duplicate each other, the judge accepts weak output, or a retry loop never terminates. A multi-agent design needs explicit retry limits and a written rubric for the judge, or the extra structure adds cost without adding quality.\n\n[source: browser_agents.txt#0] A browser agent operates a web browser to complete a goal: it observes the page, decides the next action, clicks or types, and repeats until the goal is met. The observation is usually the page structure (the DOM) plus, in some designs, a screenshot. DOM-only observation is cheaper in tokens; screenshots catch layout-dependent information the DOM hides.\n\n[source: multi_agent.txt#2] The honest way to justify a multi-agent design is a comparison against a single agent doing the whole task, on the same tasks and the same scoring rubric, with cost counted in model calls. On simple tasks the single agent often matches the pipeline at a fraction of the calls; the pipeline earns its cost on tasks where independent critique or parallel specialisation changes the output.\n\nCheck three things:\n1. Coverage: does the answer address every criterion, or mark it as\n   NO EVIDENCE?\n2. Grounding: does every claim bullet carry a citation, and is each\n   cited passage plausibly the evidence for that claim?\n3. Form: is the answer only claim bullets in the required format,\n   with no introduction, conclusion, or extra text?\n\nReply with exactly these three lines, nothing else:\ncoverage: pass|fail - <one short reason>\ngrounding: pass|fail - <one short reason>\nform: pass|fail - <one short reason>\n"
+  },
+  "outputs": {
+    "worker": "- A browser agent should have a stopping condition when the goal is verified as met. [source: agents.txt#1]\n\n- A browser agent should have a stopping condition based on a maximum number of steps being reached. [source: agents.txt#1]\n\n- A browser agent should have a stopping condition when the same failure repeats a set number of times. [source: agents.txt#1]\n\n- A browser agent should have a stopping condition when a token or cost budget is exhausted. [source: agents.txt#1]\n\n- Stopping conditions matter for cost because without them, a failing agent keeps consuming tokens and can loop indefinitely. [source: agents.txt#1]\n\n- Browser agents fail in characteristic ways including pages changing layout, elements loading slowly, and sites blocking automated traffic, which makes stopping conditions essential to their design. [source: browser_agents.txt#1]\n\n- A token budget per run is a stopping condition that should be part of browser agent design. [source: browser_agents.txt#1]\n\n- Stopping conditions matter for cost because each step in an agent consumes tokens, and coordination failures or retry loops that lack explicit stopping conditions can multiply token cost. [source: multi_agent.txt#1]",
+    "judge": "coverage: pass - all three criteria covered: stopping conditions (bullets 1-4), browser agent (bullets 1-7), token budget (bullets 4, 7-8)\ngrounding: pass - all eight bullets have appropriate citations and cited passages support the claims made\nform: pass - answer consists only of claim bullets in the required format with no extraneous text"
+  },
+  "usage": {
+    "worker": {
+      "input_tokens": 790,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 270,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "judge": {
+      "input_tokens": 997,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 82,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "total": {
+      "input_tokens": 1787,
+      "output_tokens": 352
+    }
+  },
+  "estimated_cost_usd": 0.003547,
+  "gold_check": {
+    "items": [
+      {
+        "item_id": "T3-1",
+        "evidence": [
+          "browser_agents.txt#1"
+        ],
+        "cited": [
+          "browser_agents.txt#1"
+        ],
+        "met": true
+      },
+      {
+        "item_id": "T3-2",
+        "evidence": [
+          "agents.txt#1"
+        ],
+        "cited": [
+          "agents.txt#1"
+        ],
+        "met": true
+      }
+    ],
+    "items_met": 2,
+    "items_total": 2,
+    "claim_bullets": 8,
+    "unsupported_claims": [],
+    "unsupported_count": 0,
+    "fabricated_citations": [],
+    "passed": true
+  }
+}

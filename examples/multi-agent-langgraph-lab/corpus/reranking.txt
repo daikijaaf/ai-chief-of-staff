@@ -1,0 +1,5 @@
+Reranking is a second scoring pass applied after initial retrieval. The first stage retrieves a broad candidate set, typically 20 to 100 passages, using a fast method. A reranking model then reads each candidate together with the query and produces a more accurate relevance score, and the top few passages are kept.
+
+Reranking models, often cross-encoders, are slower than the first stage because they process the query and passage jointly. That cost is acceptable on a small candidate set and is the reason the two-stage design exists: fast retrieval for recall, slow reranking for precision at the top of the list.
+
+The effect of reranking is measured by comparing retrieval metrics with and without the reranking stage on the same evaluation set. Mean reciprocal rank and recall at 5 are common choices. If reranking does not move these metrics, the added latency and cost are not justified for that collection.

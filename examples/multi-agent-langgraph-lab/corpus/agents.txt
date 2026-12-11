@@ -1,0 +1,5 @@
+An agent is a program that gives a language model a specific job, a limited set of tools, and a loop: observe the current state, choose an action, execute it, and check progress against the goal. Giving an agent a specific job and limiting its tools are the two design decisions that most affect reliability.
+
+Agents need explicit stopping conditions. Common ones are: the goal is verified as met, a maximum number of steps is reached, the same failure repeats a set number of times, or a token or cost budget is exhausted. Without stopping conditions, a failing agent keeps consuming tokens and can loop indefinitely.
+
+State management separates a demo from a system. The agent state should record what has been tried, what succeeded, and what remains, in a form that survives a restart. Frameworks such as LangGraph represent the agent as a graph of nodes over a shared state, which makes the control flow explicit and testable.

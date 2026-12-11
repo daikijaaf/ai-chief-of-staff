@@ -1,0 +1,37 @@
+{
+  "kind": "generation",
+  "datetime": "2026-12-06T07:05:22+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 517,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 34,
+  "split": "tuning",
+  "question": "What happens when an agent keeps trying a failing step forever?",
+  "context_chunk_ids": [
+    "09-multi-agent-systems#0",
+    "11-agent-reliability#1",
+    "11-agent-reliability#0",
+    "09-multi-agent-systems#2",
+    "06-reranking#0"
+  ],
+  "input": "Answer the question using only the sources listed below.\n\nQuestion: What happens when an agent keeps trying a failing step forever?\n\nSources:\n[09-multi-agent-systems#0] Roles and Decomposition\nA multi agent system splits one job between several specialized agents. A planner decomposes a task into subtasks, worker agents carry them out in parallel, and a judge agent reviews the outputs against a rubric. Giving each agent a specific job, rather than every tool and a vague instruction, makes behavior easier to predict and debug.\n\n[11-agent-reliability#1] Stopping Conditions\nEvery agent run needs explicit stopping conditions: the goal is met, a maximum step count is reached, the same failure repeats, or a token budget is exhausted. Stopping is a success of the control design, not a failure of the agent, because a run that stops with a clear reason can be inspected and resumed.\n\n[11-agent-reliability#0] Retry Limits\nReliability starts with limits. When an action fails, an agent may retry the failed step a small number of times, then fall back to a reduced plan, and finally report what could not be completed. Unlimited retries burn tokens and time without improving the outcome.\n\n[09-multi-agent-systems#2] Comparing Against a Single Agent\nA multi agent design is not automatically better. The honest comparison runs the same tasks with one agent and with several, at a similar total token budget, and compares success rate and quality. Coordination overhead is real, and for simple tasks a single agent often wins.\n\n[06-reranking#0] The Two Stage Pattern\nReranking adds a second scoring pass after initial retrieval. The first stage retrieves a generous candidate set, for example twenty passages. The reranker then scores those candidates more carefully and keeps the best few, for example five, for the final answer.\n\nRules:\n- Use only facts stated in the sources. Do not use outside knowledge.\n- If the sources do not contain the answer, reply with exactly:\n  The sources do not contain the answer.\n- Keep the answer to at most 3 sentences.\n- End your reply with exactly one final line in this form:\n  Cited: <chunk id>, <chunk id>\n  listing only the source ids you actually used, separated by commas.",
+  "output": "According to the sources, when an agent keeps trying a failing step forever, it should have explicit stopping conditions to prevent this. The sources indicate that unlimited retries burn tokens and time without improving the outcome, so agents should retry failed steps only a small number of times before falling back to a reduced plan or reporting what could not be completed. Additionally, stopping conditions like \"the same failure repeats\" or a \"token budget is exhausted\" should be in place to halt the agent run.\n\nCited: 11-agent-reliability#0, 11-agent-reliability#1",
+  "cited_chunk_ids": [
+    "11-agent-reliability#0",
+    "11-agent-reliability#1"
+  ]
+}

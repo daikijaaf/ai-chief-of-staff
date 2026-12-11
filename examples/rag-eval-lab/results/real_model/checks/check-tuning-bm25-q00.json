@@ -1,0 +1,35 @@
+{
+  "kind": "stage2_check",
+  "split": "tuning",
+  "mode": "bm25",
+  "question_index": 0,
+  "question": "What is retrieval augmented generation and why does it use retrieved documents?",
+  "answer_output": "Retrieval augmented generation (RAG) is a pattern where a language model answers a question using documents that a retriever fetched first. Instead of relying only on what the model memorized during training, the system searches a corpus, selects the most relevant passages, and places those passages into the prompt as evidence. RAG uses retrieved documents so the model can write an answer grounded in the retrieved text, rather than depending solely on its training data.\n\nCited: 01-rag-basics#0",
+  "cited_chunk_ids": [
+    "01-rag-basics#0"
+  ],
+  "valid_cited_chunk_ids": [
+    "01-rag-basics#0"
+  ],
+  "datetime": "2026-12-06T07:05:38+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 355,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 46,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: What is retrieval augmented generation and why does it use retrieved documents?\n\nAnswer:\nRetrieval augmented generation (RAG) is a pattern where a language model answers a question using documents that a retriever fetched first. Instead of relying only on what the model memorized during training, the system searches a corpus, selects the most relevant passages, and places those passages into the prompt as evidence. RAG uses retrieved documents so the model can write an answer grounded in the retrieved text, rather than depending solely on its training data.\n\nCited sources:\n[01-rag-basics#0] What RAG Is\nRetrieval augmented generation, usually shortened to RAG, is a pattern where a language model answers a question using documents that a retriever fetched first. Instead of relying only on what the model memorized during training, the system searches a corpus, selects the most relevant passages, and places those passages into the prompt as evidence. The model then writes an answer grounded in the retrieved text.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\n\nAll factual claims in the answer are directly stated in or follow logically from the cited source, including the definition of RAG, its mechanism, and the purpose of using retrieved documents.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

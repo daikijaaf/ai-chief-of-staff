@@ -1,0 +1,13 @@
+- Query rewriting transforms a user question before retrieval by expanding abbreviations, resolving references, and adding likely document terms. [source: query_rewriting.txt#0]
+
+- Query rewriting changes retrieval results by altering which passages the retriever returns due to matching document vocabulary more closely. [source: query_rewriting.txt#0]
+
+- Query rewriting can improve retrieval when the original question is underspecified because the rewritten query matches document vocabulary more closely. [source: query_rewriting.txt#1]
+
+- Query rewriting can hurt precision because each added term is a guess, and wrong guesses pull irrelevant passages into the candidate set. [source: query_rewriting.txt#2]
+
+- Rewriting with a language model adds latency and introduces one more component that can fail. [source: query_rewriting.txt#2]
+
+- Systems that rewrite queries should log both the original and the rewritten form so failures can be attributed. [source: query_rewriting.txt#2]
+
+- Evaluation should compare recall at k for the original and rewritten queries on the same question set, rather than assuming the rewrite helped. [source: query_rewriting.txt#1]

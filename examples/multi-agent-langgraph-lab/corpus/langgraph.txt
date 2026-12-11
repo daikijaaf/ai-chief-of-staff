@@ -1,0 +1,5 @@
+LangGraph models an agent workflow as a graph. Nodes are functions that read and update a shared state, and edges define the order of execution, including conditional edges that route to different nodes based on the state. Parallel branches fan out from one node and join at a later node.
+
+A checkpointer saves the graph state after each step to a persistent store such as SQLite. Checkpointing is what makes recovery possible: a run that fails or is interrupted can resume from the last saved state instead of starting over, and a human can inspect or modify the state between steps. Without a checkpointer, state lives only in memory and is lost when the process ends.
+
+Checkpointing is needed when runs are long, when a human must approve an intermediate step, or when failure recovery matters. For short, cheap, stateless calls it adds storage and complexity without benefit, so it should be adopted per workflow, not by default.

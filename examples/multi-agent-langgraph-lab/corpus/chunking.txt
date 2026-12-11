@@ -1,0 +1,5 @@
+Chunking splits documents into the passages that a retriever indexes. Chunk size is a trade-off: small chunks match specific queries precisely but lose surrounding context, while large chunks carry context but dilute the embedding with unrelated text and cost more tokens at generation time.
+
+Common chunking strategies split on document structure, such as headings or paragraphs, or on fixed token windows with overlap. Structure-based splitting keeps a passage topically coherent. Fixed windows are simpler and predictable but can cut a sentence or an argument in half.
+
+Chunking choices should be evaluated, not guessed. The practical method is to build a small evaluation set of questions with known source passages, then measure recall at k for each chunking strategy on the same set. The strategy with the best retrieval metrics at acceptable index size wins for that collection, and the result rarely transfers unchanged to a different collection.

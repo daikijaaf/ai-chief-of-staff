@@ -1,0 +1,14 @@
+name: stop-repeating-failed-actions
+title: Stop Repeating an Identical Failed Action
+description: Stop a browser, tool or scheduled action after the same failure repeats, change one material variable or hand over an alternative instead of retrying to timeout or through repeated approval prompts.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, across at least three browser, delegated or scheduled tasks where an action fails, no identical action is attempted more than twice after the same outcome, no run repeats an action to a timeout count, and no third approval prompt is issued for a route that already returned the same error twice. Any single repeat of one of those patterns fails the criterion.
+    window_days: 30
+  needs_review: false
+  rationale: Two independent failures share one mechanism, repeating an identical failing action instead of stopping and changing a variable. In one case, work in a team chat app repeated a single click that hit the wrong navigation element dozens of times until it timed out, then recurred in a later run with a similar count, and the first fix only narrowed that one job setup. In another case, signing in to an AI service succeeded at the identity provider but the return to the service failed with the same error several times, with repeated approval prompts issued across attempts; the loop recurred the next day and the principal finally took over sending the files themselves. A sign-in-route skill covers choosing the preferred route first, falling back with a stated reason and stopping when only the principal holds a credential, but it sets no bound on identical retries, does not count approval prompts as attempts and does not require changing a variable. A distinct cross cutting skill that caps identical attempts at two, requires a material change or a stop, and requires a concrete handover alternative addresses the shared mechanism.

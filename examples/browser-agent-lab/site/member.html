@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwind Learning - Members</title>
+</head>
+<body>
+<header>
+  <h1>Northwind Learning</h1>
+</header>
+<main>
+  <div id="content">Checking your session...</div>
+</main>
+<footer><p>Northwind Learning is a fictional site used for local agent demos.</p></footer>
+<script>
+function hasSession() {
+  return document.cookie.split(';').some(function (c) {
+    return c.trim() === 'bal_session=demo';
+  });
+}
+var el = document.getElementById('content');
+if (hasSession()) {
+  el.innerHTML = '<h2>Members area</h2>'
+    + '<p>Welcome back, demo user. This page is only visible with a login session.</p>'
+    + '<p>Members get early access to new course units and the full practice exams.</p>'
+    + '<p><button type="button" id="logout">Log out</button></p>';
+  document.getElementById('logout').addEventListener('click', function () {
+    document.cookie = 'bal_session=; path=/; max-age=0';
+    window.location.href = 'login.html';
+  });
+} else {
+  el.innerHTML = '<h2>Members</h2>'
+    + '<p>You are not logged in.</p>'
+    + '<p><a href="login.html">Go to the login page</a></p>';
+}
+</script>
+</body>
+</html>

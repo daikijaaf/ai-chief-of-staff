@@ -1,0 +1,35 @@
+{
+  "kind": "stage2_check",
+  "split": "confirmation",
+  "mode": "bm25",
+  "question_index": 41,
+  "question": "Which metric rewards putting the correct source early, and how much does a correct source at rank three contribute?",
+  "answer_output": "Mean Reciprocal Rank (MRR) is the metric that rewards putting the correct source early. A correct source at rank three contributes one-third of a point to the MRR score.\n\nCited: 08-evaluation-metrics#1",
+  "cited_chunk_ids": [
+    "08-evaluation-metrics#1"
+  ],
+  "valid_cited_chunk_ids": [
+    "08-evaluation-metrics#1"
+  ],
+  "datetime": "2026-12-06T07:06:27+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 307,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 58,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: Which metric rewards putting the correct source early, and how much does a correct source at rank three contribute?\n\nAnswer:\nMean Reciprocal Rank (MRR) is the metric that rewards putting the correct source early. A correct source at rank three contributes one-third of a point to the MRR score.\n\nCited sources:\n[08-evaluation-metrics#1] Mean Reciprocal Rank\nMean reciprocal rank, or MRR, rewards putting the correct source early. A correct source at rank one contributes one point, at rank two a half, at rank three a third, and the scores are averaged over all questions. MRR is the better metric when the top result matters most, as it does when only a few passages are shown to a model.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\nAll claims in the answer are directly stated in the cited source: MRR is identified as the metric that rewards putting correct sources early, and the contribution of a correct source at rank three (one-third of a point) is explicitly stated.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

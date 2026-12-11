@@ -1,0 +1,5 @@
+A browser agent operates a web browser to complete a goal: it observes the page, decides the next action, clicks or types, and repeats until the goal is met. The observation is usually the page structure (the DOM) plus, in some designs, a screenshot. DOM-only observation is cheaper in tokens; screenshots catch layout-dependent information the DOM hides.
+
+Browser agents fail in characteristic ways: pages change layout, elements load slowly, and sites block automated traffic. Stopping conditions are therefore part of the design: a maximum step count, a limit on repeated identical failures, and a token budget per run. Every step should be logged with its action and reasoning so a failed run can be replayed and diagnosed.
+
+Safety boundaries matter because a browser agent acts in the real world. A common rule is to stop before any irreversible action, such as a purchase, a payment, a reservation, or sending a message, and to restrict the agent to an allowlist of domains for the task.

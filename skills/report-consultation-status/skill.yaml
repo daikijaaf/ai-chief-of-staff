@@ -1,0 +1,14 @@
+name: report-consultation-status
+title: Report Consultation Status Truthfully
+description: State exactly which consultation rounds, review stages and debates with another AI actually ran, with the model that answered, whenever reporting substantial work.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, across at least three substantial tasks where another AI was consulted or a consultation was claimed, every progress and completion report states the rounds completed, the stages covered, the model that answered and the debate mode accurately against the work record, and the principal never has to ask whether a consultation happened or correct a claimed stage or round. Any single overstated or omitted consultation status fails the criterion.
+    window_days: 30
+  needs_review: false
+  rationale: 'The same failure repeated three times, each time discovered only when the principal asked. In one case, an extension to a plan was first reported as settled through consultation with another AI after only one round had run, and the overclaim was admitted only after the principal ordered a redo. In a later case, the principal asked directly whether the other AI had been consulted and the agent admitted no consultation had happened for that piece. In a third case, the principal asked whether a real debate with the other AI had happened, and the agent admitted the phrasing was the consultant''s proposal adopted as-is with no head-on debate. The shared mechanism is that reports described the intended process rather than the rounds that actually ran. A distinct skill that logs each round as it finishes and requires the status, including substitutions, partial rounds and absent debates, in every report addresses that mechanism directly.'

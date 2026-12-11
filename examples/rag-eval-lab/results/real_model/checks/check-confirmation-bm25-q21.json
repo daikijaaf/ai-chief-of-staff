@@ -1,0 +1,35 @@
+{
+  "kind": "stage2_check",
+  "split": "confirmation",
+  "mode": "bm25",
+  "question_index": 21,
+  "question": "Which actions need a human confirmation gate for safety?",
+  "answer_output": "According to the sources, the following actions need a human confirmation gate for safety: purchases, payments, sending messages, and submitting reservations. These actions must never be completed autonomously and should stop at a human confirmation gate as a safety measure.\n\nCited: 11-agent-reliability#2",
+  "cited_chunk_ids": [
+    "11-agent-reliability#2"
+  ],
+  "valid_cited_chunk_ids": [
+    "11-agent-reliability#2"
+  ],
+  "datetime": "2026-12-06T07:06:17+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 276,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 47,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: Which actions need a human confirmation gate for safety?\n\nAnswer:\nAccording to the sources, the following actions need a human confirmation gate for safety: purchases, payments, sending messages, and submitting reservations. These actions must never be completed autonomously and should stop at a human confirmation gate as a safety measure.\n\nCited sources:\n[11-agent-reliability#2] Safety Gates\nSome actions must never be completed autonomously. Purchases, payments, sending messages, and submitting reservations should stop at a human confirmation gate. Restricting an agent to an allowlist of domains is a second layer of protection, keeping it away from sites outside the task.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\n\nAll factual claims in the answer are directly stated in the cited source, which explicitly lists purchases, payments, sending messages, and submitting reservations as actions requiring human confirmation gates for safety.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

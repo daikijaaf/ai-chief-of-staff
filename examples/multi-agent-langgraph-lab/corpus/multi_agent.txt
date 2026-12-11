@@ -1,0 +1,5 @@
+Multi-agent systems split work between specialised roles, for example a planner, several workers, and a judge that checks the workers' outputs. The benefit is separation of concerns: a worker that only critiques can be instructed to attack premises instead of agreeing, which a single combined prompt tends to soften.
+
+The costs are real. Each agent is another model call, so token cost and latency multiply. Coordination failures appear: workers duplicate each other, the judge accepts weak output, or a retry loop never terminates. A multi-agent design needs explicit retry limits and a written rubric for the judge, or the extra structure adds cost without adding quality.
+
+The honest way to justify a multi-agent design is a comparison against a single agent doing the whole task, on the same tasks and the same scoring rubric, with cost counted in model calls. On simple tasks the single agent often matches the pipeline at a fraction of the calls; the pipeline earns its cost on tasks where independent critique or parallel specialisation changes the output.

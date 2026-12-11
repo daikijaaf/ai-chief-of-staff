@@ -1,0 +1,5 @@
+Hybrid search combines two retrieval methods: keyword search such as BM25, which matches exact terms, and vector search, which matches semantic similarity between embeddings. Each method misses different documents. Keyword search finds rare names and codes that embeddings blur, while vector search finds paraphrases that share no exact words with the query.
+
+Combining both result lists usually improves retrieval quality, measured as higher recall at k on evaluation sets. The standard way to merge the lists is reciprocal rank fusion, which scores each document by its ranks in both lists. Hybrid search is the default architecture in most production retrieval systems because the improvement is consistent across domains.
+
+The trade-off of hybrid search is complexity and cost. Two indexes must be built, stored, and kept in sync. Latency grows because two searches run per query, and tuning the fusion weights adds another evaluation burden. For very small collections, a single method may reach the same recall with far less machinery.

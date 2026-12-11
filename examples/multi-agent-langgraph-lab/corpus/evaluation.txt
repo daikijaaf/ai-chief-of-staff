@@ -1,0 +1,5 @@
+Evaluation of retrieval systems starts with a question set where the correct source passages are known. Recall at k measures the fraction of relevant passages that appear in the first k results. Mean reciprocal rank measures how high the first relevant passage ranks. Both are computed per question and averaged.
+
+Small evaluation sets produce noisy numbers. With 30 questions, a score of 0.8 has a wide confidence interval, so small differences between two configurations may be measurement noise rather than a real improvement. Larger sets, or repeated measurement, are needed before claiming one configuration beats another.
+
+A complete evaluation set also includes questions the collection cannot answer. A retrieval system should return weak or no results for those, and a generation system should say so instead of answering from unrelated passages. Testing only answerable questions hides this failure mode.

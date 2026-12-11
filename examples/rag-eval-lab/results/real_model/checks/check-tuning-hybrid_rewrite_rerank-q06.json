@@ -1,0 +1,37 @@
+{
+  "kind": "stage2_check",
+  "split": "tuning",
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 6,
+  "question": "How does BM25 scoring work with rare terms and term frequency?",
+  "answer_output": "BM25 scores documents based on how often query terms appear in them, weighted by how rare each term is across the corpus—rare terms that appear multiple times are strong signals, while common terms count for little. BM25 includes a saturation effect where repeated occurrences of a term have diminishing returns (the tenth occurrence adds far less than the first), and it normalizes for document length so longer documents don't automatically rank higher. Two parameters, k1 and b, control the saturation effect and length normalization.\n\nCited: 04-bm25-and-keyword-search#0, 04-bm25-and-keyword-search#1",
+  "cited_chunk_ids": [
+    "04-bm25-and-keyword-search#0",
+    "04-bm25-and-keyword-search#1"
+  ],
+  "valid_cited_chunk_ids": [
+    "04-bm25-and-keyword-search#0",
+    "04-bm25-and-keyword-search#1"
+  ],
+  "datetime": "2026-12-06T07:05:49+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 442,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 68,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: How does BM25 scoring work with rare terms and term frequency?\n\nAnswer:\nBM25 scores documents based on how often query terms appear in them, weighted by how rare each term is across the corpus—rare terms that appear multiple times are strong signals, while common terms count for little. BM25 includes a saturation effect where repeated occurrences of a term have diminishing returns (the tenth occurrence adds far less than the first), and it normalizes for document length so longer documents don't automatically rank higher. Two parameters, k1 and b, control the saturation effect and length normalization.\n\nCited sources:\n[04-bm25-and-keyword-search#0] How BM25 Works\nBM25 is a keyword scoring function used in search engines for decades. It scores a document by how often the query terms appear in it, weighted by how rare each term is across the whole corpus. A rare term that appears several times is a strong signal. Common terms count for little.\n\n[04-bm25-and-keyword-search#1] Term Frequency and Saturation\nBM25 includes a saturation effect: the tenth occurrence of a term adds far less than the first. It also normalizes for document length, so a long document does not win just by containing more words. Two parameters, usually called k1 and b, control saturation and length normalization.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\n\nAll factual claims in the answer are directly stated in or follow logically from the cited sources: the scoring based on term frequency weighted by rarity, the saturation effect with the specific example of the tenth occurrence, length normalization, and the k1 and b parameters controlling these effects.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

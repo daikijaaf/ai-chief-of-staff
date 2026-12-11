@@ -1,0 +1,36 @@
+{
+  "kind": "generation",
+  "datetime": "2026-12-06T07:05:20+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 561,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 97,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 33,
+  "split": "confirmation",
+  "question": "What should an agent do after clicking a link to know if it is closer to its goal?",
+  "context_chunk_ids": [
+    "10-browser-agents#0",
+    "09-multi-agent-systems#0",
+    "09-multi-agent-systems#1",
+    "10-browser-agents#1",
+    "11-agent-reliability#1"
+  ],
+  "input": "Answer the question using only the sources listed below.\n\nQuestion: What should an agent do after clicking a link to know if it is closer to its goal?\n\nSources:\n[10-browser-agents#0] The Observe Plan Act Loop\nA browser agent operates a web browser to complete a goal, such as finding a piece of information on a site. It works in a loop: observe the current page, decide the next action, act by clicking or typing, and then check whether the goal is closer. The observation can come from the page structure, called the DOM, from a screenshot, or from both.\n\n[09-multi-agent-systems#0] Roles and Decomposition\nA multi agent system splits one job between several specialized agents. A planner decomposes a task into subtasks, worker agents carry them out in parallel, and a judge agent reviews the outputs against a rubric. Giving each agent a specific job, rather than every tool and a vague instruction, makes behavior easier to predict and debug.\n\n[09-multi-agent-systems#1] State Management\nAgents that run for many steps need explicit state management: what has been done, what each worker produced, and what remains. Frameworks such as LangGraph model the work as a graph of nodes with a shared state object, and checkpoints let a long run resume after a failure instead of starting over.\n\n[10-browser-agents#1] Tools and Page Navigation\nThe agent's tools are browser actions: open a page, follow a link, fill a form field, scroll, and read text. Web navigation fails often in practice, because pages change layout, load slowly, or block automated access. An agent design must expect failed actions as a normal case, not an exception.\n\n[11-agent-reliability#1] Stopping Conditions\nEvery agent run needs explicit stopping conditions: the goal is met, a maximum step count is reached, the same failure repeats, or a token budget is exhausted. Stopping is a success of the control design, not a failure of the agent, because a run that stops with a clear reason can be inspected and resumed.\n\nRules:\n- Use only facts stated in the sources. Do not use outside knowledge.\n- If the sources do not contain the answer, reply with exactly:\n  The sources do not contain the answer.\n- Keep the answer to at most 3 sentences.\n- End your reply with exactly one final line in this form:\n  Cited: <chunk id>, <chunk id>\n  listing only the source ids you actually used, separated by commas.",
+  "output": "According to the sources, after clicking a link, an agent should check whether the goal is closer. This is part of the \"Observe Plan Act Loop\" where the agent observes the current page, decides on an action, acts by clicking, and then checks the progress toward its goal. The observation of the current page can come from the page structure (DOM), from a screenshot, or from both.\n\nCited: 10-browser-agents#0",
+  "cited_chunk_ids": [
+    "10-browser-agents#0"
+  ]
+}

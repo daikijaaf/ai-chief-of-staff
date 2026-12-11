@@ -1,0 +1,14 @@
+name: classify-deliverable
+title: Classify a Deliverable Before Drafting
+description: Fix the audience, document type and core message before building any document meant to be handed over, so deliverables are usable as issued.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, no handed-over document batch is rejected or sent back for redo on grounds of unidentifiable audience, wrong document type, content beyond its sources, or explanation addressed to the principal instead of the audience, across at least three deliverable tasks.
+    window_days: 30
+  needs_review: false
+  rationale: The same failure repeated twice at scale. The principal first rejected explanation documents addressed to themselves, the agent admitted the deliverables were principal facing, a re-review still had to fix provenance narration and unsupported claims, and the principal then rejected a rebuilt batch of sixteen deliverables again because the audience was unidentifiable, working documents carried names, report documents added material beyond their sources, and the structure cost too much to read. A general documents skill covers format and source evidence but not this audience and type gate, so a distinct skill that forces classification and a core message before drafting addresses the mechanism directly.

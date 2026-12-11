@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+checkpoints.sqlite
+checkpoints.sqlite-*
+.pytest_cache/

@@ -1,0 +1,35 @@
+{
+  "kind": "stage2_check",
+  "split": "tuning",
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 8,
+  "question": "Why must BM25 and cosine scores be put on one scale before hybrid search combines them?",
+  "answer_output": "BM25 and cosine scores must be put on one scale before hybrid search combines them because they use incompatible scales. BM25 scores are unbounded, while cosine similarity scores are bounded between zero and one. Without normalization, whichever scale is larger would dominate the ranking unfairly.\n\nCited: 05-hybrid-search#1",
+  "cited_chunk_ids": [
+    "05-hybrid-search#1"
+  ],
+  "valid_cited_chunk_ids": [
+    "05-hybrid-search#1"
+  ],
+  "datetime": "2026-12-06T07:05:50+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 320,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 70,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: Why must BM25 and cosine scores be put on one scale before hybrid search combines them?\n\nAnswer:\nBM25 and cosine scores must be put on one scale before hybrid search combines them because they use incompatible scales. BM25 scores are unbounded, while cosine similarity scores are bounded between zero and one. Without normalization, whichever scale is larger would dominate the ranking unfairly.\n\nCited sources:\n[05-hybrid-search#1] Score Normalization\nThe two score scales are not comparable. BM25 scores are unbounded, while cosine similarity sits between zero and one. Before combining, each score list is normalized, for example with min max scaling, and then combined with weights such as half and half. Skipping normalization lets whichever scale is larger dominate the ranking.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\n\nAll factual claims in the answer are directly stated in the cited source, including that BM25 scores are unbounded, cosine similarity scores are bounded between zero and one, normalization is required before combining them, and that skipping normalization allows the larger scale to dominate unfairly.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

@@ -1,0 +1,49 @@
+# robots.txt への AI クローラー方針の提案（下書き）
+# このファイルは提案です。方針の決定はサイト運営者が行ってください。
+# 対象: https://www.freee.co.jp/
+# 現行: AI クローラー 14 種中 14 種がトップページを取得可能
+
+# 提案: 主要な AI クローラーは拒否されていません。変更は不要です。
+# 任意: 方針を明示したい場合は、以下のグループを追記すると意図が明確になります。
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /

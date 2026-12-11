@@ -1,0 +1,115 @@
+{
+ "engagement_id": "freee",
+ "comparison": {
+  "comparable": true,
+  "hard_warnings": [],
+  "warnings": [
+   "再測定はトップページに最適化コピーを適用したシミュレーションを含みます（実際のサイトは変更されていません）"
+  ],
+  "baseline_at": "2026-12-06T16:58:42+00:00",
+  "remeasure_at": "2026-12-06T17:01:08+00:00",
+  "deltas": {
+   "diagnosis_score": 0,
+   "task_completion_points": 0.0,
+   "citation_recommendation_points": -10.0,
+   "citation_mention_points": 5.0
+  },
+  "values": {
+   "task_completion": {
+    "before": 100.0,
+    "after": 100.0
+   },
+   "citation_recommendation": {
+    "before": 20.0,
+    "after": 10.0
+   },
+   "citation_mention": {
+    "before": 80.0,
+    "after": 85.0
+   },
+   "diagnosis_score": {
+    "before": 77,
+    "after": 77
+   }
+  }
+ },
+ "fee": {
+  "status": "ok",
+  "fixed_fee_jpy": 100000,
+  "lines": [
+   {
+    "metric": "task_completion",
+    "label": "エージェント・タスク完了率",
+    "delta_points": 0.0,
+    "unit_price_jpy": 5000,
+    "billed_points": 0.0,
+    "amount_jpy": 0
+   },
+   {
+    "metric": "citation_recommendation",
+    "label": "AI 引用・推奨率",
+    "delta_points": -10.0,
+    "unit_price_jpy": 8000,
+    "billed_points": 0.0,
+    "amount_jpy": 0
+   }
+  ],
+  "variable_total_jpy": 0,
+  "subtotal_jpy": 100000,
+  "cap_jpy": 500000,
+  "cap_applied": false,
+  "total_jpy": 100000,
+  "trace": [
+   "固定費: ¥100,000",
+   "契約期間: 2026-12-01 〜 2027-03-31（再測定日: 2026-12-06）",
+   "エージェント・タスク完了率: 改善 +0.00 pt × 単価 ¥5,000/pt → 請求対象 0.00 pt = ¥0",
+   "AI 引用・推奨率: 改善 -10.00 pt × 単価 ¥8,000/pt → 請求対象 0.00 pt = ¥0（悪化分は請求しません）",
+   "小計: 固定費 ¥100,000 + 成果分 ¥0 = ¥100,000",
+   "請求額: ¥100,000"
+  ],
+  "inputs": {
+   "fixed_fee_jpy": 100000,
+   "unit_prices_jpy": {
+    "task_completion": 5000,
+    "citation_recommendation": 8000
+   },
+   "cap_jpy": 500000,
+   "period_start": "2026-12-01",
+   "period_end": "2027-03-31",
+   "remeasure_date": "2026-12-06",
+   "comparison": {
+    "comparable": true,
+    "hard_warnings": [],
+    "warnings": [
+     "再測定はトップページに最適化コピーを適用したシミュレーションを含みます（実際のサイトは変更されていません）"
+    ],
+    "baseline_at": "2026-12-06T16:58:42+00:00",
+    "remeasure_at": "2026-12-06T17:01:08+00:00",
+    "deltas": {
+     "diagnosis_score": 0,
+     "task_completion_points": 0.0,
+     "citation_recommendation_points": -10.0,
+     "citation_mention_points": 5.0
+    },
+    "values": {
+     "task_completion": {
+      "before": 100.0,
+      "after": 100.0
+     },
+     "citation_recommendation": {
+      "before": 20.0,
+      "after": 10.0
+     },
+     "citation_mention": {
+      "before": 80.0,
+      "after": 85.0
+     },
+     "diagnosis_score": {
+      "before": 77,
+      "after": 77
+     }
+    }
+   }
+  }
+ }
+}

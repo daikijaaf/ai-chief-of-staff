@@ -1,0 +1,11 @@
+{
+  "goal": "Find the quantum cooking masterclass and open Unit 9",
+  "steps_taken": 3,
+  "stop_reason": "same_failure_3_times",
+  "final_url": "http://127.0.0.1:35985/index.html",
+  "budget_used": 42,
+  "verifier_passed": false,
+  "verifier_details": [
+    "ad hoc goal, keyword check only: 1/5 goal keywords on final page"
+  ]
+}

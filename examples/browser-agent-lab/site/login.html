@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwind Learning - Log in</title>
+</head>
+<body>
+<header>
+  <h1>Northwind Learning</h1>
+</header>
+<main>
+  <h2>Log in</h2>
+  <p>Practice-site login. The only account is the dummy account printed
+     here: username <strong>demo</strong>, password
+     <strong>demo-pass</strong>. It exists only on this local demo site.</p>
+  <form id="login-form">
+    <p><label>Username <input name="username" type="text" autocomplete="off"></label></p>
+    <p><label>Password <input name="password" type="password"></label></p>
+    <p><button type="submit">Log in</button></p>
+    <p id="error"></p>
+  </form>
+</main>
+<footer><p>Northwind Learning is a fictional site used for local agent demos.</p></footer>
+<script>
+document.getElementById('login-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var u = document.querySelector("input[name='username']").value;
+  var p = document.querySelector("input[name='password']").value;
+  if (u === 'demo' && p === 'demo-pass') {
+    // A persistent cookie (30 days), so the session is stored in the
+    // browser profile and survives a restart of the browser.
+    document.cookie = 'bal_session=demo; path=/; max-age=2592000';
+    window.location.href = 'member.html';
+  } else {
+    document.getElementById('error').textContent = 'Invalid username or password.';
+  }
+});
+</script>
+</body>
+</html>

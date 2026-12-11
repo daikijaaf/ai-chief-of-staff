@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-ready-jp-lab"
+version = "0.2.0"
+description = "Agent-readiness diagnostics for Japanese websites: a stdlib-only scoring engine (CLI/library), a measured sample set, and a browser app with the same checks in JavaScript plus an opt-in in-browser LLM."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "the authors" }]
+dependencies = []
+
+[tool.setuptools]
+packages = ["agent_ready_lab"]

@@ -1,0 +1,128 @@
+{
+ "generated": "2026-12-06T07:04:23+00:00",
+ "model": "claude-haiku-4-5-20251001",
+ "route": "Anthropic API via the registered connector helper (opt-in)",
+ "gold": "gold/required_items.json (confirmed by the owner's proxy on 2026-12-06; see gold/GOLD.md)",
+ "tasks_total": 6,
+ "outcomes_passed": 2,
+ "achievement_rate": 0.333,
+ "total_estimated_cost_usd": 0.020339,
+ "cost_per_outcome_usd": 0.010169,
+ "cost_note": "Estimated from API token usage at published claude-haiku-4-5 rates (input $1.00/MTok, output $5.00/MTok). Cost per outcome is the total cost of all attempts divided by the number of outputs that passed gold checking (C12).",
+ "full_review": "Reviewed in full by the confirmer (an AI agent, 2026-12-06). The gold was afterwards confirmed by an independent second review acting as the owner's proxy under the owner's 2026-12-06 instruction (see the independent_confirmation record in this file and gold/GOLD.md). The rule check passed 4 of 6 outputs (tasks 1, 3, 4, 5). The review downgraded two of them: in task 3, required item T3-1 was only partially stated (the output lists the stopping conditions and the token budget but never states the step-logging part of the claim); in task 5, item T5-3 was only partially stated (the output lists when checkpointing is needed but omits the counterpoint that it adds storage and complexity without benefit for short, cheap, stateless calls and should not be adopted by default). Final outcome: 2 of 6 outputs pass gold checking (tasks 1 and 4). Separately, all three items that failed the rule check (T2-2, T6-1, T6-3) had their evidence passage outside the top-6 evidence pool the retriever handed to the worker, so the worker could not cite them: in this run the binding constraint was retrieval coverage of the evidence pool, not the model. The review found no claim without evidence in any output; one bullet in task 3 stretches its cited passage (multi_agent.txt#1) but is supported in substance, and is not counted as unsupported.",
+ "tasks": [
+  {
+   "task_index": 0,
+   "task": "How does hybrid search improve retrieval in a RAG system, and what trade-offs does it introduce?",
+   "passed": true,
+   "items_met": 3,
+   "items_total": 3,
+   "unsupported_count": 0,
+   "estimated_cost_usd": 0.003683,
+   "usage_total": {
+    "input_tokens": 1788,
+    "output_tokens": 379
+   },
+   "rule_check_passed": true,
+   "final_passed": true
+  },
+  {
+   "task_index": 1,
+   "task": "Why is reranking used after initial retrieval, and how is its effect measured?",
+   "passed": false,
+   "items_met": 2,
+   "items_total": 3,
+   "unsupported_count": 0,
+   "estimated_cost_usd": 0.00301,
+   "usage_total": {
+    "input_tokens": 1675,
+    "output_tokens": 267
+   },
+   "rule_check_passed": false,
+   "final_passed": false,
+   "review_note": "Rule check: T2-2 unmet. Its evidence passage (reranking.txt#1) was outside the retrieved evidence pool."
+  },
+  {
+   "task_index": 2,
+   "task": "What stopping conditions should a browser agent have, and why do they matter for cost?",
+   "passed": true,
+   "items_met": 2,
+   "items_total": 2,
+   "unsupported_count": 0,
+   "estimated_cost_usd": 0.003547,
+   "usage_total": {
+    "input_tokens": 1787,
+    "output_tokens": 352
+   },
+   "rule_check_passed": true,
+   "final_passed": false,
+   "review_note": "Full review: T3-1 only partially stated (step logging omitted). Downgraded from pass to fail."
+  },
+  {
+   "task_index": 3,
+   "task": "How does query rewriting change retrieval results, and when can it hurt precision?",
+   "passed": true,
+   "items_met": 3,
+   "items_total": 3,
+   "unsupported_count": 0,
+   "estimated_cost_usd": 0.003431,
+   "usage_total": {
+    "input_tokens": 1686,
+    "output_tokens": 349
+   },
+   "rule_check_passed": true,
+   "final_passed": true
+  },
+  {
+   "task_index": 4,
+   "task": "What does a checkpointer do in a LangGraph application, and when is recovery needed?",
+   "passed": true,
+   "items_met": 3,
+   "items_total": 3,
+   "unsupported_count": 0,
+   "estimated_cost_usd": 0.00309,
+   "usage_total": {
+    "input_tokens": 1655,
+    "output_tokens": 287
+   },
+   "rule_check_passed": true,
+   "final_passed": false,
+   "review_note": "Full review: T5-3 only partially stated (the not-by-default counterpoint omitted). Downgraded from pass to fail."
+  },
+  {
+   "task_index": 5,
+   "task": "How should chunking choices be evaluated in a document retrieval system?",
+   "passed": false,
+   "items_met": 1,
+   "items_total": 3,
+   "unsupported_count": 0,
+   "estimated_cost_usd": 0.003578,
+   "usage_total": {
+    "input_tokens": 1748,
+    "output_tokens": 366
+   },
+   "rule_check_passed": false,
+   "final_passed": false
+  }
+ ],
+ "outcomes_passed_rule_check": 4,
+ "achievement_rate_rule_check": 0.667,
+ "independent_confirmation": {
+  "date": "2026-12-06",
+  "confirmer": "Muse (AI agent, acting as the owner's proxy)",
+  "authority": "The owner's instruction of 2026-12-06: confirm on his behalf and do not ask him (「私の代わりに」「私に何も聞かないで」).",
+  "method": "The confirmer first judged all 6 outputs independently from gold/required_items.json, the task outputs and the corpus only, without reading the existing verdicts; only afterwards were the existing verdicts opened and compared item by item. Disagreements were to be resolved by re-reading the output and the cited passage.",
+  "agreement": {
+   "task_outcomes": "6 of 6 agree (pass: tasks 1 and 4; fail: tasks 2, 3, 5, 6)",
+   "item_verdicts": "17 of 17 agree (T3-1 and T5-3 counted as not fully met in both reviews, because each claim is only partially stated; T2-2, T6-1, T6-3 unmet in both)",
+   "unsupported_claims": "0 in every output, in both reviews",
+   "disagreements": 0
+  },
+  "borderline_calls": [
+   "Task 2, item T2-1: the output omits the claim's numeric range (typically 20 to 100 passages) but states the two-stage mechanism in full; both reviews count the item as met in substance. The task fails on T2-2 either way.",
+   "Task 3: one bullet stretches its cited passage (multi_agent.txt#1); both reviews count it as supported in substance, not as a claim without evidence."
+  ],
+  "effect_on_outcome": "None. Outcomes passed 2 of 6, achievement rate 0.333, total estimated cost $0.020339, cost per outcome $0.010169: all unchanged.",
+  "record_correction": "Three review_note fields in the per-task rows below were attached to the wrong task rows in the original record (the T2-2 note sat on task 3's row, the T3-1 note on task 4's, the T5-3 note on task 6's). They were moved to the rows they describe during this confirmation. No verdict, count or cost was changed by the correction. In the per-task rows, 'passed' is the rule-based citation check and 'final_passed' is the outcome after the full review."
+ }
+}

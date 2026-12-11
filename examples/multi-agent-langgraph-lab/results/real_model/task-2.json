@@ -1,0 +1,99 @@
+{
+  "task_index": 1,
+  "task": "Why is reranking used after initial retrieval, and how is its effect measured?",
+  "criteria": [
+    "reranking",
+    "retrieval",
+    "evaluation metrics"
+  ],
+  "datetime": "2026-12-06T07:04:05+00:00",
+  "model": "claude-haiku-4-5-20251001",
+  "evidence_passages": [
+    "[source: reranking.txt#2]",
+    "[source: reranking.txt#0]",
+    "[source: chunking.txt#2]",
+    "[source: hybrid_search.txt#1]",
+    "[source: rag_overview.txt#2]",
+    "[source: evaluation.txt#0]"
+  ],
+  "prompts": {
+    "worker": "You are the research-and-synthesis worker in a small research pipeline.\nAnswer the task below using ONLY the evidence passages provided. Do not\nuse outside knowledge, and do not state anything the passages do not\nsupport.\n\nTask:\nWhy is reranking used after initial retrieval, and how is its effect measured?\n\nCriteria the answer must cover: reranking, retrieval, evaluation metrics\n\nEvidence passages (cite them exactly in the form [source: file.txt#n],\nusing the citation shown at the start of each passage):\n\n[source: reranking.txt#2] The effect of reranking is measured by comparing retrieval metrics with and without the reranking stage on the same evaluation set. Mean reciprocal rank and recall at 5 are common choices. If reranking does not move these metrics, the added latency and cost are not justified for that collection.\n\n[source: reranking.txt#0] Reranking is a second scoring pass applied after initial retrieval. The first stage retrieves a broad candidate set, typically 20 to 100 passages, using a fast method. A reranking model then reads each candidate together with the query and produces a more accurate relevance score, and the top few passages are kept.\n\n[source: chunking.txt#2] Chunking choices should be evaluated, not guessed. The practical method is to build a small evaluation set of questions with known source passages, then measure recall at k for each chunking strategy on the same set. The strategy with the best retrieval metrics at acceptable index size wins for that collection, and the result rarely transfers unchanged to a different collection.\n\n[source: hybrid_search.txt#1] Combining both result lists usually improves retrieval quality, measured as higher recall at k on evaluation sets. The standard way to merge the lists is reciprocal rank fusion, which scores each document by its ranks in both lists. Hybrid search is the default architecture in most production retrieval systems because the improvement is consistent across domains.\n\n[source: rag_overview.txt#2] RAG systems need evaluation at two levels. Retrieval evaluation checks whether the right passages were found, using metrics such as recall at k and mean reciprocal rank. Answer evaluation checks whether the final response is supported by the retrieved passages and cites them correctly.\n\n[source: evaluation.txt#0] Evaluation of retrieval systems starts with a question set where the correct source passages are known. Recall at k measures the fraction of relevant passages that appear in the first k results. Mean reciprocal rank measures how high the first relevant passage ranks. Both are computed per question and averaged.\n\nOutput format, followed exactly:\n- Write the answer as a list of claim bullets, one claim per bullet,\n  each bullet starting with \"- \".\n- Every claim bullet must end with the citation(s) of the passage(s)\n  that support it, in the exact form [source: file.txt#n]. Copy the\n  citation strings from the passages above; do not invent citation\n  strings, file names, or numbers.\n- Keep each bullet to one claim. Do not merge several claims into one\n  bullet.\n- If one of the criteria is not covered by any provided passage, write\n  exactly one bullet for it in this form:\n  - NO EVIDENCE: the provided passages do not cover <criterion>.\n- Do not add an introduction, a conclusion, headings, or any text\n  outside the bullets.\n",
+    "judge": "You are the judge in a small research pipeline. A worker produced the\nanswer below for the task, using only the evidence passages listed\nafter it. Check the answer; do not rewrite it.\n\nTask:\nWhy is reranking used after initial retrieval, and how is its effect measured?\n\nCriteria the answer had to cover: reranking, retrieval, evaluation metrics\n\nWorker answer:\n- Reranking is used after initial retrieval because the first stage retrieves a broad candidate set using a fast method, and a reranking model then reads each candidate with the query to produce a more accurate relevance score. [source: reranking.txt#0]\n\n- Reranking keeps only the top few passages after producing more accurate relevance scores. [source: reranking.txt#0]\n\n- The effect of reranking is measured by comparing retrieval metrics with and without the reranking stage on the same evaluation set. [source: reranking.txt#2]\n\n- Mean reciprocal rank and recall at 5 are common evaluation metrics for measuring the effect of reranking. [source: reranking.txt#2]\n\n- If reranking does not move the retrieval metrics, the added latency and cost are not justified for that collection. [source: reranking.txt#2]\n\nEvidence passages that were provided to the worker (citation strings\nthe worker was allowed to use):\n\n[source: reranking.txt#2] The effect of reranking is measured by comparing retrieval metrics with and without the reranking stage on the same evaluation set. Mean reciprocal rank and recall at 5 are common choices. If reranking does not move these metrics, the added latency and cost are not justified for that collection.\n\n[source: reranking.txt#0] Reranking is a second scoring pass applied after initial retrieval. The first stage retrieves a broad candidate set, typically 20 to 100 passages, using a fast method. A reranking model then reads each candidate together with the query and produces a more accurate relevance score, and the top few passages are kept.\n\n[source: chunking.txt#2] Chunking choices should be evaluated, not guessed. The practical method is to build a small evaluation set of questions with known source passages, then measure recall at k for each chunking strategy on the same set. The strategy with the best retrieval metrics at acceptable index size wins for that collection, and the result rarely transfers unchanged to a different collection.\n\n[source: hybrid_search.txt#1] Combining both result lists usually improves retrieval quality, measured as higher recall at k on evaluation sets. The standard way to merge the lists is reciprocal rank fusion, which scores each document by its ranks in both lists. Hybrid search is the default architecture in most production retrieval systems because the improvement is consistent across domains.\n\n[source: rag_overview.txt#2] RAG systems need evaluation at two levels. Retrieval evaluation checks whether the right passages were found, using metrics such as recall at k and mean reciprocal rank. Answer evaluation checks whether the final response is supported by the retrieved passages and cites them correctly.\n\n[source: evaluation.txt#0] Evaluation of retrieval systems starts with a question set where the correct source passages are known. Recall at k measures the fraction of relevant passages that appear in the first k results. Mean reciprocal rank measures how high the first relevant passage ranks. Both are computed per question and averaged.\n\nCheck three things:\n1. Coverage: does the answer address every criterion, or mark it as\n   NO EVIDENCE?\n2. Grounding: does every claim bullet carry a citation, and is each\n   cited passage plausibly the evidence for that claim?\n3. Form: is the answer only claim bullets in the required format,\n   with no introduction, conclusion, or extra text?\n\nReply with exactly these three lines, nothing else:\ncoverage: pass|fail - <one short reason>\ngrounding: pass|fail - <one short reason>\nform: pass|fail - <one short reason>\n"
+  },
+  "outputs": {
+    "worker": "- Reranking is used after initial retrieval because the first stage retrieves a broad candidate set using a fast method, and a reranking model then reads each candidate with the query to produce a more accurate relevance score. [source: reranking.txt#0]\n\n- Reranking keeps only the top few passages after producing more accurate relevance scores. [source: reranking.txt#0]\n\n- The effect of reranking is measured by comparing retrieval metrics with and without the reranking stage on the same evaluation set. [source: reranking.txt#2]\n\n- Mean reciprocal rank and recall at 5 are common evaluation metrics for measuring the effect of reranking. [source: reranking.txt#2]\n\n- If reranking does not move the retrieval metrics, the added latency and cost are not justified for that collection. [source: reranking.txt#2]",
+    "judge": "coverage: pass - all three criteria addressed (reranking purpose, retrieval mechanism, evaluation metrics)\ngrounding: pass - all five claims are directly supported by cited passages with accurate evidence matching\nform: pass - answer consists only of claim bullets with citations in required format"
+  },
+  "usage": {
+    "worker": {
+      "input_tokens": 765,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 208,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "judge": {
+      "input_tokens": 910,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 59,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "total": {
+      "input_tokens": 1675,
+      "output_tokens": 267
+    }
+  },
+  "estimated_cost_usd": 0.00301,
+  "gold_check": {
+    "items": [
+      {
+        "item_id": "T2-1",
+        "evidence": [
+          "reranking.txt#0"
+        ],
+        "cited": [
+          "reranking.txt#0"
+        ],
+        "met": true
+      },
+      {
+        "item_id": "T2-2",
+        "evidence": [
+          "reranking.txt#1"
+        ],
+        "cited": [],
+        "met": false
+      },
+      {
+        "item_id": "T2-3",
+        "evidence": [
+          "reranking.txt#2"
+        ],
+        "cited": [
+          "reranking.txt#2"
+        ],
+        "met": true
+      }
+    ],
+    "items_met": 2,
+    "items_total": 3,
+    "claim_bullets": 5,
+    "unsupported_claims": [],
+    "unsupported_count": 0,
+    "fabricated_citations": [],
+    "passed": false
+  }
+}

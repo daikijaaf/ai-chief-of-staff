@@ -1,0 +1,13 @@
+{
+  "goal": "Find the free AI agents course and open Unit 1",
+  "steps_taken": 4,
+  "stop_reason": "goal_achieved",
+  "final_url": "http://127.0.0.1:36939/unit1.html",
+  "budget_used": 61,
+  "verifier_passed": true,
+  "verifier_details": [
+    "URL matches required pattern /unit1\\.html$",
+    "page contains required text: 'Unit 1'",
+    "page contains required text: 'free AI Agents course'"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "generation",
+  "datetime": "2026-12-06T07:04:33+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 559,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 91,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 3,
+  "split": "confirmation",
+  "question": "What is heading aware chunking and how much overlap is used between windows?",
+  "context_chunk_ids": [
+    "02-chunking-strategies#1",
+    "02-chunking-strategies#0",
+    "02-chunking-strategies#2",
+    "04-bm25-and-keyword-search#2",
+    "04-bm25-and-keyword-search#0"
+  ],
+  "input": "Answer the question using only the sources listed below.\n\nQuestion: What is heading aware chunking and how much overlap is used between windows?\n\nSources:\n[02-chunking-strategies#1] Heading Aware Splitting\nHeading aware splitting respects the structure of a document. A chunk never spans two sections, because a section is written about one topic. Short sections are kept whole. Long sections are divided into windows of roughly five hundred to eight hundred tokens with about one hundred tokens of overlap, so a sentence near a boundary still appears in full somewhere.\n\n[02-chunking-strategies#0] Why Chunking Exists\nDocuments are usually too long to index or quote as a whole, so they are divided into smaller pieces called chunks. Chunking, also described as splitting or segmentation, decides the unit that retrieval will return. A chunk that is too small loses context, and a chunk that is too large dilutes the signal with unrelated text.\n\n[02-chunking-strategies#2] Overlap and Metadata\nOverlap costs storage but protects boundary sentences. Every chunk should carry metadata: the source document name, the heading it came from, and a position marker. Without metadata, citations cannot point a reader back to the right place.\n\n[04-bm25-and-keyword-search#2] Tokenization for Japanese\nKeyword search depends on tokenization, splitting text into searchable units. Japanese text has no spaces, so a morphological tokenizer such as Lindera is normally used to find word boundaries. A lightweight fallback is character bigrams, which index every overlapping pair of characters. Bigrams work without a dictionary but produce larger indexes and noisier matches than a real tokenizer.\n\n[04-bm25-and-keyword-search#0] How BM25 Works\nBM25 is a keyword scoring function used in search engines for decades. It scores a document by how often the query terms appear in it, weighted by how rare each term is across the whole corpus. A rare term that appears several times is a strong signal. Common terms count for little.\n\nRules:\n- Use only facts stated in the sources. Do not use outside knowledge.\n- If the sources do not contain the answer, reply with exactly:\n  The sources do not contain the answer.\n- Keep the answer to at most 3 sentences.\n- End your reply with exactly one final line in this form:\n  Cited: <chunk id>, <chunk id>\n  listing only the source ids you actually used, separated by commas.",
+  "output": "Heading aware chunking is a document splitting strategy that respects the structure of a document by ensuring a chunk never spans two sections, since each section covers one topic. Long sections are divided into windows of roughly five hundred to eight hundred tokens with about one hundred tokens of overlap, which ensures that sentences near boundaries still appear in full somewhere. Short sections are kept whole.\n\nCited: [02-chunking-strategies#1]",
+  "cited_chunk_ids": [
+    "02-chunking-strategies#1"
+  ]
+}

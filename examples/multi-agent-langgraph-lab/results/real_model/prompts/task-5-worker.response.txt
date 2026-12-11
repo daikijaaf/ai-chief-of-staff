@@ -1,0 +1,13 @@
+- A checkpointer saves the graph state after each step to a persistent store such as SQLite. [source: langgraph.txt#1]
+
+- Checkpointing makes recovery possible by allowing a run that fails or is interrupted to resume from the last saved state instead of starting over. [source: langgraph.txt#1]
+
+- Checkpointing allows a human to inspect or modify the state between steps. [source: langgraph.txt#1]
+
+- Without a checkpointer, state lives only in memory and is lost when the process ends. [source: langgraph.txt#1]
+
+- Recovery is needed when runs are long. [source: langgraph.txt#2]
+
+- Recovery is needed when a human must approve an intermediate step. [source: langgraph.txt#2]
+
+- Recovery is needed when failure recovery matters. [source: langgraph.txt#2]

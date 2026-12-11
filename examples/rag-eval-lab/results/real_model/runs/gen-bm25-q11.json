@@ -1,0 +1,37 @@
+{
+  "kind": "generation",
+  "datetime": "2026-12-06T07:03:41+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 533,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 133,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "mode": "bm25",
+  "question_index": 11,
+  "split": "confirmation",
+  "question": "Why is reranking applied only to the candidate set and not the whole corpus?",
+  "context_chunk_ids": [
+    "06-reranking#2",
+    "06-reranking#0",
+    "04-bm25-and-keyword-search#0",
+    "05-hybrid-search#2",
+    "01-rag-basics#0"
+  ],
+  "input": "Answer the question using only the sources listed below.\n\nQuestion: Why is reranking applied only to the candidate set and not the whole corpus?\n\nSources:\n[06-reranking#2] Cost and Benefit\nReranking costs extra computation on every question, so it is applied only to the candidate set, never to the whole corpus. Its benefit shows up in the top positions of the ranking, which is exactly where metrics such as MRR are sensitive.\n\n[06-reranking#0] The Two Stage Pattern\nReranking adds a second scoring pass after initial retrieval. The first stage retrieves a generous candidate set, for example twenty passages. The reranker then scores those candidates more carefully and keeps the best few, for example five, for the final answer.\n\n[04-bm25-and-keyword-search#0] How BM25 Works\nBM25 is a keyword scoring function used in search engines for decades. It scores a document by how often the query terms appear in it, weighted by how rare each term is across the whole corpus. A rare term that appears several times is a strong signal. Common terms count for little.\n\n[05-hybrid-search#2] When Hybrid Helps and When It Does Not\nHybrid search helps most on mixed corpora, where some questions use exact technical terms and others are phrased loosely. On a small, uniform corpus the gain can be negligible, and the added complexity is only justified when an evaluation shows a real difference.\n\n[01-rag-basics#0] What RAG Is\nRetrieval augmented generation, usually shortened to RAG, is a pattern where a language model answers a question using documents that a retriever fetched first. Instead of relying only on what the model memorized during training, the system searches a corpus, selects the most relevant passages, and places those passages into the prompt as evidence. The model then writes an answer grounded in the retrieved text.\n\nRules:\n- Use only facts stated in the sources. Do not use outside knowledge.\n- If the sources do not contain the answer, reply with exactly:\n  The sources do not contain the answer.\n- Keep the answer to at most 3 sentences.\n- End your reply with exactly one final line in this form:\n  Cited: <chunk id>, <chunk id>\n  listing only the source ids you actually used, separated by commas.",
+  "output": "According to the sources, reranking is applied only to the candidate set and not the whole corpus because reranking costs extra computation on every question, making it computationally expensive to apply to an entire corpus. Instead, the two-stage pattern uses an initial retrieval to get a generous candidate set (such as twenty passages), and then the reranker scores only those candidates more carefully. The benefit of reranking is most noticeable in the top positions of the ranking, where metrics like MRR are sensitive.\n\nCited: 06-reranking#2, 06-reranking#0",
+  "cited_chunk_ids": [
+    "06-reranking#2",
+    "06-reranking#0"
+  ]
+}

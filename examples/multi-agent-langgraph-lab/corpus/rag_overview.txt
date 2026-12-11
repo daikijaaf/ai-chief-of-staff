@@ -1,0 +1,5 @@
+Retrieval augmented generation (RAG) connects a language model to an external document collection. Documents are split into passages, converted to vector embeddings, and stored in an index. At question time the system retrieves the most relevant passages and places them in the model context, so answers can cite sources outside the model weights.
+
+The quality of a RAG system is bounded by retrieval. If the retriever returns the wrong passages, the generator cannot recover the missing facts. This is why RAG engineering focuses on the retrieval pipeline first: chunking, embedding choice, search method, and reranking all change what the model gets to see.
+
+RAG systems need evaluation at two levels. Retrieval evaluation checks whether the right passages were found, using metrics such as recall at k and mean reciprocal rank. Answer evaluation checks whether the final response is supported by the retrieved passages and cites them correctly.

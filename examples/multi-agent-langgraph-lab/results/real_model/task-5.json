@@ -1,0 +1,101 @@
+{
+  "task_index": 4,
+  "task": "What does a checkpointer do in a LangGraph application, and when is recovery needed?",
+  "criteria": [
+    "checkpointer",
+    "state",
+    "recovery"
+  ],
+  "datetime": "2026-12-06T07:04:18+00:00",
+  "model": "claude-haiku-4-5-20251001",
+  "evidence_passages": [
+    "[source: langgraph.txt#1]",
+    "[source: agents.txt#2]",
+    "[source: langgraph.txt#0]",
+    "[source: langgraph.txt#2]",
+    "[source: agents.txt#0]",
+    "[source: evaluation.txt#1]"
+  ],
+  "prompts": {
+    "worker": "You are the research-and-synthesis worker in a small research pipeline.\nAnswer the task below using ONLY the evidence passages provided. Do not\nuse outside knowledge, and do not state anything the passages do not\nsupport.\n\nTask:\nWhat does a checkpointer do in a LangGraph application, and when is recovery needed?\n\nCriteria the answer must cover: checkpointer, state, recovery\n\nEvidence passages (cite them exactly in the form [source: file.txt#n],\nusing the citation shown at the start of each passage):\n\n[source: langgraph.txt#1] A checkpointer saves the graph state after each step to a persistent store such as SQLite. Checkpointing is what makes recovery possible: a run that fails or is interrupted can resume from the last saved state instead of starting over, and a human can inspect or modify the state between steps. Without a checkpointer, state lives only in memory and is lost when the process ends.\n\n[source: agents.txt#2] State management separates a demo from a system. The agent state should record what has been tried, what succeeded, and what remains, in a form that survives a restart. Frameworks such as LangGraph represent the agent as a graph of nodes over a shared state, which makes the control flow explicit and testable.\n\n[source: langgraph.txt#0] LangGraph models an agent workflow as a graph. Nodes are functions that read and update a shared state, and edges define the order of execution, including conditional edges that route to different nodes based on the state. Parallel branches fan out from one node and join at a later node.\n\n[source: langgraph.txt#2] Checkpointing is needed when runs are long, when a human must approve an intermediate step, or when failure recovery matters. For short, cheap, stateless calls it adds storage and complexity without benefit, so it should be adopted per workflow, not by default.\n\n[source: agents.txt#0] An agent is a program that gives a language model a specific job, a limited set of tools, and a loop: observe the current state, choose an action, execute it, and check progress against the goal. Giving an agent a specific job and limiting its tools are the two design decisions that most affect reliability.\n\n[source: evaluation.txt#1] Small evaluation sets produce noisy numbers. With 30 questions, a score of 0.8 has a wide confidence interval, so small differences between two configurations may be measurement noise rather than a real improvement. Larger sets, or repeated measurement, are needed before claiming one configuration beats another.\n\nOutput format, followed exactly:\n- Write the answer as a list of claim bullets, one claim per bullet,\n  each bullet starting with \"- \".\n- Every claim bullet must end with the citation(s) of the passage(s)\n  that support it, in the exact form [source: file.txt#n]. Copy the\n  citation strings from the passages above; do not invent citation\n  strings, file names, or numbers.\n- Keep each bullet to one claim. Do not merge several claims into one\n  bullet.\n- If one of the criteria is not covered by any provided passage, write\n  exactly one bullet for it in this form:\n  - NO EVIDENCE: the provided passages do not cover <criterion>.\n- Do not add an introduction, a conclusion, headings, or any text\n  outside the bullets.\n",
+    "judge": "You are the judge in a small research pipeline. A worker produced the\nanswer below for the task, using only the evidence passages listed\nafter it. Check the answer; do not rewrite it.\n\nTask:\nWhat does a checkpointer do in a LangGraph application, and when is recovery needed?\n\nCriteria the answer had to cover: checkpointer, state, recovery\n\nWorker answer:\n- A checkpointer saves the graph state after each step to a persistent store such as SQLite. [source: langgraph.txt#1]\n\n- Checkpointing makes recovery possible by allowing a run that fails or is interrupted to resume from the last saved state instead of starting over. [source: langgraph.txt#1]\n\n- Checkpointing allows a human to inspect or modify the state between steps. [source: langgraph.txt#1]\n\n- Without a checkpointer, state lives only in memory and is lost when the process ends. [source: langgraph.txt#1]\n\n- Recovery is needed when runs are long. [source: langgraph.txt#2]\n\n- Recovery is needed when a human must approve an intermediate step. [source: langgraph.txt#2]\n\n- Recovery is needed when failure recovery matters. [source: langgraph.txt#2]\n\nEvidence passages that were provided to the worker (citation strings\nthe worker was allowed to use):\n\n[source: langgraph.txt#1] A checkpointer saves the graph state after each step to a persistent store such as SQLite. Checkpointing is what makes recovery possible: a run that fails or is interrupted can resume from the last saved state instead of starting over, and a human can inspect or modify the state between steps. Without a checkpointer, state lives only in memory and is lost when the process ends.\n\n[source: agents.txt#2] State management separates a demo from a system. The agent state should record what has been tried, what succeeded, and what remains, in a form that survives a restart. Frameworks such as LangGraph represent the agent as a graph of nodes over a shared state, which makes the control flow explicit and testable.\n\n[source: langgraph.txt#0] LangGraph models an agent workflow as a graph. Nodes are functions that read and update a shared state, and edges define the order of execution, including conditional edges that route to different nodes based on the state. Parallel branches fan out from one node and join at a later node.\n\n[source: langgraph.txt#2] Checkpointing is needed when runs are long, when a human must approve an intermediate step, or when failure recovery matters. For short, cheap, stateless calls it adds storage and complexity without benefit, so it should be adopted per workflow, not by default.\n\n[source: agents.txt#0] An agent is a program that gives a language model a specific job, a limited set of tools, and a loop: observe the current state, choose an action, execute it, and check progress against the goal. Giving an agent a specific job and limiting its tools are the two design decisions that most affect reliability.\n\n[source: evaluation.txt#1] Small evaluation sets produce noisy numbers. With 30 questions, a score of 0.8 has a wide confidence interval, so small differences between two configurations may be measurement noise rather than a real improvement. Larger sets, or repeated measurement, are needed before claiming one configuration beats another.\n\nCheck three things:\n1. Coverage: does the answer address every criterion, or mark it as\n   NO EVIDENCE?\n2. Grounding: does every claim bullet carry a citation, and is each\n   cited passage plausibly the evidence for that claim?\n3. Form: is the answer only claim bullets in the required format,\n   with no introduction, conclusion, or extra text?\n\nReply with exactly these three lines, nothing else:\ncoverage: pass|fail - <one short reason>\ngrounding: pass|fail - <one short reason>\nform: pass|fail - <one short reason>\n"
+  },
+  "outputs": {
+    "worker": "- A checkpointer saves the graph state after each step to a persistent store such as SQLite. [source: langgraph.txt#1]\n\n- Checkpointing makes recovery possible by allowing a run that fails or is interrupted to resume from the last saved state instead of starting over. [source: langgraph.txt#1]\n\n- Checkpointing allows a human to inspect or modify the state between steps. [source: langgraph.txt#1]\n\n- Without a checkpointer, state lives only in memory and is lost when the process ends. [source: langgraph.txt#1]\n\n- Recovery is needed when runs are long. [source: langgraph.txt#2]\n\n- Recovery is needed when a human must approve an intermediate step. [source: langgraph.txt#2]\n\n- Recovery is needed when failure recovery matters. [source: langgraph.txt#2]",
+    "judge": "coverage: pass - all three criteria covered: checkpointer function explained, state persistence addressed, recovery needs specified\ngrounding: pass - all seven bullets have appropriate citations to langgraph.txt#1 or langgraph.txt#2, and each passage supports its corresponding claim\nform: pass - answer consists only of claim bullets in the required format with no extraneous text"
+  },
+  "usage": {
+    "worker": {
+      "input_tokens": 757,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 204,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "judge": {
+      "input_tokens": 898,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 83,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "total": {
+      "input_tokens": 1655,
+      "output_tokens": 287
+    }
+  },
+  "estimated_cost_usd": 0.00309,
+  "gold_check": {
+    "items": [
+      {
+        "item_id": "T5-1",
+        "evidence": [
+          "langgraph.txt#1"
+        ],
+        "cited": [
+          "langgraph.txt#1"
+        ],
+        "met": true
+      },
+      {
+        "item_id": "T5-2",
+        "evidence": [
+          "langgraph.txt#1"
+        ],
+        "cited": [
+          "langgraph.txt#1"
+        ],
+        "met": true
+      },
+      {
+        "item_id": "T5-3",
+        "evidence": [
+          "langgraph.txt#2"
+        ],
+        "cited": [
+          "langgraph.txt#2"
+        ],
+        "met": true
+      }
+    ],
+    "items_met": 3,
+    "items_total": 3,
+    "claim_bullets": 7,
+    "unsupported_claims": [],
+    "unsupported_count": 0,
+    "fabricated_citations": [],
+    "passed": true
+  }
+}

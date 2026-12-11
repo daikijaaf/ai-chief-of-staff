@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwind Learning - Course catalogue</title>
+</head>
+<body>
+<header>
+  <h1>Course catalogue</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Course catalogue</a></li>
+      <li><a href="info.html">Official information and opening hours</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <form action="courses.html" method="get" role="search">
+    <label for="q">Search courses</label>
+    <input id="q" name="q" type="search" placeholder="Search courses">
+    <button type="submit">Search</button>
+  </form>
+
+  <h2>All courses</h2>
+  <ul id="course-list">
+    <li data-title="ai agents fundamentals free">
+      <h3>AI Agents Fundamentals</h3>
+      <p>Free course. Build and evaluate simple AI agents, step by step.</p>
+      <p><a href="course-ai-agents.html">AI Agents Fundamentals, free course</a></p>
+    </li>
+    <li data-title="python data analysis paid">
+      <h3>Python for Data Analysis</h3>
+      <p>Paid course. Data cleaning, charts, and reports with Python.</p>
+      <p><a href="course-python.html">Python for Data Analysis course</a></p>
+    </li>
+    <li data-title="spreadsheet basics paid">
+      <h3>Spreadsheet Basics</h3>
+      <p>Paid course. Formulas, pivot tables, and charts.</p>
+      <p><a href="course-spreadsheet.html">Spreadsheet Basics course</a></p>
+    </li>
+  </ul>
+  <script>
+    // Client-side filter so the search box has a real effect on a static site.
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      const needle = q.toLowerCase();
+      document.querySelectorAll('#course-list li').forEach(li => {
+        if (!li.dataset.title.includes(needle.split(' ')[0])) li.style.display = 'none';
+      });
+      document.title = 'Search results for ' + q;
+    }
+  </script>
+</main>
+</body>
+</html>

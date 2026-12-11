@@ -1,0 +1,35 @@
+=== Run log ===
+- planner: criteria fixed as ['stopping conditions', 'browser agent', 'token budget']
+- worker analysis: attempt 1 succeeded
+- worker critique: attempt 1 FAILED (injected failure in worker 'critique' (attempt 1))
+- worker critique: attempt 2 FAILED (injected failure in worker 'critique' (attempt 2))
+- worker critique: running in DEGRADED mode after 2 failures
+- worker research: attempt 1 succeeded
+- Judge: total rubric score 7/9.
+- Judge: research: completeness=pass, citations=pass, structure=pass.
+- Judge: analysis: completeness=pass, coverage=pass, structure=pass.
+- Judge: critique: premise_check=FAIL, attacks_only=pass, specificity=FAIL.
+- Judge: DEGRADED. Worker 'critique' ran in degraded mode. Missing: full premise attack (degraded run produced one generic premise note only).
+
+=== Final output ===
+Task: What stopping conditions should a browser agent have, and why do they matter for cost?
+
+## Research
+Retrieved 3 passage(s) for the task.
+- [source: agents.txt#1] Agents need explicit stopping conditions. Common ones are: the goal is verified as met, a maximum number of steps is reached, the same failure repeats a set number of times, or a token or cost budget is exhausted. Without stopping conditions, a failing agent keeps consuming tokens and can loop indefinitely.
+- [source: browser_agents.txt#1] Browser agents fail in characteristic ways: pages change layout, elements load slowly, and sites block automated traffic. Stopping conditions are therefore part of the design: a maximum step count, a limit on repeated identical failures, and a token budget per run. Every step should be logged with its action and reasoning so a failed run can be replayed and diagnosed.
+- [source: browser_agents.txt#2] Safety boundaries matter because a browser agent acts in the real world. A common rule is to stop before any irreversible action, such as a purchase, a payment, a reservation, or sending a message, and to restrict the agent to an allowlist of domains for the task.
+
+## Analysis
+Analysis against the task criteria:
+- Criterion 'stopping conditions': addressed. Evidence [source: agents.txt#1] discusses stopping conditions directly.
+- Criterion 'browser agent': addressed. Evidence [source: agents.txt#1] discusses browser agent directly.
+- Criterion 'token budget': addressed. Evidence [source: agents.txt#1] discusses token budget directly.
+
+## Critique
+DEGRADED critique output. Premise challenge 1: the task statement was not fully checked; its premises are unverified.
+
+## Judge verdict
+Rubric total: 7/9.
+DEGRADED: worker 'critique' ran in degraded mode. Missing: full premise attack (degraded run produced one generic premise note only).
+Worker attempts: {'analysis': 1, 'critique': 3, 'research': 1}. Model-call equivalents used: 7.

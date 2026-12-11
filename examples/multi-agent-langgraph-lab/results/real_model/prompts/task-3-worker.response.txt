@@ -1,0 +1,15 @@
+- A browser agent should have a stopping condition when the goal is verified as met. [source: agents.txt#1]
+
+- A browser agent should have a stopping condition based on a maximum number of steps being reached. [source: agents.txt#1]
+
+- A browser agent should have a stopping condition when the same failure repeats a set number of times. [source: agents.txt#1]
+
+- A browser agent should have a stopping condition when a token or cost budget is exhausted. [source: agents.txt#1]
+
+- Stopping conditions matter for cost because without them, a failing agent keeps consuming tokens and can loop indefinitely. [source: agents.txt#1]
+
+- Browser agents fail in characteristic ways including pages changing layout, elements loading slowly, and sites blocking automated traffic, which makes stopping conditions essential to their design. [source: browser_agents.txt#1]
+
+- A token budget per run is a stopping condition that should be part of browser agent design. [source: browser_agents.txt#1]
+
+- Stopping conditions matter for cost because each step in an agent consumes tokens, and coordination failures or retry loops that lack explicit stopping conditions can multiply token cost. [source: multi_agent.txt#1]

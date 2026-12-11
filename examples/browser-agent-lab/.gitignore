@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+runs/*
+!runs/sample-summary.md
+.pytest_cache/
+# The staged sample output (see sample-output/INDEX.md) is kept in the
+# repository. Future runs still write under runs/ and stay excluded.
+!sample-output/
+!sample-output/INDEX.md
+!sample-output/goal-a/
+!sample-output/goal-a/**
+!sample-output/goal-b/
+!sample-output/goal-b/**
+!sample-output/goal-impossible/
+!sample-output/goal-impossible/**

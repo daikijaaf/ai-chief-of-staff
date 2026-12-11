@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# Note: results/ is intentionally kept in the repository so the
+# evaluation output is visible without running the code.

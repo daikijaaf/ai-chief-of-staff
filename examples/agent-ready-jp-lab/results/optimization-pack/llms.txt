@@ -1,0 +1,70 @@
+<!-- 自動生成された下書きです。内容を確認し、不要なリンクを除いてから /llms.txt として公開してください。生成元: agent-ready-jp-lab -->
+# スモールビジネスを世界の主役に freee株式会社
+
+> freeeはすべてのスモールビジネスを支える統合型経営プラットフォームです。従来バラバラに存在していた業務やデータをフロントオフィスからバックオフィスまで一気通貫させ、誰もが自由に経営を行えること目指します。
+
+トップページ: https://www.freee.co.jp/
+
+## 主要セクション（見出しより）
+- freee会計
+- freee開業
+- freee会社設立
+- freee会計
+- freee人事労務
+- freee販売
+- 士業向け 総合サイト
+- 士業向け AIサイト
+- 面倒な作業は、AIへ。経営をもっと、自由に。
+- すべてのスモールビジネスを支える統合型経営プラットフォーム
+- 法人のお客さまへ
+- 個人事業主・副業のお客さまへ
+- 法人のお客さまへ
+- 個人事業主のお客さまへ
+- freeeなら必ず、最適なサービスに出会える
+- freeeではさまざまなバックオフィス領域の課題解決への手段を紹介しています。
+- 経理・財務
+- 人事労務
+- 販売管理
+- 起業・会社設立
+
+## 主要リンク
+- [freee会計会計/確定申告をラクに](https://www.freee.co.jp/accounting/individual/)
+- [freee開業無料で開業届作成](https://www.freee.co.jp/opening/)
+- [freee会社設立設立手続の無料サポート](https://www.freee.co.jp/launch/)
+- [個人事業主向けの製品を見る](https://www.freee.co.jp/personal-business/)
+- [freee会計法人向け経理・会計](https://www.freee.co.jp/accounting/)
+- [freee人事労務勤怠管理・給与計算・年末調整](https://www.freee.co.jp/hr/)
+- [freee販売案件ごとの収支や情報を一元管理](https://www.freee.co.jp/sales-management/)
+- [すべての製品を見る](https://www.freee.co.jp/products/)
+- [料金](https://www.freee.co.jp/pricing/)
+- [導入事例](https://www.freee.co.jp/cases/)
+- [freee AI](https://www.freee.co.jp/ai/)
+- [資料をダウンロード](https://www.freee.co.jp/resources/01/)
+- [資料ダウンロード](https://www.freee.co.jp/hr/resources/top/)
+- [法人の申告書作成も自分でかんたんにfreee申告](https://www.freee.co.jp/tax-filing/)
+- [自動処理でグループ経理の生産性を向上freee連結会計](https://www.freee.co.jp/consolidated-accounting/)
+- [月次決算の早期化から予実分析まで完結freee経営管理](https://www.freee.co.jp/business-management/)
+- [新基準・監査対応の固定資産管理クラウドfreee固定資産](https://www.freee.co.jp/fixed-assets/)
+- [工数管理、労務費管理をとことん楽にfreee工数管理](https://www.freee.co.jp/project-management/)
+- [インボイス制度に対応した請求書発行freee請求書](https://www.freee.co.jp/invoice/)
+- [毎月の複雑な入金突合・消込作業を自動化freee請求書 債権管理](https://www.freee.co.jp/invoice/receivable-management/)
+- [EC・店舗・卸の在庫情報を一元管理freee在庫管理](https://www.freee.co.jp/inventory-management/)
+- [フォーム登録でインボイス申請書類作成freeeインボイス登録申請ナビ](https://www.freee.co.jp/accounting/invoice-register/)
+- [会社の支出を思いのままにfreee支出管理](https://www.freee.co.jp/spend-management/)
+- [経費精算をまるごと効率化freee経費精算](https://www.freee.co.jp/expenses/)
+- [書類保存、請求書処理のストレスをゼロにfreee支出管理 受取請求書](https://www.freee.co.jp/invoice-receipt/)
+- [請求書受領に関わる業務をまるっと外部委託freee支出管理 受取請求書アシスト](https://www.freee.co.jp/accounting-outsourcing/)
+- [店舗と本社間の小口現金管理は全ておまかせfreee支出管理 小口現金](https://www.freee.co.jp/spend-management/petty-cash/)
+- [安全で正確な銀行振込機能freee振込](https://www.freee.co.jp/transfer/)
+- [個人事業主、起業直後、法人も発行可能freeeカード](https://www.freee.co.jp/card/)
+- [振込業務の負荷やリスクをまるごと解決freee支払](https://www.freee.co.jp/payment/)
+
+## 必須情報・連絡先
+- [特定商取引法に基づく表記](https://www.freee.co.jp/trade/)
+- [プライバシーポリシー](https://www.freee.co.jp/privacy_policy/)
+- [利用規約](https://www.freee.co.jp/terms/)
+- [会社概要・運営者情報](https://corp.freee.co.jp/)
+- [FAQ・ヘルプ](https://www.freee.co.jp/helpdesk/)
+
+## 構造化データで宣言されている情報
+- Organization

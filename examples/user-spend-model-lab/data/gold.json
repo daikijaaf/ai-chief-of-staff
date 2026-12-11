@@ -1,0 +1,209 @@
+{
+ "gold": [
+  {
+   "expected_form": "auto_platform",
+   "expected_item": "動画配信サブスクリプション",
+   "item": "動画配信サブスクリプション",
+   "store": "アプリストア自動更新"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "電気料金",
+   "item": "電気料金",
+   "store": "電力会社（口座振替）"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "家賃",
+   "item": "家賃",
+   "store": "不動産会社（口座振替）"
+  },
+  {
+   "expected_form": "store_cash",
+   "expected_item": "米",
+   "item": "米",
+   "store": "スーパー（現金）"
+  },
+  {
+   "expected_form": "ec_card",
+   "expected_item": "米",
+   "item": "米",
+   "store": "ネットスーパー（カード）"
+  },
+  {
+   "expected_form": "teiki_card",
+   "expected_item": "食品定期便",
+   "item": "食品定期便",
+   "store": "定期便（カード）"
+  },
+  {
+   "expected_form": "app_inapp",
+   "expected_item": "ゲーム内課金",
+   "item": "ゲームアプリ課金（ガチャ）",
+   "store": "ゲームアプリ内"
+  },
+  {
+   "expected_form": "ec_card",
+   "expected_item": "電子書籍（買い切り）",
+   "item": "電子書籍購入",
+   "store": "電子書籍ストア（ブラウザ）"
+  },
+  {
+   "expected_form": "face_card",
+   "expected_item": "温泉・公衆浴場",
+   "item": "日帰り温泉入浴",
+   "store": "温泉施設"
+  },
+  {
+   "expected_form": "ec_reserve",
+   "expected_item": "宿泊料",
+   "item": "家族旅行の宿泊予約",
+   "store": "旅行予約サイト"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "ギフトカード・プリペイド購入",
+   "item": "ギフトカード購入",
+   "store": "コンビニ"
+  },
+  {
+   "expected_form": "auto_card",
+   "expected_item": "携帯電話通信料",
+   "item": "スマホ料金",
+   "store": "キャリア自動更新（カード）"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "英会話月謝",
+   "item": "子ども英会話月謝",
+   "store": "英会話教室（口座振替）"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "冷蔵庫",
+   "item": "冷蔵庫購入",
+   "store": "家電量販店（カード）"
+  },
+  {
+   "expected_form": "ec_card",
+   "expected_item": "冷蔵庫",
+   "item": "冷蔵庫購入",
+   "store": "ECサイト（カード）"
+  },
+  {
+   "expected_form": "face_cash",
+   "expected_item": "理美容サービス",
+   "item": "美容室カット",
+   "store": "美容室（現金）"
+  },
+  {
+   "expected_form": "face_cash",
+   "expected_item": "外来診療",
+   "item": "病院で診察",
+   "store": "病院（現金）"
+  },
+  {
+   "expected_form": "face_qr",
+   "expected_item": "鉄道運賃",
+   "item": "電車代",
+   "store": "交通系IC（電子マネー）"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "ガソリン",
+   "item": "ガソリン給油",
+   "store": "ガソリンスタンド（カード）"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "生命保険料",
+   "item": "生命保険料",
+   "store": "保険会社（口座振替）"
+  },
+  {
+   "expected_form": "auto_card",
+   "expected_item": "スポーツジム月会費",
+   "item": "スポーツジム月会費",
+   "store": "ジム（カード自動更新）"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "新聞定期購読",
+   "item": "新聞定期購読",
+   "store": "新聞店（口座振替）"
+  },
+  {
+   "expected_form": "store_qr",
+   "expected_item": "カップ麺",
+   "item": "カップ麺",
+   "store": "コンビニ（QR決済）"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "ビール",
+   "item": "ビール",
+   "store": "スーパー（カード）"
+  },
+  {
+   "expected_form": "ec_reserve",
+   "expected_item": "映画・演劇入場料",
+   "item": "映画チケット",
+   "store": "予約サイト"
+  },
+  {
+   "expected_form": "ec_reserve",
+   "expected_item": "テーマパーク入場料",
+   "item": "テーマパーク入場券",
+   "store": "公式サイト（オンライン予約）"
+  },
+  {
+   "expected_form": "bank_year",
+   "expected_item": "大学授業料",
+   "item": "大学授業料",
+   "store": "大学（口座振替・年額）"
+  },
+  {
+   "expected_form": "auto_year",
+   "expected_item": "自動車保険",
+   "item": "自動車保険",
+   "store": "保険会社（年払い・カード）"
+  },
+  {
+   "expected_form": "auto_platform",
+   "expected_item": "クラウドストレージ",
+   "item": "クラウドストレージ",
+   "store": "自動更新（プラットフォーム）"
+  },
+  {
+   "expected_form": "face_cash",
+   "expected_item": "処方箋薬",
+   "item": "処方箋薬",
+   "store": "薬局（現金）"
+  },
+  {
+   "expected_form": "app_order",
+   "expected_item": "調理済みデリバリー食品",
+   "item": "ピザのデリバリー注文",
+   "store": "フードデリバリーアプリ"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "洗濯・台所洗剤",
+   "item": "洗剤まとめ買い",
+   "store": "ドラッグストア（カード）"
+  },
+  {
+   "expected_form": "store_cash",
+   "expected_item": "こづかい（使途不明）",
+   "item": "こづかい",
+   "store": "現金"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "子どもへの仕送り",
+   "item": "子どもへの仕送り",
+   "store": "銀行（口座振替）"
+  }
+ ],
+ "note": "タクソノミー著者自身の期待ラベル(第三者による人の確認ではない)。詳細は data/LABELING.md。"
+}

@@ -1,0 +1,9 @@
+- Reranking is used after initial retrieval because the first stage retrieves a broad candidate set using a fast method, and a reranking model then reads each candidate with the query to produce a more accurate relevance score. [source: reranking.txt#0]
+
+- Reranking keeps only the top few passages after producing more accurate relevance scores. [source: reranking.txt#0]
+
+- The effect of reranking is measured by comparing retrieval metrics with and without the reranking stage on the same evaluation set. [source: reranking.txt#2]
+
+- Mean reciprocal rank and recall at 5 are common evaluation metrics for measuring the effect of reranking. [source: reranking.txt#2]
+
+- If reranking does not move the retrieval metrics, the added latency and cost are not justified for that collection. [source: reranking.txt#2]

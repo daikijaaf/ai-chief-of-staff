@@ -1,0 +1,93 @@
+{
+  "generated_answers": {
+    "per_mode": {
+      "bm25": 41,
+      "hybrid_rewrite_rerank": 41
+    },
+    "total": 82,
+    "estimated_cost_usd": 0.0798
+  },
+  "stage2_confirmation": {
+    "per_mode": {
+      "bm25": {
+        "checked": 20,
+        "model_supported": 19,
+        "reader_supported": 18,
+        "both_supported": 18,
+        "agree": 19,
+        "reader_missing": 0,
+        "model_supported_rate": 0.95,
+        "reader_supported_rate": 0.9,
+        "both_supported_rate": 0.9,
+        "agreement_rate": 0.95
+      },
+      "hybrid_rewrite_rerank": {
+        "checked": 20,
+        "model_supported": 19,
+        "reader_supported": 18,
+        "both_supported": 18,
+        "agree": 19,
+        "reader_missing": 0,
+        "model_supported_rate": 0.95,
+        "reader_supported_rate": 0.9,
+        "both_supported_rate": 0.9,
+        "agreement_rate": 0.95
+      }
+    },
+    "overall": {
+      "checked": 40,
+      "model_supported": 38,
+      "reader_supported": 36,
+      "both_supported": 36,
+      "agree": 38,
+      "reader_missing": 0,
+      "model_supported_rate": 0.95,
+      "reader_supported_rate": 0.9,
+      "both_supported_rate": 0.9,
+      "agreement_rate": 0.95
+    },
+    "estimated_cost_usd": 0.0236
+  },
+  "stage2_tuning_pilot": {
+    "per_mode": {
+      "bm25": {
+        "checked": 5,
+        "model_supported": 5,
+        "reader_supported": 0,
+        "both_supported": 0,
+        "agree": 0,
+        "reader_missing": 5,
+        "model_supported_rate": 1.0,
+        "reader_supported_rate": null,
+        "both_supported_rate": null,
+        "agreement_rate": null
+      },
+      "hybrid_rewrite_rerank": {
+        "checked": 5,
+        "model_supported": 5,
+        "reader_supported": 0,
+        "both_supported": 0,
+        "agree": 0,
+        "reader_missing": 5,
+        "model_supported_rate": 1.0,
+        "reader_supported_rate": null,
+        "both_supported_rate": null,
+        "agreement_rate": null
+      }
+    },
+    "overall": {
+      "checked": 10,
+      "model_supported": 10,
+      "reader_supported": 0,
+      "both_supported": 0,
+      "agree": 0,
+      "reader_missing": 10,
+      "model_supported_rate": 1.0,
+      "reader_supported_rate": null,
+      "both_supported_rate": null,
+      "agreement_rate": null
+    },
+    "estimated_cost_usd": 0.0063
+  },
+  "estimated_total_cost_usd": 0.1097
+}

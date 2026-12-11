@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Chromium for Playwright
+        run: python -m playwright install --with-deps chromium
+
+      # The suite includes the browser-dependent smoke tests in
+      # tests/test_smoke.py, which launch headless Chromium against
+      # the local demo site, plus the safety gate unit tests in
+      # tests/test_safety.py.
+      - name: Run tests
+        run: python -m unittest discover -s tests

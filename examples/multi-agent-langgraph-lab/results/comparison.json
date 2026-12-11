@@ -1,0 +1,96 @@
+{
+  "tasks": [
+    {
+      "task": "How does hybrid search improve retrieval in a RAG system, and what trade-offs does it introduce?",
+      "multi_agent": {
+        "completed": true,
+        "score": 10.0,
+        "calls": 5
+      },
+      "single_agent": {
+        "completed": true,
+        "score": 8.0,
+        "calls": 1
+      }
+    },
+    {
+      "task": "Why is reranking used after initial retrieval, and how is its effect measured?",
+      "multi_agent": {
+        "completed": true,
+        "score": 10.0,
+        "calls": 5
+      },
+      "single_agent": {
+        "completed": true,
+        "score": 9.0,
+        "calls": 1
+      }
+    },
+    {
+      "task": "What stopping conditions should a browser agent have, and why do they matter for cost?",
+      "multi_agent": {
+        "completed": true,
+        "score": 10.0,
+        "calls": 5
+      },
+      "single_agent": {
+        "completed": true,
+        "score": 9.0,
+        "calls": 1
+      }
+    },
+    {
+      "task": "How does query rewriting change retrieval results, and when can it hurt precision?",
+      "multi_agent": {
+        "completed": true,
+        "score": 10.0,
+        "calls": 5
+      },
+      "single_agent": {
+        "completed": true,
+        "score": 9.0,
+        "calls": 1
+      }
+    },
+    {
+      "task": "What does a checkpointer do in a LangGraph application, and when is recovery needed?",
+      "multi_agent": {
+        "completed": true,
+        "score": 10.0,
+        "calls": 5
+      },
+      "single_agent": {
+        "completed": true,
+        "score": 9.0,
+        "calls": 1
+      }
+    },
+    {
+      "task": "How should chunking choices be evaluated in a document retrieval system?",
+      "multi_agent": {
+        "completed": true,
+        "score": 10.0,
+        "calls": 5
+      },
+      "single_agent": {
+        "completed": true,
+        "score": 9.0,
+        "calls": 1
+      }
+    }
+  ],
+  "summary": {
+    "multi_agent": {
+      "completion_rate": 1.0,
+      "mean_score": 10.0,
+      "mean_calls": 5.0,
+      "total_calls": 30
+    },
+    "single_agent": {
+      "completion_rate": 1.0,
+      "mean_score": 8.83,
+      "mean_calls": 1.0,
+      "total_calls": 6
+    }
+  }
+}

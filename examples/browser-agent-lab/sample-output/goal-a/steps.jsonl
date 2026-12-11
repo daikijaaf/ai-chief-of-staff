@@ -1,0 +1,4 @@
+{"step": 1, "url": "http://127.0.0.1:36939/index.html", "action": "click", "reason": "label 'Course catalogue' scored 2 against goal keywords ['free', 'ai', 'agents', 'course', 'unit', '1']", "cost_units": 14, "screenshot": "step-01.png"}
+{"step": 2, "url": "http://127.0.0.1:36939/courses.html", "action": "click", "reason": "label 'AI Agents Fundamentals, free course' scored 10 against goal keywords ['free', 'ai', 'agents', 'course', 'unit', '1']", "cost_units": 18, "screenshot": "step-02.png"}
+{"step": 3, "url": "http://127.0.0.1:36939/course-ai-agents.html", "action": "click", "reason": "label 'Unit 1: The agent loop' scored 6 against goal keywords ['free', 'ai', 'agents', 'course', 'unit', '1']", "cost_units": 16, "screenshot": "step-03.png"}
+{"step": 4, "url": "http://127.0.0.1:36939/unit1.html", "action": "stop", "reason": "goal achieved, confirmed by the verifier", "cost_units": 13, "screenshot": "step-04.png"}

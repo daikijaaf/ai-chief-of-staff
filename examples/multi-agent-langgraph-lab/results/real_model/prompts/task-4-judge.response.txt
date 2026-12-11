@@ -1,0 +1,3 @@
+coverage: pass - all three criteria addressed: query rewriting (bullets 1-2), retrieval (bullets 2-3), precision (bullet 4)
+grounding: pass - all seven bullets have citations, and each cited passage supports its corresponding claim
+form: pass - answer consists entirely of claim bullets in the required format with no extraneous text

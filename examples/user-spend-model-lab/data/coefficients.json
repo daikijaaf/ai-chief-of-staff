@@ -1,0 +1,187 @@
+{
+ "money_allocation": {
+  "channel_coef": {
+   "EC": {
+    "assumption": true,
+    "rationale": "基準値。まとめ買いで単価は上がるが頻度で相殺されると仮置き。",
+    "value": 1.0
+   },
+   "アプリ内": {
+    "assumption": true,
+    "rationale": "アプリ内課金は少額の単発が多いという一般的な傾向の仮置き。基準より小さな枠にする。",
+    "value": 0.85
+   },
+   "実店舗": {
+    "assumption": true,
+    "rationale": "基準値。現物をその場で買う購買の平均的な枠。",
+    "value": 1.0
+   },
+   "対面サービス": {
+    "assumption": true,
+    "rationale": "役務は人件費を含む分、物販よりやや大きな枠になるという仮置き。",
+    "value": 1.05
+   },
+   "自動更新": {
+    "assumption": true,
+    "rationale": "契約型は固定額が毎月確実に出ていくため、同じ基礎重みでも配分枠を大きめに取る仮置き。",
+    "value": 1.15
+   }
+  },
+  "decision_coef": {
+   "契約": {
+    "assumption": true,
+    "rationale": "契約支出は解約しない限り続くため、月次配分では重く出るという仮置き。",
+    "value": 1.2
+   },
+   "習慣": {
+    "assumption": true,
+    "rationale": "習慣購買は安定して繰り返される分、やや重いという仮置き。",
+    "value": 1.05
+   },
+   "衝動": {
+    "assumption": true,
+    "rationale": "衝動購買は起きない月もあるため、月平均では軽く出るという仮置き。",
+    "value": 0.8
+   },
+   "計画": {
+    "assumption": true,
+    "rationale": "基準値。",
+    "value": 1.0
+   }
+  },
+  "formula": "配分はアンカー(家計調査の中分類)ごとに行う。リーフの重み = 品目の基礎重み(base_weight, data/hierarchy.json) × channel_coef × decision_coef × necessity_coef × frequency_coef(いずれもリーフの属性ラベルから引く)。中分類アンカーごとに、重みの比率でアンカー金額を配分し、円単位の端数は最大剰余法で調整して、リーフ合計をアンカー金額と完全一致させる。単身世帯モデルは、大費目アンカー(単身)ごとに同じ重みで配分する(単身の中分類は公表されていないため)。",
+  "frequency_coef": {
+   "年1回以下": {
+    "assumption": true,
+    "rationale": "同上。",
+    "value": 0.8
+   },
+   "年数回": {
+    "assumption": true,
+    "rationale": "同上。",
+    "value": 0.85
+   },
+   "数か月に1回": {
+    "assumption": true,
+    "rationale": "低頻度は月平均に直すと薄まるという仮置き。",
+    "value": 0.9
+   },
+   "月1回": {
+    "assumption": true,
+    "rationale": "基準値。",
+    "value": 1.0
+   },
+   "月複数回": {
+    "assumption": true,
+    "rationale": "同上。",
+    "value": 1.05
+   },
+   "毎日": {
+    "assumption": true,
+    "rationale": "高頻度の分類は件数の多さで月次枠が膨らむという仮置き。",
+    "value": 1.3
+   },
+   "週1回程度": {
+    "assumption": true,
+    "rationale": "同上。",
+    "value": 1.1
+   },
+   "週複数回": {
+    "assumption": true,
+    "rationale": "同上。",
+    "value": 1.2
+   }
+  },
+  "necessity_coef": {
+   "必須": {
+    "assumption": true,
+    "rationale": "必需支出は削られにくく、配分の下限が固いという仮置き。",
+    "value": 1.15
+   },
+   "準必須": {
+    "assumption": true,
+    "rationale": "基準値。",
+    "value": 1.0
+   },
+   "選択的": {
+    "assumption": true,
+    "rationale": "選択的支出は月による変動が大きく、平均ではやや軽いという仮置き。",
+    "value": 0.9
+   }
+  }
+ },
+ "note": "ここにある数値はすべて仮定である(assumption: true)。実測ではない。各係数に、なぜその値かを rationale に書く。係数を変えると配分は変わる。Explorer画面(site/explorer.html)では係数を書き換えて即再計算できる。",
+ "numeric_fields": {
+  "fields": [
+   "amount_2plus_yen",
+   "amount_single_yen",
+   "events_per_month",
+   "avg_ticket_yen",
+   "purchase_minutes_per_month",
+   "use_minutes_per_month",
+   "share_pct"
+  ],
+  "note": "リーフごとに保存される数値項目は7つ。再計算検証はこの7項目×全リーフに階層合計チェックを加えて行う。"
+ },
+ "time_model": {
+  "anchor_note": "時間側の実測アンカーはない(data/anchors.json 参照)。時間はすべて係数モデル内の推計である。",
+  "formula": "件数/月 = リーフ金額(二人以上) ÷ 典型的単価(ticket_yen, data/hierarchy.json、仮定)。1件あたり金額 = 金額 ÷ 件数(単価と一致するように定義される)。購買時間/月 = 件数 × purchase_minutes_per_event(購買時間区分の係数)。消費時間/月 = 消費時間区分が『あり・◯時間』のとき 件数 × use_minutes_per_event、『継続的』のとき use_minutes_monthly、『なし』のとき 0。通信・光熱などの基盤サービスは消費時間を数えない。",
+  "purchase_minutes_per_event": {
+   "なし（自動）": {
+    "assumption": true,
+    "rationale": "自動更新は本人が操作しないため購買時間ゼロ。",
+    "value": 0
+   },
+   "旅行級": {
+    "assumption": true,
+    "rationale": "旅行計画のように半日単位で調べる購買の仮置き。",
+    "value": 240
+   },
+   "普通": {
+    "assumption": true,
+    "rationale": "探す・比べる・移動を含む通常の買い物の仮置き。",
+    "value": 20
+   },
+   "短い": {
+    "assumption": true,
+    "rationale": "レジ・タップ程度の操作の仮置き。",
+    "value": 5
+   },
+   "長い": {
+    "assumption": true,
+    "rationale": "比較検討や手続きを要する購買の仮置き。",
+    "value": 60
+   }
+  },
+  "use_minutes_monthly": {
+   "継続的": {
+    "assumption": true,
+    "rationale": "サブスクリプション等の継続利用は件数に依らず月600分(1日20分)使うという仮置き。",
+    "value": 600
+   }
+  },
+  "use_minutes_per_event": {
+   "あり・中時間": {
+    "assumption": true,
+    "rationale": "食事・鑑賞・レッスン等の仮置き。",
+    "value": 120
+   },
+   "あり・短時間": {
+    "assumption": true,
+    "rationale": "1回あたり30分程度の使用の仮置き。",
+    "value": 30
+   },
+   "あり・長時間": {
+    "assumption": true,
+    "rationale": "宿泊・終日レジャー等の仮置き。",
+    "value": 480
+   },
+   "なし": {
+    "assumption": true,
+    "rationale": "使う時間が購買に紐づかないもの(基盤サービス、贈答など)。",
+    "value": 0
+   }
+  }
+ },
+ "title": "係数モデル: アンカーをリーフへ配分する係数"
+}

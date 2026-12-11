@@ -1,0 +1,36 @@
+{
+  "kind": "generation",
+  "datetime": "2026-12-06T07:04:54+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 543,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 16,
+  "split": "tuning",
+  "question": "What roles do a planner, worker agents, and a judge play in a multi agent system?",
+  "context_chunk_ids": [
+    "09-multi-agent-systems#0",
+    "09-multi-agent-systems#1",
+    "09-multi-agent-systems#2",
+    "11-agent-reliability#1",
+    "10-browser-agents#1"
+  ],
+  "input": "Answer the question using only the sources listed below.\n\nQuestion: What roles do a planner, worker agents, and a judge play in a multi agent system?\n\nSources:\n[09-multi-agent-systems#0] Roles and Decomposition\nA multi agent system splits one job between several specialized agents. A planner decomposes a task into subtasks, worker agents carry them out in parallel, and a judge agent reviews the outputs against a rubric. Giving each agent a specific job, rather than every tool and a vague instruction, makes behavior easier to predict and debug.\n\n[09-multi-agent-systems#1] State Management\nAgents that run for many steps need explicit state management: what has been done, what each worker produced, and what remains. Frameworks such as LangGraph model the work as a graph of nodes with a shared state object, and checkpoints let a long run resume after a failure instead of starting over.\n\n[09-multi-agent-systems#2] Comparing Against a Single Agent\nA multi agent design is not automatically better. The honest comparison runs the same tasks with one agent and with several, at a similar total token budget, and compares success rate and quality. Coordination overhead is real, and for simple tasks a single agent often wins.\n\n[11-agent-reliability#1] Stopping Conditions\nEvery agent run needs explicit stopping conditions: the goal is met, a maximum step count is reached, the same failure repeats, or a token budget is exhausted. Stopping is a success of the control design, not a failure of the agent, because a run that stops with a clear reason can be inspected and resumed.\n\n[10-browser-agents#1] Tools and Page Navigation\nThe agent's tools are browser actions: open a page, follow a link, fill a form field, scroll, and read text. Web navigation fails often in practice, because pages change layout, load slowly, or block automated access. An agent design must expect failed actions as a normal case, not an exception.\n\nRules:\n- Use only facts stated in the sources. Do not use outside knowledge.\n- If the sources do not contain the answer, reply with exactly:\n  The sources do not contain the answer.\n- Keep the answer to at most 3 sentences.\n- End your reply with exactly one final line in this form:\n  Cited: <chunk id>, <chunk id>\n  listing only the source ids you actually used, separated by commas.",
+  "output": "In a multi-agent system, a **planner** decomposes a task into subtasks, **worker agents** carry out those subtasks in parallel, and a **judge agent** reviews the outputs against a rubric. This division of labor makes behavior easier to predict and debug compared to giving each agent every tool and vague instructions.\n\nCited: 09-multi-agent-systems#0",
+  "cited_chunk_ids": [
+    "09-multi-agent-systems#0"
+  ]
+}

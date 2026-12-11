@@ -1,0 +1,3 @@
+coverage: pass - all three criteria addressed: hybrid search explained, retrieval quality improvements detailed, and trade-offs comprehensively covered
+grounding: pass - all seven bullets carry appropriate citations to hybrid_search.txt passages that support the claims
+form: pass - answer consists entirely of claim bullets in the required format with no extraneous text

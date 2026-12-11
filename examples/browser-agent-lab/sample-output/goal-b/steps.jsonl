@@ -1,0 +1,2 @@
+{"step": 1, "url": "http://127.0.0.1:41517/index.html", "action": "click", "reason": "label 'Official information and opening hours' scored 12 against goal keywords ['opening', 'hours', 'closing', 'day', 'official', 'information']", "cost_units": 14, "screenshot": "step-01.png"}
+{"step": 2, "url": "http://127.0.0.1:41517/info.html", "action": "stop", "reason": "goal achieved, confirmed by the verifier", "cost_units": 13, "screenshot": "step-02.png"}

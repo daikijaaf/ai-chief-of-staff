@@ -1,0 +1,3 @@
+coverage: pass - all three criteria (chunking, evaluation, retrieval) are addressed with multiple claims
+grounding: pass - all ten bullets have citations and each cited passage supports its corresponding claim
+form: pass - answer contains only claim bullets in the required format with no extra text

@@ -1,0 +1,35 @@
+{
+  "kind": "stage2_check",
+  "split": "confirmation",
+  "mode": "hybrid_rewrite_rerank",
+  "question_index": 27,
+  "question": "Why does a common word count for less than a rare word in keyword scoring?",
+  "answer_output": "According to the sources, a common word counts for less than a rare word in keyword scoring because BM25 weights query terms by how rare each term is across the whole corpus. A rare term that appears several times is a strong signal, while common terms count for little because they provide less distinctive information for ranking documents.\n\nCited: 04-bm25-and-keyword-search#0",
+  "cited_chunk_ids": [
+    "04-bm25-and-keyword-search#0"
+  ],
+  "valid_cited_chunk_ids": [
+    "04-bm25-and-keyword-search#0"
+  ],
+  "datetime": "2026-12-06T07:06:47+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 310,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 57,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: Why does a common word count for less than a rare word in keyword scoring?\n\nAnswer:\nAccording to the sources, a common word counts for less than a rare word in keyword scoring because BM25 weights query terms by how rare each term is across the whole corpus. A rare term that appears several times is a strong signal, while common terms count for little because they provide less distinctive information for ranking documents.\n\nCited sources:\n[04-bm25-and-keyword-search#0] How BM25 Works\nBM25 is a keyword scoring function used in search engines for decades. It scores a document by how often the query terms appear in it, weighted by how rare each term is across the whole corpus. A rare term that appears several times is a strong signal. Common terms count for little.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\nAll claims in the answer are directly stated in the cited source, including that BM25 weights terms by rarity across the corpus, that rare terms appearing multiple times are strong signals, and that common terms provide less distinctive information for ranking.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

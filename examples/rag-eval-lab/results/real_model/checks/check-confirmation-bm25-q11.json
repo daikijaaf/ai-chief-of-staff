@@ -1,0 +1,37 @@
+{
+  "kind": "stage2_check",
+  "split": "confirmation",
+  "mode": "bm25",
+  "question_index": 11,
+  "question": "Why is reranking applied only to the candidate set and not the whole corpus?",
+  "answer_output": "According to the sources, reranking is applied only to the candidate set and not the whole corpus because reranking costs extra computation on every question, making it computationally expensive to apply to an entire corpus. Instead, the two-stage pattern uses an initial retrieval to get a generous candidate set (such as twenty passages), and then the reranker scores only those candidates more carefully. The benefit of reranking is most noticeable in the top positions of the ranking, where metrics like MRR are sensitive.\n\nCited: 06-reranking#2, 06-reranking#0",
+  "cited_chunk_ids": [
+    "06-reranking#2",
+    "06-reranking#0"
+  ],
+  "valid_cited_chunk_ids": [
+    "06-reranking#2",
+    "06-reranking#0"
+  ],
+  "datetime": "2026-12-06T07:06:10+00:00",
+  "model_requested": "claude-haiku-4-5",
+  "model": "claude-haiku-4-5-20251001",
+  "http_status": 200,
+  "usage": {
+    "input_tokens": 408,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 28,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "input": "You are checking whether an answer is fully supported by the sources it cites.\n\nQuestion: Why is reranking applied only to the candidate set and not the whole corpus?\n\nAnswer:\nAccording to the sources, reranking is applied only to the candidate set and not the whole corpus because reranking costs extra computation on every question, making it computationally expensive to apply to an entire corpus. Instead, the two-stage pattern uses an initial retrieval to get a generous candidate set (such as twenty passages), and then the reranker scores only those candidates more carefully. The benefit of reranking is most noticeable in the top positions of the ranking, where metrics like MRR are sensitive.\n\nCited sources:\n[06-reranking#2] Cost and Benefit\nReranking costs extra computation on every question, so it is applied only to the candidate set, never to the whole corpus. Its benefit shows up in the top positions of the ranking, which is exactly where metrics such as MRR are sensitive.\n\n[06-reranking#0] The Two Stage Pattern\nReranking adds a second scoring pass after initial retrieval. The first stage retrieves a generous candidate set, for example twenty passages. The reranker then scores those candidates more carefully and keeps the best few, for example five, for the final answer.\n\nTask: decide whether every factual claim in the answer is stated in,\nor follows directly from, the cited sources alone. Claims that need\noutside knowledge, or that appear only in some other source not listed\nhere, count as unsupported. Numbers, names and conditions must match\nthe cited sources.\n\nReply with exactly one of these two first lines:\nVerdict: supported\nVerdict: unsupported\nThen add one short sentence: name the unsupported claim, or state that\nall claims are supported.",
+  "output": "Verdict: supported\nAll factual claims in the answer are directly stated in or follow logically from the cited sources.",
+  "verdict_model": "supported",
+  "verdict_basis": "model check call"
+}

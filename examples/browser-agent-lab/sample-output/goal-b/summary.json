@@ -1,0 +1,13 @@
+{
+  "goal": "Find the opening hours and closing day on the official information page",
+  "steps_taken": 2,
+  "stop_reason": "goal_achieved",
+  "final_url": "http://127.0.0.1:41517/info.html",
+  "budget_used": 27,
+  "verifier_passed": true,
+  "verifier_details": [
+    "URL matches required pattern /info\\.html$",
+    "page contains required text: 'Opening hours: 9:00 to 18:00'",
+    "page contains required text: 'Closed on Mondays'"
+  ]
+}
