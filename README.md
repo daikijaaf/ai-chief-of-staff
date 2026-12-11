@@ -138,6 +138,7 @@ with remaining gaps named. Positioning vs AI-CEO projects:
 | --- | --- |
 | Register, ingestion, dedup, PMO tracking, scheduler, watchdog | Implemented in starter, tested |
 | Premise ledger with decision gate (keyword match, rejection audited) | Implemented in starter, tested |
+| Weighted label ledger (append-only assertions, decay, weight vectors) | Implemented in starter, tested; learned models on top are design |
 | Supervisor self-diagnosis log + 6-hour supervisor job, hourly triage job | Implemented in starter (deterministic checks); the supervisor *agent* that reads it is the adopter's harness |
 | Decision proxy tiers, audit reversible flag | Implemented as classification + journal; the agent taking proxy decisions is the adopter's harness |
 | Solomon's-paradox third-person framing | Design + prompt discipline; no measurement that it improves LLM judgment (see docs/13) |

@@ -480,3 +480,93 @@ class PremiseGateAllPathsTest(unittest.TestCase):
         queue = self.reg.decision_queue(now=T0)
         self.assertTrue(any("Owner decision required (irreversible)"
                             in q["title"] for q in queue))
+
+
+class WeightedLabelLedgerTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.reg = Register(str(Path(self.tmp.name) / "t.db"))
+        self.item, _ = self.reg.add_item("action", "Vendor renewal", now=T0)
+        self.other, _ = self.reg.add_item("action", "Office move", now=T0)
+
+    def tearDown(self):
+        self.reg.close()
+        self.tmp.cleanup()
+
+    def test_append_only_history_is_never_rewritten(self):
+        self.reg.add_label(self.item, "deadline-risk", weight=0.7, now=T0)
+        first = self.reg.label_assertions(self.item)
+        self.reg.add_label(self.item, "deadline-risk", weight=0.9,
+                           source="supervisor", now=T1)
+        history = self.reg.label_assertions(self.item)
+        self.assertEqual(len(history), 2)
+        self.assertEqual(history[0], first[0])  # old row untouched
+
+    def test_distribution_shares_sum_to_one(self):
+        self.reg.add_label(self.item, "deadline-risk", weight=0.7, now=T0)
+        self.reg.add_label(self.item, "relationship-risk", weight=0.3, now=T0)
+        state = self.reg.label_state(self.item, now=T0)
+        self.assertAlmostEqual(sum(s["share"] for s in state.values()), 1.0)
+        self.assertAlmostEqual(state["deadline-risk"]["share"], 0.7)
+        self.assertAlmostEqual(state["relationship-risk"]["share"], 0.3)
+
+    def test_weight_and_source_trust_scale_contribution(self):
+        self.reg.add_label(self.item, "a", weight=1.0, source_trust=0.5, now=T0)
+        self.reg.add_label(self.item, "b", weight=0.5, source_trust=1.0, now=T0)
+        state = self.reg.label_state(self.item, now=T0)
+        self.assertAlmostEqual(state["a"]["score"], state["b"]["score"])
+
+    def test_decay_halves_after_one_half_life(self):
+        self.assertEqual(core.label_decay(0), 1.0)
+        self.assertAlmostEqual(core.label_decay(30, half_life_days=30), 0.5)
+        self.assertAlmostEqual(core.label_decay(60, half_life_days=30), 0.25)
+        self.reg.add_label(self.item, "stale", weight=1.0, now=T0)
+        self.reg.add_label(self.item, "fresh", weight=1.0, now=T1)
+        # T1 is 20 days after T0; fresh must outweigh stale.
+        state = self.reg.label_state(self.item, now=T1)
+        self.assertGreater(state["fresh"]["share"], state["stale"]["share"])
+
+    def test_invalidation_assertion_deletes_without_erasing(self):
+        self.reg.add_label(self.item, "deadline-risk", weight=0.9, now=T0)
+        self.reg.add_label(self.item, "deadline-risk", weight=1.0,
+                           invalidate=True, now=T0)
+        self.assertEqual(self.reg.label_state(self.item, now=T0), {})
+        self.assertEqual(len(self.reg.label_assertions(self.item)), 2)
+
+    def test_new_definition_supersedes_without_migration(self):
+        # Label meaning evolves: old label invalidated, new label added.
+        # No schema change, no row rewrite; state follows the ledger.
+        self.reg.add_label(self.item, "risk", weight=0.8, now=T0)
+        self.reg.add_label(self.item, "risk", weight=1.0,
+                           invalidate=True, now=T1)
+        self.reg.add_label(self.item, "deadline-risk", weight=0.8, now=T1)
+        state = self.reg.label_state(self.item, now=T1)
+        self.assertNotIn("risk", state)
+        self.assertIn("deadline-risk", state)
+        # Past state is still reconstructible as of T0.
+        past = self.reg.label_state(self.item, now=T0)
+        self.assertIn("risk", past)
+
+    def test_vector_and_similarity(self):
+        for item, labels in ((self.item, (("a", 0.8), ("b", 0.2))),
+                             (self.other, (("a", 0.8), ("b", 0.2)))):
+            for label, w in labels:
+                self.reg.add_label(item, label, weight=w, now=T0)
+        vector = self.reg.label_vector(self.item, now=T0)
+        self.assertAlmostEqual(sum(vector.values()), 1.0)
+        self.assertAlmostEqual(
+            self.reg.label_similarity(self.item, self.other, now=T0), 1.0)
+        third, _ = self.reg.add_item("action", "Unrelated", now=T0)
+        self.reg.add_label(third, "c", weight=1.0, now=T0)
+        self.assertEqual(
+            self.reg.label_similarity(self.item, third, now=T0), 0.0)
+
+    def test_validation(self):
+        with self.assertRaises(ValueError):
+            self.reg.add_label(self.item, "x", weight=1.5, now=T0)
+        with self.assertRaises(ValueError):
+            self.reg.add_label(self.item, "x", source_trust=-0.1, now=T0)
+        with self.assertRaises(ValueError):
+            self.reg.add_label(9999, "x", now=T0)
+        with self.assertRaises(ValueError):
+            self.reg.add_label(self.item, "  ", now=T0)

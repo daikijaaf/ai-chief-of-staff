@@ -6,12 +6,14 @@ live in chief.adapters, are off unless explicitly run, and read their
 tokens from environment variables only.
 Local SQLite register + file ingestion + rule-based extraction +
 dedup/reconciliation + cadence/watchdog + market brief + self-evolution
-gap log + premise ledger + supervisor self-diagnosis + metrics.
+gap log + premise ledger + weighted label ledger + supervisor
+self-diagnosis + metrics.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import sqlite3
 import sys
@@ -50,6 +52,15 @@ def normalize_title(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
 
 
+def label_decay(age_days: float, half_life_days: float = 30.0) -> float:
+    """Freshness decay for a label assertion: 1.0 when fresh, 0.5 after
+    one half-life. Negative ages (future-dated assertions) do not
+    amplify: they count as fresh."""
+    if half_life_days <= 0:
+        raise ValueError("half_life_days must be positive")
+    return 0.5 ** (max(0.0, age_days) / half_life_days)
+
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS items(
   id INTEGER PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL,
@@ -83,6 +94,12 @@ CREATE TABLE IF NOT EXISTS corrections(
 CREATE TABLE IF NOT EXISTS job_runs(
   id INTEGER PRIMARY KEY, job TEXT NOT NULL, ran_at TEXT NOT NULL,
   status TEXT NOT NULL, detail TEXT);
+CREATE TABLE IF NOT EXISTS labels(
+  id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL, label TEXT NOT NULL,
+  weight REAL NOT NULL DEFAULT 1.0, source TEXT NOT NULL DEFAULT 'manual',
+  source_trust REAL NOT NULL DEFAULT 1.0,
+  invalidates INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS labels_item ON labels(item_id, label);
 """
 
 
@@ -415,6 +432,95 @@ class Register:
                        now, reversible=False)
             raise PremiseViolation(detail)
         return violations
+
+    # -- weighted label ledger -------------------------------------------------
+    # Labels are append-only weighted assertions, not version-managed
+    # schema. Each assertion records who claimed what, with what
+    # confidence (weight) and source trust, and when. Nothing is ever
+    # updated or deleted: a changed definition is expressed by new
+    # assertions that supersede old ones by weight and recency, and
+    # deletion is an invalidation assertion. Current state is a
+    # weighted distribution computed on read with freshness decay, so
+    # label evolution needs no migration and costs one insert.
+    def add_label(self, item_id, label, weight=1.0, source="manual",
+                  source_trust=1.0, invalidate=False, now=None):
+        label = str(label).strip().lower()
+        if not label:
+            raise ValueError("label must not be empty")
+        if not 0.0 <= weight <= 1.0:
+            raise ValueError("weight (confidence) must be within 0..1")
+        if not 0.0 <= source_trust <= 1.0:
+            raise ValueError("source_trust must be within 0..1")
+        if self.get(item_id) is None:
+            raise ValueError(f"no item #{item_id}")
+        cur = self.conn.execute(
+            "INSERT INTO labels(item_id,label,weight,source,source_trust,"
+            "invalidates,created_at) VALUES(?,?,?,?,?,?,?)",
+            (item_id, label, float(weight), source, float(source_trust),
+             int(bool(invalidate)), fmt_dt(now or utcnow())))
+        self._commit()
+        self.audit("label-invalidate" if invalidate else "label-add",
+                   f"item #{item_id} label '{label}' weight {weight} "
+                   f"via {source} (trust {source_trust})",
+                   now, reversible=True)
+        return cur.lastrowid
+
+    def label_assertions(self, item_id):
+        """Full append-only history for an item, oldest first."""
+        return [dict(r) for r in self.conn.execute(
+            "SELECT * FROM labels WHERE item_id=? ORDER BY id", (item_id,))]
+
+    def label_state(self, item_id, now=None, half_life_days=30.0):
+        """Current weighted distribution for an item, computed on read.
+
+        Each assertion contributes weight * source_trust * decay(age);
+        invalidation assertions subtract their contribution. Scores are
+        floored at zero; labels at zero drop out. Shares sum to 1.
+        Point-in-time state is reproducible by passing `now` in the
+        past only for decay purposes; assertions after `now` are
+        excluded, so a past evaluation set can be reconstructed."""
+        now = now or utcnow()
+        scores: dict[str, float] = {}
+        counts: dict[str, int] = {}
+        for a in self.label_assertions(item_id):
+            created = parse_dt(a["created_at"])
+            if created is not None and created > now:
+                continue
+            age_days = ((now - created).total_seconds() / 86400.0
+                        if created is not None else 0.0)
+            effective = (a["weight"] * a["source_trust"]
+                         * label_decay(age_days, half_life_days))
+            sign = -1.0 if a["invalidates"] else 1.0
+            scores[a["label"]] = scores.get(a["label"], 0.0) + sign * effective
+            counts[a["label"]] = counts.get(a["label"], 0) + 1
+        scores = {k: v for k, v in scores.items() if v > 0}
+        total = sum(scores.values())
+        return {label: {"score": score,
+                        "share": score / total if total else 0.0,
+                        "assertions": counts[label]}
+                for label, score in sorted(scores.items(),
+                                           key=lambda kv: -kv[1])}
+
+    def label_vector(self, item_id, now=None, half_life_days=30.0):
+        """Sparse weight vector {label: share} for an item. This is the
+        neural-ready form: similarity, clustering, and later learned
+        embeddings all start from per-object weight vectors, not hard
+        classes."""
+        return {label: state["share"] for label, state in
+                self.label_state(item_id, now=now,
+                                 half_life_days=half_life_days).items()}
+
+    def label_similarity(self, item_a, item_b, now=None,
+                         half_life_days=30.0):
+        """Cosine similarity between two items' label vectors (0..1)."""
+        va = self.label_vector(item_a, now=now, half_life_days=half_life_days)
+        vb = self.label_vector(item_b, now=now, half_life_days=half_life_days)
+        if not va or not vb:
+            return 0.0
+        dot = sum(va[k] * vb.get(k, 0.0) for k in va)
+        norm = (math.sqrt(sum(v * v for v in va.values()))
+                * math.sqrt(sum(v * v for v in vb.values())))
+        return dot / norm if norm else 0.0
 
     # -- ingestion bookkeeping -------------------------------------------------
     def seen_record(self, source, record_hash):

@@ -3,6 +3,20 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.5.0
+
+- Weighted label ledger: labels are append-only weighted assertions
+  (item, label, confidence weight, source, source trust, time), not
+  version-managed schema. Definition evolution needs no migration:
+  new assertions supersede old by weight/recency, deletion is an
+  invalidation assertion, current state is a weighted distribution
+  computed on read with freshness decay (half-life default 30 days),
+  and each object carries a sparse weight vector (cosine similarity
+  included) as the neural-ready form. CLI: label-add (with
+  --invalidate), label-state, label-vector. Rationale vs version
+  management (cost and speed at scale) in docs/11.
+- Starter tests: 58.
+
 ## 1.4.0
 
 - Premise gate on every creation path: add_item (decision/action/

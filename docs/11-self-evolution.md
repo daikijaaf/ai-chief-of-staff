@@ -230,3 +230,50 @@ decision queue with unranked, possibly duplicate items is a failure
 mode, not thoroughness. The supervisor keeps a self-diagnosis log the
 principal can pull at any time, including confidence estimates that
 move only on evidence.
+
+## Data accumulation, labeling, and the weighted label ledger
+
+Evolution needs data that compounds: accumulate operational records,
+label them, evaluate against the labels, improve, and re-evaluate.
+The register, audit log, decision journal, and correction log already
+accumulate; the missing layer was labels that can themselves evolve
+as the system does.
+
+Label definitions will change as understanding improves: labels are
+added, split, merged, and retired. Version-managing that schema is
+the obvious approach and the wrong one here: every definition change
+becomes a migration, evaluation sets fork by version, and management
+cost grows with exactly the scale that was supposed to help. Speed
+drops at the moment learning should accelerate.
+
+Instead, labels are append-only weighted assertions, a ledger like
+the audit log. Each assertion records the item, the label, a weight
+(confidence), the source and its trust, and the time. Nothing is
+updated or deleted. A changed definition is expressed by new
+assertions that supersede old ones by weight and recency; deletion
+is an invalidation assertion. Current state is computed on read as
+a weighted distribution with freshness decay (half-life, default 30
+days): an item is not "deadline-risk" as a hard class, it is 70%
+deadline-risk and 30% relationship-risk, and that distribution moves
+as assertions accumulate and age. Point-in-time state is
+reconstructible, so a past evaluation set can be rebuilt without
+freezing schema versions.
+
+Weighted labels are also the neural-ready form. Each object carries
+a sparse weight vector; similarity and clustering work on vectors
+today (cosine similarity is implemented), and learned embeddings can
+replace or augment the hand-weighted vectors later without changing
+the ledger underneath. The loop this enables: operations accumulate
+records, assertions label them with weights, evaluation reads the
+distribution, corrections become new assertions, and the next cycle
+starts from richer data than the last. Limits, stated plainly: the
+ledger records claims, it does not verify them; weight and trust are
+only as honest as their sources; and no learned model is trained by
+the starter. It is the accumulation substrate, not the learning
+itself.
+
+Runnable core: the [starter](../starter/README.md) implements the
+labels table with `label-add` (including `--invalidate`),
+`label-state`, and `label-vector`, decay, and cosine similarity,
+with tests for append-only history, invalidation, decay, and
+distribution sums.

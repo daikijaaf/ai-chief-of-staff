@@ -73,7 +73,10 @@ research notes ─────┘        │
 `decisions`, `conflicts`, `priorities`, `decision-add` (records the WHY),
 `decision-outcome`, `premise-add`, `premise-list` (premise ledger;
 decisions violating a premise keyword are rejected), `diagnosis-log`
-(supervisor self-diagnosis from register evidence), `run-due`, `status`, `import-research`, `brief`,
+(supervisor self-diagnosis from register evidence), `label-add`,
+`label-state`, `label-vector` (weighted label ledger: append-only
+assertions with confidence, source trust, freshness decay, and
+invalidation instead of deletion), `run-due`, `status`, `import-research`, `brief`,
 `gap-add`, `gaps`, `correction-add`, `review`, `metrics`, `doctor`,
 `screen` (partner/target scoring), `cost-add`, `costs` (per-role cost
 ledger vs budgets), `audit`, `demo`, `vision-set`, `vision`, `diagnose-add`,
@@ -83,7 +86,7 @@ evidence-bound diagnosis scorecard, one-page board report).
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests   # 50 tests, stdlib only
+python3 -m unittest discover -s tests   # 58 tests, stdlib only
 ```
 
 ## What it deliberately does not do

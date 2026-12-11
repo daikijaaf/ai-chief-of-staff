@@ -124,6 +124,16 @@ def main(argv=None):
     p.add_argument("rule"); p.add_argument("--keywords", default="",
                                            help="comma-separated trigger terms")
     sub.add_parser("premise-list")
+    p = sub.add_parser("label-add"); p.add_argument("item_id", type=int)
+    p.add_argument("label"); p.add_argument("--weight", type=float, default=1.0)
+    p.add_argument("--source", default="manual")
+    p.add_argument("--source-trust", type=float, default=1.0)
+    p.add_argument("--invalidate", action="store_true",
+                   help="append an invalidation assertion (deletion)")
+    p = sub.add_parser("label-state"); p.add_argument("item_id", type=int)
+    p.add_argument("--half-life-days", type=float, default=30.0)
+    p = sub.add_parser("label-vector"); p.add_argument("item_id", type=int)
+    p.add_argument("--half-life-days", type=float, default=30.0)
     p = sub.add_parser("diagnosis-log"); p.add_argument("--out")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
@@ -252,6 +262,25 @@ def main(argv=None):
                       f"[keywords: {premise['keywords']}]")
             if not reg.list_premises():
                 print("(none)")
+        elif args.cmd == "label-add":
+            try:
+                label_id = reg.add_label(
+                    args.item_id, args.label, weight=args.weight,
+                    source=args.source, source_trust=args.source_trust,
+                    invalidate=args.invalidate, now=now)
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+            kind = "invalidation" if args.invalidate else "label"
+            print(f"{kind} assertion #{label_id} recorded for item "
+                  f"#{args.item_id}: {args.label} (weight {args.weight})")
+        elif args.cmd == "label-state":
+            print(json.dumps(reg.label_state(
+                args.item_id, now=now, half_life_days=args.half_life_days),
+                indent=2))
+        elif args.cmd == "label-vector":
+            print(json.dumps(reg.label_vector(
+                args.item_id, now=now, half_life_days=args.half_life_days),
+                indent=2))
         elif args.cmd == "diagnosis-log":
             text = core.self_diagnosis_log(reg, now=now)
             if args.out:
