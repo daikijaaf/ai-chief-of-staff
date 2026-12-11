@@ -33,6 +33,16 @@ class ChiefTest(unittest.TestCase):
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["id"], item_id)
 
+    def test_missing_source_ts_flagged_not_invented(self):
+        item_id, _ = self.reg.add_item("gap", "No source date", now=T0)
+        item = self.reg.get(item_id)
+        self.assertIsNone(item["source_ts"])
+        self.assertTrue(json.loads(item["meta"])["unmeasured_source"])
+        # A later merge carrying the real source date backfills it.
+        self.reg.add_item("gap", "No source date", source_ref="chat@1",
+                          source_ts="2026-01-10", now=T0)
+        self.assertEqual(self.reg.get(item_id)["source_ts"], "2026-01-10")
+
     def test_unknown_kind_rejected(self):
         with self.assertRaises(ValueError):
             self.reg.add_item("nonsense", "X", now=T0)

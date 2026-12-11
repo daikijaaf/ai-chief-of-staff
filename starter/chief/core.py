@@ -165,6 +165,10 @@ class Register:
                         updates[col] = val
                 if source_ref and source_ref not in (row["source_ref"] or ""):
                     updates["source_ref"] = ((row["source_ref"] + "; ") if row["source_ref"] else "") + source_ref
+                if source_ts and not row["source_ts"]:
+                    updates["source_ts"] = (fmt_dt(source_ts)
+                                            if isinstance(source_ts, datetime)
+                                            else source_ts)
                 if owner and due:
                     updates["needs_confirmation"] = 0
                 sets = ", ".join(f"{k}=?" for k in updates)
@@ -177,6 +181,12 @@ class Register:
                 # Contradiction surfaced above; do not create a duplicate and
                 # do not silently overwrite. A human resolves the conflict.
                 return conflicted["id"], True
+        meta = dict(meta or {})
+        if not source_ts:
+            # Never invent a source date: flag the item UNMEASURED at
+            # registration so the gap is visible immediately, not only
+            # when a supervisor later audits the register.
+            meta.setdefault("unmeasured_source", True)
         cur = self.conn.execute(
             """INSERT INTO items(kind,title,normalized,owner,due,deliverable,
                definition_of_done,status,blocker,source_ref,source_ts,
@@ -186,9 +196,12 @@ class Register:
              deliverable, definition_of_done, status, blocker, source_ref,
              fmt_dt(source_ts) if isinstance(source_ts, datetime) else source_ts,
              1 if needs_confirmation else 0, fmt_dt(now), fmt_dt(now),
-             json.dumps(meta or {})))
+             json.dumps(meta)))
         self._commit()
         self.audit("add", f"{kind} {cur.lastrowid}: {title}", now)
+        if not source_ts:
+            self.audit("unmeasured-source",
+                       f"item {cur.lastrowid} registered without source_ts", now)
         return cur.lastrowid, False
 
     def _conflict(self, item_id, detail, source_ref, now):
