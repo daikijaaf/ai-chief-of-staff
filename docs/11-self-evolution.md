@@ -292,8 +292,18 @@ The full loop, now exercised end to end in the starter:
    `auto`, trust below human assertions, idempotent within a day so
    hourly cycles do not flood the ledger.
 3. **Predict.** A deterministic heuristic over label vectors and
-   event history scores per-item risk with its basis printed
-   (features used, weights hand-set). It is labeled what it is: a
+   event history scores per-item risk with its basis printed.
+   Weights are dynamic: stored in a `prediction_weights` table,
+   seeded hand-set, and moved online from observed outcomes
+   (overdue or late completion vs on-time completion; open items
+   not yet overdue are censored and teach nothing). Each update is
+   a small gradient step (learning rate 0.02, shrinkage n/(n+50)
+   so a handful of outcomes barely moves anything), regularized
+   back toward the initial weights, clipped to [0, 2x initial],
+   idempotent for an unchanged outcome set, and logged as a
+   `weights-update` event. `weights-show` prints current vs
+   initial; `weights-update` runs one pass; hourly triage runs it
+   before predicting. It is labeled what it is: a calibrating
    heuristic baseline, not a trained model. Its job is ranked,
    explainable attention today and a labeled history tomorrow.
 4. **Act autonomously.** Hourly triage consumes predictions:
@@ -301,9 +311,12 @@ The full loop, now exercised end to end in the starter:
    assertion and the report ranks by predicted risk. Acting writes
    new events, so the next cycle starts from richer data.
 
-The honest boundary: no model is trained yet, prediction weights are
-constants a human chose, and prediction quality is unmeasured until
-outcomes accumulate against scores. What exists is the substrate
+The honest boundary: no model is trained yet. Weights now move,
+but slowly by design, and features are read as of the outcome
+moment, which still leaves circularity (an overdue item's overdue
+feature is partly the outcome itself); the update calibrates
+ranking, it does not prove foresight. Prediction quality remains
+unmeasured until pre-outcome snapshots accumulate against scores. What exists is the substrate
 where learning can compound: events, weighted labels, outcomes, and
 a loop that already closes.
 

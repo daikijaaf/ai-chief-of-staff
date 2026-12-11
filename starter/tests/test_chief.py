@@ -647,3 +647,66 @@ class EventLabelPredictTest(unittest.TestCase):
         # The act itself accumulated as events for the next cycle.
         self.assertTrue(self.reg.list_events(item_id=item,
                                              event_type="label-add"))
+
+    def _seed_outcomes(self, positives, negatives):
+        for i in range(positives):
+            self.reg.add_item("action", f"Blocked late {i}", owner="a",
+                              due="2026-01-20", status="blocked",
+                              source_ts=T0, now=T0)
+        for i in range(negatives):
+            item, _ = self.reg.add_item(
+                "action", f"Done on time {i}", owner="a",
+                due="2026-01-20", source_ts=T0, now=T0)
+            self.reg.close_item(item, now=parse_dt("2026-01-19"))
+
+    def test_weights_move_toward_outcomes_and_predict_uses_them(self):
+        self._seed_outcomes(30, 30)
+        before = core.get_weights(self.reg)["blocked"]["weight"]
+        result = core.update_weights(self.reg, now=T1)
+        self.assertTrue(result["updated"])
+        self.assertEqual(result["outcomes"], 60)
+        after = core.get_weights(self.reg)["blocked"]["weight"]
+        # Blocked appears only in overdue outcomes: weight rises.
+        self.assertGreater(after, before)
+        # The change is logged as an event with its signature.
+        events = self.reg.list_events(event_type="weights-update")
+        self.assertEqual(len(events), 1)
+        self.assertIn("blocked", events[0]["detail"])
+        # Predict reads the current stored weight (strength 1 here).
+        blocked_item = [i for i in self.reg.list_items()
+                        if i["status"] == "blocked"][0]
+        pred = core.predict_item(self.reg, blocked_item["id"], now=T1)
+        self.assertAlmostEqual(pred["basis"]["blocked"], after, places=4)
+        self.assertIn("dynamic weights", pred["model"])
+        # Same outcome set again: no-op, evidence is not compounded.
+        again = core.update_weights(self.reg, now=T1)
+        self.assertFalse(again["updated"])
+        self.assertEqual(
+            core.get_weights(self.reg)["blocked"]["weight"], after)
+
+    def test_weights_move_down_for_features_of_completions(self):
+        for i in range(30):
+            self.reg.add_item("action", f"Late owned {i}", owner="a",
+                              due="2026-01-20", source_ts=T0, now=T0)
+        for i in range(30):
+            item, _ = self.reg.add_item(
+                "action", f"Done unowned {i}", due="2026-01-20",
+                source_ts=T0, now=T0)
+            self.reg.close_item(item, now=parse_dt("2026-01-19"))
+        before = core.get_weights(self.reg)["missing_owner"]["weight"]
+        core.update_weights(self.reg, now=T1)
+        after = core.get_weights(self.reg)["missing_owner"]["weight"]
+        self.assertLess(after, before)
+
+    def test_weights_bounded_and_small_n_moves_small(self):
+        self._seed_outcomes(1, 0)
+        result = core.update_weights(self.reg, now=T1)
+        self.assertTrue(result["updated"])
+        for f, w in core.get_weights(self.reg).items():
+            self.assertLess(abs(w["weight"] - w["initial"]), 0.001, f)
+        # Even an absurd learning rate cannot break the bounds.
+        self._seed_outcomes(50, 50)
+        core.update_weights(self.reg, now=T1, learning_rate=10.0)
+        for f, w in core.get_weights(self.reg).items():
+            self.assertGreaterEqual(w["weight"], 0.0, f)
+            self.assertLessEqual(w["weight"], 2.0 * w["initial"], f)

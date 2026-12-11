@@ -107,6 +107,9 @@ CREATE TABLE IF NOT EXISTS events(
   item_id INTEGER, detail TEXT, meta TEXT NOT NULL DEFAULT '{}');
 CREATE INDEX IF NOT EXISTS events_item ON events(item_id, id);
 CREATE INDEX IF NOT EXISTS events_type ON events(event_type, id);
+CREATE TABLE IF NOT EXISTS prediction_weights(
+  feature TEXT PRIMARY KEY, weight REAL NOT NULL, initial REAL NOT NULL,
+  updates INTEGER NOT NULL DEFAULT 0, updated_at TEXT);
 """
 
 
@@ -925,9 +928,11 @@ def import_records(register, records, extractor=None, now=None,
 # a deterministic heuristic over label vectors + event history predicts
 # per-item risk; hourly triage acts on predictions (escalation labels +
 # ranked report), which writes new events. Honest label: this is a
-# heuristic baseline with hand-set weights, NOT a trained model. It
-# exists so the accumulation substrate is exercised end to end and a
-# learned model later has labeled history to train on.
+# heuristic baseline, NOT a trained model. Its weights start hand-set
+# and then move online from observed outcomes (update_weights below),
+# slowly and bounded, so small samples cannot swing them. It exists so
+# the accumulation substrate is exercised end to end and a learned
+# model later has labeled history to train on.
 AUTO_LABEL_TRUST = 0.5
 # 0.5, not 0.7: the 2-month backtest (PILOT-METRICS.md) found 0.7
 # unreachable on real register data (max score below it, zero
@@ -999,48 +1004,188 @@ def auto_label(register, now=None):
                               "weight": weight})
     return added
 
+# Initial (hand-set) maximum contribution per feature. Live weights
+# start here, are stored in prediction_weights, and move online from
+# outcomes; predict_item always reads the current stored weights.
+INITIAL_WEIGHTS = {
+    "missing_due": 0.10, "overdue": 0.40, "due_soon": 0.20,
+    "stale": 0.25, "blocked": 0.20, "needs_confirmation": 0.10,
+    "missing_owner": 0.10, "no_events": 0.05,
+    "label:overdue-risk": 0.15, "label:stale-risk": 0.15,
+    "label:decision-pending": 0.15, "label:premise-violation": 0.15,
+}
+# Online-update hyper-parameters, chosen for small N: a tiny learning
+# rate, shrinkage n/(n+50) so a handful of outcomes barely moves
+# anything, L2 pull back toward the initial weights, and hard bounds
+# [0, 2x initial] so no feature can dominate or flip sign.
+WEIGHT_LEARNING_RATE = 0.02
+WEIGHT_REGULARIZATION = 0.05
+WEIGHT_SHRINKAGE_N0 = 50.0
+
+
+def get_weights(register):
+    """Current prediction weights, seeded from INITIAL_WEIGHTS on
+    first use. Returns {feature: {weight, initial, updates}}."""
+    rows = {r["feature"]: dict(r) for r in register.conn.execute(
+        "SELECT * FROM prediction_weights")}
+    missing = [f for f in INITIAL_WEIGHTS if f not in rows]
+    if missing:
+        register.conn.executemany(
+            "INSERT OR IGNORE INTO prediction_weights"
+            "(feature,weight,initial,updates) VALUES(?,?,?,0)",
+            [(f, INITIAL_WEIGHTS[f], INITIAL_WEIGHTS[f]) for f in missing])
+        register._commit()
+        rows = {r["feature"]: dict(r) for r in register.conn.execute(
+            "SELECT * FROM prediction_weights")}
+    return {f: {"weight": rows[f]["weight"],
+                "initial": rows[f]["initial"],
+                "updates": rows[f]["updates"]}
+            for f in INITIAL_WEIGHTS if f in rows}
+
+
+def _feature_strengths(register, item, now):
+    """Feature strengths x in 0..1 for one item as of `now`.
+    Contribution to the score is weight[feature] * x. With initial
+    weights this reproduces the original hand-set scoring exactly."""
+    due = parse_dt(item["due"])
+    updated = parse_dt(item["updated_at"])
+    vector = register.label_vector(item["id"], now=now)
+    event_count = register.conn.execute(
+        "SELECT COUNT(*) FROM events WHERE item_id=? AND ts<=?",
+        (item["id"], fmt_dt(now))).fetchone()[0]
+    x = {}
+    if due is None:
+        x["missing_due"] = 1.0
+    elif due < now:
+        x["overdue"] = min(1.0, (0.25 + (now - due).days * 0.02) / 0.40)
+    elif due - now <= timedelta(days=2):
+        x["due_soon"] = 1.0
+    stale_days = (now - updated).days if updated else 0
+    if stale_days >= 7:
+        x["stale"] = min(1.0, (0.10 + stale_days * 0.01) / 0.25)
+    if item["status"] == "blocked":
+        x["blocked"] = 1.0
+    if item["needs_confirmation"]:
+        x["needs_confirmation"] = 1.0
+    if not item["owner"]:
+        x["missing_owner"] = 1.0
+    for label in ("overdue-risk", "stale-risk", "decision-pending",
+                  "premise-violation"):
+        if vector.get(label):
+            x[f"label:{label}"] = vector[label]
+    if not event_count:
+        x["no_events"] = 1.0
+    return x, vector, event_count
+
+
+def _raw_score(strengths, weights):
+    return min(1.0, sum(weights[f]["weight"] * v
+                        for f, v in strengths.items()))
+
+
+def _item_outcome(item, now):
+    """(y, as_of) when the outcome is known, else None. y=1: open and
+    overdue, or completed after its due date. y=0: completed on time
+    (or with no due date). Open and not yet overdue is censored: the
+    outcome is not known yet, so it teaches nothing. Features are
+    read as of the outcome moment (close time for completions), not
+    as of today, so a completed item is not scored with hindsight."""
+    due = parse_dt(item["due"])
+    if item["status"] in ("done", "closed"):
+        closed = parse_dt(item["closed_at"]) or parse_dt(item["updated_at"])
+        late = bool(due and closed and closed > due)
+        return (1 if late else 0), (closed or now)
+    if due is not None and due < now:
+        return 1, now
+    return None
+
+
+def update_weights(register, now=None,
+                   learning_rate=WEIGHT_LEARNING_RATE,
+                   regularization=WEIGHT_REGULARIZATION):
+    """One online update pass over all items with known outcomes.
+
+    Gradient step on squared error between predicted score and
+    outcome, averaged over outcomes, shrunk by n/(n+50), regularized
+    toward the initial weights, and clipped to [0, 2x initial].
+    Idempotent for an unchanged outcome set: the outcome signature
+    is stored in the weights-update event and a repeat call with the
+    same signature is a no-op, so hourly runs cannot compound the
+    same evidence. Every actual change is logged as an event."""
+    now = now or utcnow()
+    weights = get_weights(register)
+    samples = []
+    for item in register.list_items():
+        outcome = _item_outcome(item, now)
+        if outcome is None:
+            continue
+        y, as_of = outcome
+        strengths, _, _ = _feature_strengths(register, item, as_of)
+        samples.append((item["id"], y, fmt_dt(as_of), strengths))
+    signature = hashlib.sha256(json.dumps(
+        [(i, y, t) for i, y, t, _ in samples]).encode()).hexdigest()
+    last = register.conn.execute(
+        "SELECT meta FROM events WHERE event_type='weights-update' "
+        "ORDER BY id DESC LIMIT 1").fetchone()
+    if last and json.loads(last[0] or "{}").get("signature") == signature:
+        return {"updated": False, "reason": "outcome set unchanged",
+                "outcomes": len(samples), "weights": weights}
+    if not samples:
+        return {"updated": False, "reason": "no known outcomes",
+                "outcomes": 0, "weights": weights}
+    n = len(samples)
+    shrink = n / (n + WEIGHT_SHRINKAGE_N0)
+    grad = {f: 0.0 for f in INITIAL_WEIGHTS}
+    for _, y, _, strengths in samples:
+        error = y - _raw_score(strengths, weights)
+        for f, v in strengths.items():
+            grad[f] += error * v / n
+    changes = {}
+    with register.batch():
+        for f, w in weights.items():
+            step = learning_rate * shrink * (
+                grad[f] - regularization * (w["weight"] - w["initial"]))
+            new = min(2.0 * w["initial"], max(0.0, w["weight"] + step))
+            if abs(new - w["weight"]) > 1e-12:
+                changes[f] = {"from": round(w["weight"], 6),
+                              "to": round(new, 6)}
+                register.conn.execute(
+                    "UPDATE prediction_weights SET weight=?, "
+                    "updates=updates+1, updated_at=? WHERE feature=?",
+                    (new, fmt_dt(now), f))
+        register.record_event(
+            "weights-update", None,
+            f"online weight update from {n} outcomes: "
+            + (", ".join(f"{f} {c['from']}->{c['to']}"
+                         for f, c in sorted(changes.items()))
+               or "no feature moved"),
+            meta={"signature": signature, "outcomes": n,
+                  "changes": changes}, now=now)
+    return {"updated": True, "outcomes": n,
+            "positives": sum(y for _, y, _, _ in samples),
+            "changes": changes, "weights": get_weights(register)}
+
+
 def predict_item(register, item_id, now=None):
     """Heuristic risk prediction for one item, with its basis.
 
-    Score 0..1 = weighted sum of inspectable features (due pressure,
-    staleness, blocked, needs-confirmation, missing owner/due, label
-    shares, event inactivity). Weights are hand-set constants below,
-    not learned parameters; the output says so. The point is a
-    ranked, explainable baseline over accumulated data, and a labeled
-    history (events + outcomes) that a real model can later train on."""
+    Score 0..1 = sum of current weight x feature strength over
+    inspectable features (due pressure, staleness, blocked,
+    needs-confirmation, missing owner/due, label shares, event
+    inactivity). Weights start hand-set and move online from
+    outcomes via update_weights; they are not a trained model and
+    the output says so. The point is a ranked, explainable baseline
+    over accumulated data that calibrates slowly as outcomes land."""
     now = now or utcnow()
     item = register.get(item_id)
     if item is None:
         raise ValueError(f"no item #{item_id}")
-    due = parse_dt(item["due"])
-    updated = parse_dt(item["updated_at"])
     created = parse_dt(item["created_at"])
-    vector = register.label_vector(item_id, now=now)
-    event_count = register.conn.execute(
-        "SELECT COUNT(*) FROM events WHERE item_id=?",
-        (item_id,)).fetchone()[0]
-    features = {}
-    if due is None:
-        features["missing_due"] = 0.10
-    elif due < now:
-        features["overdue"] = min(0.40, 0.25 + (now - due).days * 0.02)
-    elif due - now <= timedelta(days=2):
-        features["due_soon"] = 0.20
-    stale_days = (now - updated).days if updated else 0
-    if stale_days >= 7:
-        features["stale"] = min(0.25, 0.10 + stale_days * 0.01)
-    if item["status"] == "blocked":
-        features["blocked"] = 0.20
-    if item["needs_confirmation"]:
-        features["needs_confirmation"] = 0.10
-    if not item["owner"]:
-        features["missing_owner"] = 0.10
-    for label in ("overdue-risk", "stale-risk", "decision-pending",
-                  "premise-violation"):
-        if vector.get(label):
-            features[f"label:{label}"] = round(0.15 * vector[label], 4)
-    if not event_count:
-        features["no_events"] = 0.05
+    weights = get_weights(register)
+    strengths, vector, event_count = _feature_strengths(
+        register, item, now)
+    features = {f: round(weights[f]["weight"] * v, 4)
+                for f, v in strengths.items()}
     score = round(min(1.0, sum(features.values())), 4)
     if item["status"] not in OPEN_STATUSES:
         score = 0.0
@@ -1063,7 +1208,10 @@ def predict_item(register, item_id, now=None):
             "label_vector": vector, "event_count": event_count,
             "age_days": (now - created).days if created else None,
             "next_action": suggestion,
-            "model": "heuristic baseline (hand-set weights, not trained)"}
+            "weights_updates": max(
+                (w["updates"] for w in weights.values()), default=0),
+            "model": "heuristic baseline (dynamic weights, "
+                     "online-updated from outcomes, not a trained model)"}
 
 
 def predict_all(register, now=None, limit=20):
@@ -1133,6 +1281,10 @@ def run_job(register, job, out_dir=None, now=None, inbox_dir=None):
             # items with a label assertion (a new event), and rank
             # the report by predicted risk instead of age alone.
             labeled = auto_label(register, now=now)
+            # Learn from outcomes landed since last cycle (no-op when
+            # the outcome set is unchanged), then predict with the
+            # current dynamic weights.
+            update_weights(register, now=now)
             preds = predict_all(register, now=now)
             escalated = []
             for pred in preds:
@@ -1152,7 +1304,7 @@ def run_job(register, job, out_dir=None, now=None, inbox_dir=None):
                 f"-> {p['next_action']} (basis: "
                 f"{', '.join(p['basis']) or 'none'})" for p in preds) \
                 or "No open items."
-            body += ("\nModel: heuristic baseline (hand-set weights, "
+            body += ("\nModel: heuristic baseline (dynamic weights, "
                      "not trained); scores rank attention, they do not "
                      "decide.")
         elif action == "decision-queue":

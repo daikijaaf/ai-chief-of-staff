@@ -3,6 +3,22 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.12.0
+
+- Dynamic prediction weights: stored in `prediction_weights`, seeded
+  from the hand-set initial weights (initial scoring unchanged), and
+  updated online from outcomes (open-overdue or late completion = 1,
+  on-time completion = 0, open-not-overdue censored). Gradient step
+  with learning rate 0.02, shrinkage n/(n+50), L2 regularization
+  toward initial weights, bounds [0, 2x initial], idempotent per
+  unchanged outcome set, every change logged as a `weights-update`
+  event. CLI `weights-show` / `weights-update`; hourly triage
+  updates before predicting; predict reads current weights.
+  Tests: direction up/down, bounds under absurd learning rate,
+  small-N move < 0.001, idempotency, predict uses stored weight.
+  Starter tests: 66. Honest limit: outcome-moment features retain
+  circularity; this calibrates ranking, not proven foresight.
+
 ## 1.11.0
 
 - Multilingual labeled data: en/ar/zh/fr/es template sets

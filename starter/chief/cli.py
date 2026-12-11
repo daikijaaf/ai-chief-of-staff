@@ -140,6 +140,8 @@ def main(argv=None):
     sub.add_parser("auto-label")
     p = sub.add_parser("predict"); p.add_argument("item_id", type=int, nargs="?")
     p.add_argument("--limit", type=int, default=20)
+    sub.add_parser("weights-show")
+    sub.add_parser("weights-update")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
     p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
@@ -309,6 +311,10 @@ def main(argv=None):
                 print(json.dumps(core.predict_all(reg, now=now,
                                                   limit=args.limit),
                                  indent=2))
+        elif args.cmd == "weights-show":
+            print(json.dumps(core.get_weights(reg), indent=2))
+        elif args.cmd == "weights-update":
+            print(json.dumps(core.update_weights(reg, now=now), indent=2))
         elif args.cmd == "decision-outcome":
             item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
             print(f"decision #{item['id']} outcome recorded")
