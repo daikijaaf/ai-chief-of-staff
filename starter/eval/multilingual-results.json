@@ -1,0 +1,152 @@
+{
+  "multilingual-tuning-set": {
+    "ar": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "en": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "es": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "fr": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "zh": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "all": {
+      "lines": 420,
+      "tp": 360,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "multilingual-heldout-set": {
+    "ar": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "en": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "es": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "fr": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "zh": {
+      "lines": 84,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "all": {
+      "lines": 420,
+      "tp": 360,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "multilingual-natural-probe-set": {
+    "ar": {
+      "lines": 28,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "en": {
+      "lines": 28,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "es": {
+      "lines": 28,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "fr": {
+      "lines": 28,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "zh": {
+      "lines": 28,
+      "tp": 22,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.917
+    },
+    "all": {
+      "lines": 140,
+      "tp": 118,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.983
+    }
+  }
+}

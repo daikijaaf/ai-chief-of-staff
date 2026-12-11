@@ -71,6 +71,17 @@ rules alone miss most natural phrasing; the LLM extractor or
 marker discipline must close the gap. Real-chat accuracy remains
 unmeasured.
 
+Multilingual coverage (2026-12-12): template sets for en/ar/zh/fr/es
+(84 tuning + 84 held-out lines per language, disjoint topics and
+phrasings, local generation, no API) score 1.000/1.000, coverage of
+those forms only. A 140-line natural probe (28/language, external
+LLM generated/labeled, markers banned, est. about $0.11) showed
+pre-tuning recall en 0.458, ar 0.292, zh 0.167, fr 0.000, es 0.125
+at precision ~1.000: marker patterns do not transfer to natural
+phrasing in any language. Natural-form patterns tuned on that probe
+raise it to recall 0.983, but that is tuning data, not held-out
+evidence; per-language field accuracy remains unmeasured.
+
 `starter/eval/pilot_simulation.py`: a four-week SIMULATION (invented
 company and chat, deterministic generator) through the real import,
 scheduler, metrics, and board-report paths: 28 records, 77 items

@@ -1,0 +1,2102 @@
+[
+ {
+  "line": "Could someone check the invoice batch this afternoon?",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "It was agreed that the invoice batch moves forward.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Do we know the status of the invoice batch?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "There is a risk that the invoice batch fails review.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "You have my word on the invoice batch.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Keep an eye on the invoice batch for now.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "The meeting about the invoice batch was fun.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please send the design mockup to the team.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Final decision on the design mockup is confirmed.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "What is blocking the design mockup?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "the design mockup might delay the whole launch.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I'll have the design mockup ready tomorrow.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's track the design mockup daily.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Lunch after the the design mockup discussion?",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Could someone check the server upgrade this afternoon?",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "It was agreed that the server upgrade moves forward.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Do we know the status of the server upgrade?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "There is a risk that the server upgrade fails review.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "You have my word on the server upgrade.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Keep an eye on the server upgrade for now.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "The meeting about the server upgrade was fun.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please send the partner agreement to the team.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Final decision on the partner agreement is confirmed.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "What is blocking the partner agreement?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "the partner agreement might delay the whole launch.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I'll have the partner agreement ready tomorrow.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's track the partner agreement daily.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Lunch after the the partner agreement discussion?",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Could someone check the marketing brief this afternoon?",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "It was agreed that the marketing brief moves forward.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Do we know the status of the marketing brief?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "There is a risk that the marketing brief fails review.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "You have my word on the marketing brief.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Keep an eye on the marketing brief for now.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "The meeting about the marketing brief was fun.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please send the QA cycle to the team.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Final decision on the QA cycle is confirmed.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "What is blocking the QA cycle?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "the QA cycle might delay the whole launch.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I'll have the QA cycle ready tomorrow.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's track the QA cycle daily.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Lunch after the the QA cycle discussion?",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Could someone check the travel policy this afternoon?",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "It was agreed that the travel policy moves forward.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Do we know the status of the travel policy?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "There is a risk that the travel policy fails review.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "You have my word on the travel policy.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Keep an eye on the travel policy for now.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "The meeting about the travel policy was fun.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please send the inventory count to the team.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Final decision on the inventory count is confirmed.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "What is blocking the inventory count?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "the inventory count might delay the whole launch.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I'll have the inventory count ready tomorrow.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's track the inventory count daily.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Lunch after the the inventory count discussion?",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Could someone check the demo script this afternoon?",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "It was agreed that the demo script moves forward.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Do we know the status of the demo script?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "There is a risk that the demo script fails review.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "You have my word on the demo script.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Keep an eye on the demo script for now.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "The meeting about the demo script was fun.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please send the security review to the team.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Final decision on the security review is confirmed.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "What is blocking the security review?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "the security review might delay the whole launch.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I'll have the security review ready tomorrow.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's track the security review daily.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Lunch after the the security review discussion?",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Could someone check the onboarding guide this afternoon?",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "It was agreed that the onboarding guide moves forward.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Do we know the status of the onboarding guide?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "There is a risk that the onboarding guide fails review.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "You have my word on the onboarding guide.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Keep an eye on the onboarding guide for now.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "The meeting about the onboarding guide was fun.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please send the sales forecast to the team.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Final decision on the sales forecast is confirmed.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "What is blocking the sales forecast?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "the sales forecast might delay the whole launch.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I'll have the sales forecast ready tomorrow.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's track the sales forecast daily.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Lunch after the the sales forecast discussion?",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "من فضلك أرسل دفعة الفواتير إلى الفريق.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "تم الاتفاق على المضي في دفعة الفواتير.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "هل نعرف حالة دفعة الفواتير؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "هناك خطر أن يفشل دفعة الفواتير في المراجعة.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أعدك بإنهاء دفعة الفواتير غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "لنراقب دفعة الفواتير يوميًا.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "كان الاجتماع حول دفعة الفواتير ممتعًا.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "هل يمكنك التحقق من نموذج التصميم اليوم؟",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "القرار النهائي بشأن نموذج التصميم مؤكد.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "ما الذي يعيق نموذج التصميم؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قد يؤخر نموذج التصميم الإطلاق بالكامل.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأجهز نموذج التصميم غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "تابع نموذج التصميم في الوقت الحالي.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "غداء بعد مناقشة نموذج التصميم؟",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "من فضلك أرسل ترقية الخادم إلى الفريق.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "تم الاتفاق على المضي في ترقية الخادم.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "هل نعرف حالة ترقية الخادم؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "هناك خطر أن يفشل ترقية الخادم في المراجعة.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أعدك بإنهاء ترقية الخادم غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "لنراقب ترقية الخادم يوميًا.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "كان الاجتماع حول ترقية الخادم ممتعًا.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "هل يمكنك التحقق من اتفاقية الشريك اليوم؟",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "القرار النهائي بشأن اتفاقية الشريك مؤكد.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "ما الذي يعيق اتفاقية الشريك؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قد يؤخر اتفاقية الشريك الإطلاق بالكامل.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأجهز اتفاقية الشريك غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "تابع اتفاقية الشريك في الوقت الحالي.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "غداء بعد مناقشة اتفاقية الشريك؟",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "من فضلك أرسل موجز التسويق إلى الفريق.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "تم الاتفاق على المضي في موجز التسويق.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "هل نعرف حالة موجز التسويق؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "هناك خطر أن يفشل موجز التسويق في المراجعة.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أعدك بإنهاء موجز التسويق غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "لنراقب موجز التسويق يوميًا.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "كان الاجتماع حول موجز التسويق ممتعًا.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "هل يمكنك التحقق من دورة الجودة اليوم؟",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "القرار النهائي بشأن دورة الجودة مؤكد.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "ما الذي يعيق دورة الجودة؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قد يؤخر دورة الجودة الإطلاق بالكامل.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأجهز دورة الجودة غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "تابع دورة الجودة في الوقت الحالي.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "غداء بعد مناقشة دورة الجودة؟",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "من فضلك أرسل سياسة السفر إلى الفريق.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "تم الاتفاق على المضي في سياسة السفر.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "هل نعرف حالة سياسة السفر؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "هناك خطر أن يفشل سياسة السفر في المراجعة.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أعدك بإنهاء سياسة السفر غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "لنراقب سياسة السفر يوميًا.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "كان الاجتماع حول سياسة السفر ممتعًا.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "هل يمكنك التحقق من جرد المخزون اليوم؟",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "القرار النهائي بشأن جرد المخزون مؤكد.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "ما الذي يعيق جرد المخزون؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قد يؤخر جرد المخزون الإطلاق بالكامل.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأجهز جرد المخزون غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "تابع جرد المخزون في الوقت الحالي.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "غداء بعد مناقشة جرد المخزون؟",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "من فضلك أرسل نص العرض إلى الفريق.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "تم الاتفاق على المضي في نص العرض.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "هل نعرف حالة نص العرض؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "هناك خطر أن يفشل نص العرض في المراجعة.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أعدك بإنهاء نص العرض غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "لنراقب نص العرض يوميًا.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "كان الاجتماع حول نص العرض ممتعًا.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "هل يمكنك التحقق من مراجعة الأمن اليوم؟",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "القرار النهائي بشأن مراجعة الأمن مؤكد.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "ما الذي يعيق مراجعة الأمن؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قد يؤخر مراجعة الأمن الإطلاق بالكامل.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأجهز مراجعة الأمن غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "تابع مراجعة الأمن في الوقت الحالي.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "غداء بعد مناقشة مراجعة الأمن؟",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "من فضلك أرسل دليل الانضمام إلى الفريق.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "تم الاتفاق على المضي في دليل الانضمام.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "هل نعرف حالة دليل الانضمام؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "هناك خطر أن يفشل دليل الانضمام في المراجعة.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أعدك بإنهاء دليل الانضمام غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "لنراقب دليل الانضمام يوميًا.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "كان الاجتماع حول دليل الانضمام ممتعًا.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "هل يمكنك التحقق من توقعات المبيعات اليوم؟",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "القرار النهائي بشأن توقعات المبيعات مؤكد.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "ما الذي يعيق توقعات المبيعات؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قد يؤخر توقعات المبيعات الإطلاق بالكامل.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأجهز توقعات المبيعات غدًا.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "تابع توقعات المبيعات في الوقت الحالي.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "غداء بعد مناقشة توقعات المبيعات؟",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "请把发票批次发给团队。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "已达成一致，推进发票批次。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "我们知道发票批次的状态吗？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "发票批次有无法通过审查的风险。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我保证明天完成发票批次。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们每天跟踪发票批次。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "关于发票批次的会议很有趣。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "你能今天检查一下设计稿吗？",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "关于设计稿的最终决定已确认。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "什么在阻碍设计稿？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "设计稿可能会推迟整个发布。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我明天会准备好设计稿。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "暂时盯着设计稿。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "讨论设计稿后一起吃午饭吗？",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请把服务器升级发给团队。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "已达成一致，推进服务器升级。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "我们知道服务器升级的状态吗？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "服务器升级有无法通过审查的风险。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我保证明天完成服务器升级。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们每天跟踪服务器升级。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "关于服务器升级的会议很有趣。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "你能今天检查一下合作伙伴协议吗？",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "关于合作伙伴协议的最终决定已确认。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "什么在阻碍合作伙伴协议？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "合作伙伴协议可能会推迟整个发布。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我明天会准备好合作伙伴协议。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "暂时盯着合作伙伴协议。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "讨论合作伙伴协议后一起吃午饭吗？",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请把营销简报发给团队。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "已达成一致，推进营销简报。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "我们知道营销简报的状态吗？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "营销简报有无法通过审查的风险。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我保证明天完成营销简报。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们每天跟踪营销简报。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "关于营销简报的会议很有趣。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "你能今天检查一下质量周期吗？",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "关于质量周期的最终决定已确认。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "什么在阻碍质量周期？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "质量周期可能会推迟整个发布。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我明天会准备好质量周期。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "暂时盯着质量周期。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "讨论质量周期后一起吃午饭吗？",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请把差旅政策发给团队。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "已达成一致，推进差旅政策。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "我们知道差旅政策的状态吗？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "差旅政策有无法通过审查的风险。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我保证明天完成差旅政策。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们每天跟踪差旅政策。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "关于差旅政策的会议很有趣。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "你能今天检查一下库存盘点吗？",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "关于库存盘点的最终决定已确认。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "什么在阻碍库存盘点？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "库存盘点可能会推迟整个发布。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我明天会准备好库存盘点。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "暂时盯着库存盘点。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "讨论库存盘点后一起吃午饭吗？",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请把演示脚本发给团队。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "已达成一致，推进演示脚本。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "我们知道演示脚本的状态吗？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "演示脚本有无法通过审查的风险。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我保证明天完成演示脚本。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们每天跟踪演示脚本。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "关于演示脚本的会议很有趣。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "你能今天检查一下安全审查吗？",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "关于安全审查的最终决定已确认。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "什么在阻碍安全审查？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "安全审查可能会推迟整个发布。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我明天会准备好安全审查。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "暂时盯着安全审查。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "讨论安全审查后一起吃午饭吗？",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请把入职指南发给团队。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "已达成一致，推进入职指南。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "我们知道入职指南的状态吗？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "入职指南有无法通过审查的风险。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我保证明天完成入职指南。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们每天跟踪入职指南。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "关于入职指南的会议很有趣。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "你能今天检查一下销售预测吗？",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "关于销售预测的最终决定已确认。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "什么在阻碍销售预测？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "销售预测可能会推迟整个发布。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我明天会准备好销售预测。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "暂时盯着销售预测。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "讨论销售预测后一起吃午饭吗？",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "Merci d'envoyer le lot de factures à l'équipe.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Il a été convenu de poursuivre le lot de factures.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Connaissons-nous le statut de le lot de factures ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Il y a un risque que le lot de factures échoue à la revue.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je vous promets le lot de factures pour demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Suivons le lot de factures chaque jour.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "La réunion sur le lot de factures était agréable.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Pouvez-vous vérifier la maquette de design aujourd'hui ?",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "La décision finale sur la maquette de design est confirmée.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Qu'est-ce qui bloque la maquette de design ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "la maquette de design pourrait retarder tout le lancement.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je préparerai la maquette de design demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Gardons un œil sur la maquette de design pour le moment.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Déjeuner après la discussion sur la maquette de design ?",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Merci d'envoyer la mise à niveau du serveur à l'équipe.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Il a été convenu de poursuivre la mise à niveau du serveur.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Connaissons-nous le statut de la mise à niveau du serveur ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Il y a un risque que la mise à niveau du serveur échoue à la revue.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je vous promets la mise à niveau du serveur pour demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Suivons la mise à niveau du serveur chaque jour.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "La réunion sur la mise à niveau du serveur était agréable.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Pouvez-vous vérifier l'accord partenaire aujourd'hui ?",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "La décision finale sur l'accord partenaire est confirmée.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Qu'est-ce qui bloque l'accord partenaire ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "l'accord partenaire pourrait retarder tout le lancement.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je préparerai l'accord partenaire demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Gardons un œil sur l'accord partenaire pour le moment.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Déjeuner après la discussion sur l'accord partenaire ?",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Merci d'envoyer le brief marketing à l'équipe.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Il a été convenu de poursuivre le brief marketing.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Connaissons-nous le statut de le brief marketing ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Il y a un risque que le brief marketing échoue à la revue.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je vous promets le brief marketing pour demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Suivons le brief marketing chaque jour.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "La réunion sur le brief marketing était agréable.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Pouvez-vous vérifier le cycle qualité aujourd'hui ?",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "La décision finale sur le cycle qualité est confirmée.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Qu'est-ce qui bloque le cycle qualité ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "le cycle qualité pourrait retarder tout le lancement.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je préparerai le cycle qualité demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Gardons un œil sur le cycle qualité pour le moment.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Déjeuner après la discussion sur le cycle qualité ?",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Merci d'envoyer la politique de voyage à l'équipe.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Il a été convenu de poursuivre la politique de voyage.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Connaissons-nous le statut de la politique de voyage ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Il y a un risque que la politique de voyage échoue à la revue.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je vous promets la politique de voyage pour demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Suivons la politique de voyage chaque jour.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "La réunion sur la politique de voyage était agréable.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Pouvez-vous vérifier l'inventaire aujourd'hui ?",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "La décision finale sur l'inventaire est confirmée.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Qu'est-ce qui bloque l'inventaire ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "l'inventaire pourrait retarder tout le lancement.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je préparerai l'inventaire demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Gardons un œil sur l'inventaire pour le moment.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Déjeuner après la discussion sur l'inventaire ?",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Merci d'envoyer le script de démo à l'équipe.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Il a été convenu de poursuivre le script de démo.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Connaissons-nous le statut de le script de démo ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Il y a un risque que le script de démo échoue à la revue.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je vous promets le script de démo pour demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Suivons le script de démo chaque jour.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "La réunion sur le script de démo était agréable.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Pouvez-vous vérifier la revue de sécurité aujourd'hui ?",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "La décision finale sur la revue de sécurité est confirmée.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Qu'est-ce qui bloque la revue de sécurité ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "la revue de sécurité pourrait retarder tout le lancement.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je préparerai la revue de sécurité demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Gardons un œil sur la revue de sécurité pour le moment.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Déjeuner après la discussion sur la revue de sécurité ?",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Merci d'envoyer le guide d'intégration à l'équipe.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Il a été convenu de poursuivre le guide d'intégration.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Connaissons-nous le statut de le guide d'intégration ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Il y a un risque que le guide d'intégration échoue à la revue.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je vous promets le guide d'intégration pour demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Suivons le guide d'intégration chaque jour.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "La réunion sur le guide d'intégration était agréable.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Pouvez-vous vérifier les prévisions de ventes aujourd'hui ?",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "La décision finale sur les prévisions de ventes est confirmée.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Qu'est-ce qui bloque les prévisions de ventes ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "les prévisions de ventes pourrait retarder tout le lancement.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je préparerai les prévisions de ventes demain.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Gardons un œil sur les prévisions de ventes pour le moment.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Déjeuner après la discussion sur les prévisions de ventes ?",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Por favor envía el lote de facturas al equipo.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Se acordó seguir adelante con el lote de facturas.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Sabemos el estado de el lote de facturas?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Existe el riesgo de que el lote de facturas no pase la revisión.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Te prometo el lote de facturas para mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Sigamos el lote de facturas cada día.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "La reunión sobre el lote de facturas fue agradable.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "¿Puedes comprobar la maqueta de diseño hoy?",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "La decisión final sobre la maqueta de diseño está confirmada.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Qué está bloqueando la maqueta de diseño?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "la maqueta de diseño podría retrasar todo el lanzamiento.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Prepararé la maqueta de diseño mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Mantengamos un ojo en la maqueta de diseño por ahora.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¿Almuerzo después de hablar de la maqueta de diseño?",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor envía la actualización del servidor al equipo.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Se acordó seguir adelante con la actualización del servidor.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Sabemos el estado de la actualización del servidor?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Existe el riesgo de que la actualización del servidor no pase la revisión.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Te prometo la actualización del servidor para mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Sigamos la actualización del servidor cada día.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "La reunión sobre la actualización del servidor fue agradable.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "¿Puedes comprobar el acuerdo con el socio hoy?",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "La decisión final sobre el acuerdo con el socio está confirmada.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Qué está bloqueando el acuerdo con el socio?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "el acuerdo con el socio podría retrasar todo el lanzamiento.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Prepararé el acuerdo con el socio mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Mantengamos un ojo en el acuerdo con el socio por ahora.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¿Almuerzo después de hablar de el acuerdo con el socio?",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor envía el resumen de marketing al equipo.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Se acordó seguir adelante con el resumen de marketing.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Sabemos el estado de el resumen de marketing?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Existe el riesgo de que el resumen de marketing no pase la revisión.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Te prometo el resumen de marketing para mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Sigamos el resumen de marketing cada día.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "La reunión sobre el resumen de marketing fue agradable.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "¿Puedes comprobar el ciclo de calidad hoy?",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "La decisión final sobre el ciclo de calidad está confirmada.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Qué está bloqueando el ciclo de calidad?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "el ciclo de calidad podría retrasar todo el lanzamiento.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Prepararé el ciclo de calidad mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Mantengamos un ojo en el ciclo de calidad por ahora.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¿Almuerzo después de hablar de el ciclo de calidad?",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor envía la política de viajes al equipo.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Se acordó seguir adelante con la política de viajes.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Sabemos el estado de la política de viajes?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Existe el riesgo de que la política de viajes no pase la revisión.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Te prometo la política de viajes para mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Sigamos la política de viajes cada día.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "La reunión sobre la política de viajes fue agradable.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "¿Puedes comprobar el inventario hoy?",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "La decisión final sobre el inventario está confirmada.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Qué está bloqueando el inventario?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "el inventario podría retrasar todo el lanzamiento.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Prepararé el inventario mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Mantengamos un ojo en el inventario por ahora.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¿Almuerzo después de hablar de el inventario?",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor envía el guion de la demo al equipo.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Se acordó seguir adelante con el guion de la demo.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Sabemos el estado de el guion de la demo?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Existe el riesgo de que el guion de la demo no pase la revisión.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Te prometo el guion de la demo para mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Sigamos el guion de la demo cada día.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "La reunión sobre el guion de la demo fue agradable.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "¿Puedes comprobar la revisión de seguridad hoy?",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "La decisión final sobre la revisión de seguridad está confirmada.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Qué está bloqueando la revisión de seguridad?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "la revisión de seguridad podría retrasar todo el lanzamiento.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Prepararé la revisión de seguridad mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Mantengamos un ojo en la revisión de seguridad por ahora.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¿Almuerzo después de hablar de la revisión de seguridad?",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor envía la guía de incorporación al equipo.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Se acordó seguir adelante con la guía de incorporación.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Sabemos el estado de la guía de incorporación?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Existe el riesgo de que la guía de incorporación no pase la revisión.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Te prometo la guía de incorporación para mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Sigamos la guía de incorporación cada día.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "La reunión sobre la guía de incorporación fue agradable.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "¿Puedes comprobar la previsión de ventas hoy?",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "La decisión final sobre la previsión de ventas está confirmada.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Qué está bloqueando la previsión de ventas?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "la previsión de ventas podría retrasar todo el lanzamiento.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Prepararé la previsión de ventas mañana.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Mantengamos un ojo en la previsión de ventas por ahora.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¿Almuerzo después de hablar de la previsión de ventas?",
+  "kind": null,
+  "lang": "es"
+ }
+]

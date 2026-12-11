@@ -1,0 +1,2102 @@
+[
+ {
+  "line": "Please review the budget draft before Friday.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Decision: we approved the budget draft.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "When will the budget draft be ready?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Risk: the budget draft may slip by a week.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I will finish the budget draft by Thursday.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Watch: the budget draft metrics this week.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Thanks for the update on the budget draft!",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Action: update the hiring plan today.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "We decided to proceed with the hiring plan.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Question: who owns the hiring plan?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Concern: the hiring plan could miss the deadline.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I commit to delivering the hiring plan.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's monitor the hiring plan after release.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Nice work on the hiring plan everyone.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please review the shipping schedule before Friday.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Decision: we approved the shipping schedule.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "When will the shipping schedule be ready?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Risk: the shipping schedule may slip by a week.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I will finish the shipping schedule by Thursday.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Watch: the shipping schedule metrics this week.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Thanks for the update on the shipping schedule!",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Action: update the vendor contract today.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "We decided to proceed with the vendor contract.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Question: who owns the vendor contract?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Concern: the vendor contract could miss the deadline.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I commit to delivering the vendor contract.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's monitor the vendor contract after release.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Nice work on the vendor contract everyone.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please review the launch checklist before Friday.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Decision: we approved the launch checklist.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "When will the launch checklist be ready?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Risk: the launch checklist may slip by a week.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I will finish the launch checklist by Thursday.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Watch: the launch checklist metrics this week.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Thanks for the update on the launch checklist!",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Action: update the pricing page today.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "We decided to proceed with the pricing page.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Question: who owns the pricing page?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Concern: the pricing page could miss the deadline.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I commit to delivering the pricing page.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's monitor the pricing page after release.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Nice work on the pricing page everyone.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please review the support rota before Friday.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Decision: we approved the support rota.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "When will the support rota be ready?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Risk: the support rota may slip by a week.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I will finish the support rota by Thursday.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Watch: the support rota metrics this week.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Thanks for the update on the support rota!",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Action: update the data migration today.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "We decided to proceed with the data migration.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Question: who owns the data migration?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Concern: the data migration could miss the deadline.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I commit to delivering the data migration.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's monitor the data migration after release.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Nice work on the data migration everyone.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please review the office move before Friday.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Decision: we approved the office move.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "When will the office move be ready?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Risk: the office move may slip by a week.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I will finish the office move by Thursday.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Watch: the office move metrics this week.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Thanks for the update on the office move!",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Action: update the training session today.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "We decided to proceed with the training session.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Question: who owns the training session?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Concern: the training session could miss the deadline.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I commit to delivering the training session.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's monitor the training session after release.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Nice work on the training session everyone.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Please review the audit report before Friday.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Decision: we approved the audit report.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "When will the audit report be ready?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Risk: the audit report may slip by a week.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I will finish the audit report by Thursday.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Watch: the audit report metrics this week.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Thanks for the update on the audit report!",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Action: update the roadmap review today.",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "We decided to proceed with the roadmap review.",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Question: who owns the roadmap review?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Concern: the roadmap review could miss the deadline.",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I commit to delivering the roadmap review.",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's monitor the roadmap review after release.",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Nice work on the roadmap review everyone.",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "يرجى مراجعة مسودة الميزانية قبل يوم الجمعة.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قرار: وافقنا على مسودة الميزانية.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "متى سيكون مسودة الميزانية جاهزًا؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "خطر: قد يتأخر مسودة الميزانية أسبوعًا.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأنهي مسودة الميزانية بحلول يوم الخميس.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "مراقبة: مؤشرات مسودة الميزانية هذا الأسبوع.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "شكرًا على التحديث بشأن مسودة الميزانية!",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "إجراء: تحديث خطة التوظيف اليوم.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قررنا المضي قدمًا في خطة التوظيف.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "سؤال: من المسؤول عن خطة التوظيف؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قلق: قد يفوت خطة التوظيف الموعد النهائي.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أتعهد بتسليم خطة التوظيف.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "دعنا نراقب خطة التوظيف بعد الإطلاق.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "عمل رائع في خطة التوظيف يا فريق.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "يرجى مراجعة جدول الشحن قبل يوم الجمعة.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قرار: وافقنا على جدول الشحن.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "متى سيكون جدول الشحن جاهزًا؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "خطر: قد يتأخر جدول الشحن أسبوعًا.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأنهي جدول الشحن بحلول يوم الخميس.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "مراقبة: مؤشرات جدول الشحن هذا الأسبوع.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "شكرًا على التحديث بشأن جدول الشحن!",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "إجراء: تحديث عقد المورد اليوم.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قررنا المضي قدمًا في عقد المورد.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "سؤال: من المسؤول عن عقد المورد؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قلق: قد يفوت عقد المورد الموعد النهائي.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أتعهد بتسليم عقد المورد.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "دعنا نراقب عقد المورد بعد الإطلاق.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "عمل رائع في عقد المورد يا فريق.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "يرجى مراجعة قائمة الإطلاق قبل يوم الجمعة.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قرار: وافقنا على قائمة الإطلاق.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "متى سيكون قائمة الإطلاق جاهزًا؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "خطر: قد يتأخر قائمة الإطلاق أسبوعًا.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأنهي قائمة الإطلاق بحلول يوم الخميس.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "مراقبة: مؤشرات قائمة الإطلاق هذا الأسبوع.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "شكرًا على التحديث بشأن قائمة الإطلاق!",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "إجراء: تحديث صفحة التسعير اليوم.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قررنا المضي قدمًا في صفحة التسعير.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "سؤال: من المسؤول عن صفحة التسعير؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قلق: قد يفوت صفحة التسعير الموعد النهائي.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أتعهد بتسليم صفحة التسعير.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "دعنا نراقب صفحة التسعير بعد الإطلاق.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "عمل رائع في صفحة التسعير يا فريق.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "يرجى مراجعة جدول الدعم قبل يوم الجمعة.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قرار: وافقنا على جدول الدعم.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "متى سيكون جدول الدعم جاهزًا؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "خطر: قد يتأخر جدول الدعم أسبوعًا.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأنهي جدول الدعم بحلول يوم الخميس.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "مراقبة: مؤشرات جدول الدعم هذا الأسبوع.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "شكرًا على التحديث بشأن جدول الدعم!",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "إجراء: تحديث ترحيل البيانات اليوم.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قررنا المضي قدمًا في ترحيل البيانات.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "سؤال: من المسؤول عن ترحيل البيانات؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قلق: قد يفوت ترحيل البيانات الموعد النهائي.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أتعهد بتسليم ترحيل البيانات.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "دعنا نراقب ترحيل البيانات بعد الإطلاق.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "عمل رائع في ترحيل البيانات يا فريق.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "يرجى مراجعة نقل المكتب قبل يوم الجمعة.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قرار: وافقنا على نقل المكتب.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "متى سيكون نقل المكتب جاهزًا؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "خطر: قد يتأخر نقل المكتب أسبوعًا.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأنهي نقل المكتب بحلول يوم الخميس.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "مراقبة: مؤشرات نقل المكتب هذا الأسبوع.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "شكرًا على التحديث بشأن نقل المكتب!",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "إجراء: تحديث جلسة التدريب اليوم.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قررنا المضي قدمًا في جلسة التدريب.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "سؤال: من المسؤول عن جلسة التدريب؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قلق: قد يفوت جلسة التدريب الموعد النهائي.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أتعهد بتسليم جلسة التدريب.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "دعنا نراقب جلسة التدريب بعد الإطلاق.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "عمل رائع في جلسة التدريب يا فريق.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "يرجى مراجعة تقرير التدقيق قبل يوم الجمعة.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قرار: وافقنا على تقرير التدقيق.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "متى سيكون تقرير التدقيق جاهزًا؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "خطر: قد يتأخر تقرير التدقيق أسبوعًا.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "سأنهي تقرير التدقيق بحلول يوم الخميس.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "مراقبة: مؤشرات تقرير التدقيق هذا الأسبوع.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "شكرًا على التحديث بشأن تقرير التدقيق!",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "إجراء: تحديث مراجعة خارطة الطريق اليوم.",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قررنا المضي قدمًا في مراجعة خارطة الطريق.",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "سؤال: من المسؤول عن مراجعة خارطة الطريق؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "قلق: قد يفوت مراجعة خارطة الطريق الموعد النهائي.",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أتعهد بتسليم مراجعة خارطة الطريق.",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "دعنا نراقب مراجعة خارطة الطريق بعد الإطلاق.",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "عمل رائع في مراجعة خارطة الطريق يا فريق.",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "请在周五前审查预算草案。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "决定：我们批准了预算草案。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "预算草案什么时候准备好？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "风险：预算草案可能会延迟一周。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我会在周四前完成预算草案。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "关注：本周预算草案的指标。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "感谢关于预算草案的更新！",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "行动：今天更新招聘计划。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "我们决定推进招聘计划。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "问题：谁负责招聘计划？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "担忧：招聘计划可能会错过截止日期。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我承诺交付招聘计划。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们在发布后监控招聘计划。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "大家在招聘计划上做得很好。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请在周五前审查出货日程。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "决定：我们批准了出货日程。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "出货日程什么时候准备好？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "风险：出货日程可能会延迟一周。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我会在周四前完成出货日程。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "关注：本周出货日程的指标。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "感谢关于出货日程的更新！",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "行动：今天更新供应商合同。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "我们决定推进供应商合同。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "问题：谁负责供应商合同？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "担忧：供应商合同可能会错过截止日期。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我承诺交付供应商合同。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们在发布后监控供应商合同。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "大家在供应商合同上做得很好。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请在周五前审查发布清单。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "决定：我们批准了发布清单。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "发布清单什么时候准备好？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "风险：发布清单可能会延迟一周。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我会在周四前完成发布清单。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "关注：本周发布清单的指标。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "感谢关于发布清单的更新！",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "行动：今天更新定价页面。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "我们决定推进定价页面。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "问题：谁负责定价页面？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "担忧：定价页面可能会错过截止日期。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我承诺交付定价页面。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们在发布后监控定价页面。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "大家在定价页面上做得很好。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请在周五前审查支持排班。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "决定：我们批准了支持排班。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "支持排班什么时候准备好？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "风险：支持排班可能会延迟一周。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我会在周四前完成支持排班。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "关注：本周支持排班的指标。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "感谢关于支持排班的更新！",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "行动：今天更新数据迁移。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "我们决定推进数据迁移。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "问题：谁负责数据迁移？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "担忧：数据迁移可能会错过截止日期。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我承诺交付数据迁移。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们在发布后监控数据迁移。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "大家在数据迁移上做得很好。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请在周五前审查办公室搬迁。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "决定：我们批准了办公室搬迁。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "办公室搬迁什么时候准备好？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "风险：办公室搬迁可能会延迟一周。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我会在周四前完成办公室搬迁。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "关注：本周办公室搬迁的指标。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "感谢关于办公室搬迁的更新！",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "行动：今天更新培训课程。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "我们决定推进培训课程。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "问题：谁负责培训课程？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "担忧：培训课程可能会错过截止日期。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我承诺交付培训课程。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们在发布后监控培训课程。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "大家在培训课程上做得很好。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "请在周五前审查审计报告。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "决定：我们批准了审计报告。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "审计报告什么时候准备好？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "风险：审计报告可能会延迟一周。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我会在周四前完成审计报告。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "关注：本周审计报告的指标。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "感谢关于审计报告的更新！",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "行动：今天更新路线图评审。",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "我们决定推进路线图评审。",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "问题：谁负责路线图评审？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "担忧：路线图评审可能会错过截止日期。",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "我承诺交付路线图评审。",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "让我们在发布后监控路线图评审。",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "大家在路线图评审上做得很好。",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "Veuillez examiner le projet de budget avant vendredi.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Décision : nous avons approuvé le projet de budget.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Quand le projet de budget sera-t-il prêt ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Risque : le projet de budget pourrait glisser d'une semaine.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je terminerai le projet de budget d'ici jeudi.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillance : les indicateurs de le projet de budget cette semaine.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Merci pour la mise à jour sur le projet de budget !",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Action : mettre à jour le plan de recrutement aujourd'hui.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Nous avons décidé de poursuivre le plan de recrutement.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Question : qui est responsable de le plan de recrutement ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Inquiétude : le plan de recrutement pourrait manquer l'échéance.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je m'engage à livrer le plan de recrutement.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillons le plan de recrutement après le lancement.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Beau travail sur le plan de recrutement tout le monde.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Veuillez examiner le calendrier d'expédition avant vendredi.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Décision : nous avons approuvé le calendrier d'expédition.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Quand le calendrier d'expédition sera-t-il prêt ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Risque : le calendrier d'expédition pourrait glisser d'une semaine.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je terminerai le calendrier d'expédition d'ici jeudi.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillance : les indicateurs de le calendrier d'expédition cette semaine.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Merci pour la mise à jour sur le calendrier d'expédition !",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Action : mettre à jour le contrat fournisseur aujourd'hui.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Nous avons décidé de poursuivre le contrat fournisseur.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Question : qui est responsable de le contrat fournisseur ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Inquiétude : le contrat fournisseur pourrait manquer l'échéance.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je m'engage à livrer le contrat fournisseur.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillons le contrat fournisseur après le lancement.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Beau travail sur le contrat fournisseur tout le monde.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Veuillez examiner la liste de lancement avant vendredi.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Décision : nous avons approuvé la liste de lancement.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Quand la liste de lancement sera-t-il prêt ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Risque : la liste de lancement pourrait glisser d'une semaine.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je terminerai la liste de lancement d'ici jeudi.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillance : les indicateurs de la liste de lancement cette semaine.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Merci pour la mise à jour sur la liste de lancement !",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Action : mettre à jour la page de tarification aujourd'hui.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Nous avons décidé de poursuivre la page de tarification.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Question : qui est responsable de la page de tarification ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Inquiétude : la page de tarification pourrait manquer l'échéance.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je m'engage à livrer la page de tarification.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillons la page de tarification après le lancement.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Beau travail sur la page de tarification tout le monde.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Veuillez examiner le planning de support avant vendredi.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Décision : nous avons approuvé le planning de support.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Quand le planning de support sera-t-il prêt ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Risque : le planning de support pourrait glisser d'une semaine.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je terminerai le planning de support d'ici jeudi.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillance : les indicateurs de le planning de support cette semaine.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Merci pour la mise à jour sur le planning de support !",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Action : mettre à jour la migration de données aujourd'hui.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Nous avons décidé de poursuivre la migration de données.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Question : qui est responsable de la migration de données ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Inquiétude : la migration de données pourrait manquer l'échéance.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je m'engage à livrer la migration de données.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillons la migration de données après le lancement.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Beau travail sur la migration de données tout le monde.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Veuillez examiner le déménagement du bureau avant vendredi.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Décision : nous avons approuvé le déménagement du bureau.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Quand le déménagement du bureau sera-t-il prêt ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Risque : le déménagement du bureau pourrait glisser d'une semaine.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je terminerai le déménagement du bureau d'ici jeudi.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillance : les indicateurs de le déménagement du bureau cette semaine.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Merci pour la mise à jour sur le déménagement du bureau !",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Action : mettre à jour la session de formation aujourd'hui.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Nous avons décidé de poursuivre la session de formation.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Question : qui est responsable de la session de formation ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Inquiétude : la session de formation pourrait manquer l'échéance.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je m'engage à livrer la session de formation.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillons la session de formation après le lancement.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Beau travail sur la session de formation tout le monde.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Veuillez examiner le rapport d'audit avant vendredi.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Décision : nous avons approuvé le rapport d'audit.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Quand le rapport d'audit sera-t-il prêt ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Risque : le rapport d'audit pourrait glisser d'une semaine.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je terminerai le rapport d'audit d'ici jeudi.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillance : les indicateurs de le rapport d'audit cette semaine.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Merci pour la mise à jour sur le rapport d'audit !",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Action : mettre à jour la revue de feuille de route aujourd'hui.",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Nous avons décidé de poursuivre la revue de feuille de route.",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Question : qui est responsable de la revue de feuille de route ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Inquiétude : la revue de feuille de route pourrait manquer l'échéance.",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je m'engage à livrer la revue de feuille de route.",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Surveillons la revue de feuille de route après le lancement.",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Beau travail sur la revue de feuille de route tout le monde.",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Por favor revisa el borrador de presupuesto antes del viernes.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decisión: aprobamos el borrador de presupuesto.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Cuándo estará listo el borrador de presupuesto?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Riesgo: el borrador de presupuesto podría retrasarse una semana.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Terminaré el borrador de presupuesto antes del jueves.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Seguimiento: indicadores de el borrador de presupuesto esta semana.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¡Gracias por la actualización sobre el borrador de presupuesto!",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Acción: actualizar el plan de contratación hoy.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decidimos seguir adelante con el plan de contratación.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "Pregunta: ¿quién es responsable de el plan de contratación?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Preocupación: el plan de contratación podría perder la fecha límite.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Me comprometo a entregar el plan de contratación.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Vigilemos el plan de contratación después del lanzamiento.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "Buen trabajo con el plan de contratación equipo.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor revisa el calendario de envíos antes del viernes.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decisión: aprobamos el calendario de envíos.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Cuándo estará listo el calendario de envíos?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Riesgo: el calendario de envíos podría retrasarse una semana.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Terminaré el calendario de envíos antes del jueves.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Seguimiento: indicadores de el calendario de envíos esta semana.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¡Gracias por la actualización sobre el calendario de envíos!",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Acción: actualizar el contrato del proveedor hoy.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decidimos seguir adelante con el contrato del proveedor.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "Pregunta: ¿quién es responsable de el contrato del proveedor?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Preocupación: el contrato del proveedor podría perder la fecha límite.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Me comprometo a entregar el contrato del proveedor.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Vigilemos el contrato del proveedor después del lanzamiento.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "Buen trabajo con el contrato del proveedor equipo.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor revisa la lista de lanzamiento antes del viernes.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decisión: aprobamos la lista de lanzamiento.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Cuándo estará listo la lista de lanzamiento?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Riesgo: la lista de lanzamiento podría retrasarse una semana.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Terminaré la lista de lanzamiento antes del jueves.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Seguimiento: indicadores de la lista de lanzamiento esta semana.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¡Gracias por la actualización sobre la lista de lanzamiento!",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Acción: actualizar la página de precios hoy.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decidimos seguir adelante con la página de precios.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "Pregunta: ¿quién es responsable de la página de precios?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Preocupación: la página de precios podría perder la fecha límite.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Me comprometo a entregar la página de precios.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Vigilemos la página de precios después del lanzamiento.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "Buen trabajo con la página de precios equipo.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor revisa el turno de soporte antes del viernes.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decisión: aprobamos el turno de soporte.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Cuándo estará listo el turno de soporte?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Riesgo: el turno de soporte podría retrasarse una semana.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Terminaré el turno de soporte antes del jueves.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Seguimiento: indicadores de el turno de soporte esta semana.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¡Gracias por la actualización sobre el turno de soporte!",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Acción: actualizar la migración de datos hoy.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decidimos seguir adelante con la migración de datos.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "Pregunta: ¿quién es responsable de la migración de datos?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Preocupación: la migración de datos podría perder la fecha límite.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Me comprometo a entregar la migración de datos.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Vigilemos la migración de datos después del lanzamiento.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "Buen trabajo con la migración de datos equipo.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor revisa la mudanza de oficina antes del viernes.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decisión: aprobamos la mudanza de oficina.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Cuándo estará listo la mudanza de oficina?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Riesgo: la mudanza de oficina podría retrasarse una semana.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Terminaré la mudanza de oficina antes del jueves.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Seguimiento: indicadores de la mudanza de oficina esta semana.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¡Gracias por la actualización sobre la mudanza de oficina!",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Acción: actualizar la sesión de formación hoy.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decidimos seguir adelante con la sesión de formación.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "Pregunta: ¿quién es responsable de la sesión de formación?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Preocupación: la sesión de formación podría perder la fecha límite.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Me comprometo a entregar la sesión de formación.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Vigilemos la sesión de formación después del lanzamiento.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "Buen trabajo con la sesión de formación equipo.",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Por favor revisa el informe de auditoría antes del viernes.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decisión: aprobamos el informe de auditoría.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Cuándo estará listo el informe de auditoría?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Riesgo: el informe de auditoría podría retrasarse una semana.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Terminaré el informe de auditoría antes del jueves.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Seguimiento: indicadores de el informe de auditoría esta semana.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¡Gracias por la actualización sobre el informe de auditoría!",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Acción: actualizar la revisión de la hoja de ruta hoy.",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decidimos seguir adelante con la revisión de la hoja de ruta.",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "Pregunta: ¿quién es responsable de la revisión de la hoja de ruta?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Preocupación: la revisión de la hoja de ruta podría perder la fecha límite.",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Me comprometo a entregar la revisión de la hoja de ruta.",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Vigilemos la revisión de la hoja de ruta después del lanzamiento.",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "Buen trabajo con la revisión de la hoja de ruta equipo.",
+  "kind": null,
+  "lang": "es"
+ }
+]

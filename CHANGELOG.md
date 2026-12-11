@@ -3,6 +3,20 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.11.0
+
+- Multilingual labeled data: en/ar/zh/fr/es template sets
+  (starter/eval/multilingual_generate.py, local, no API), 84 tuning
+  + 84 held-out lines per language, disjoint topics/phrasings, both
+  1.000/1.000 (coverage only). Rule extractor gained ar/zh/fr/es
+  marker and natural-form patterns. Natural probe: 140 lines
+  (28/language) from an external LLM with markers banned (211 in /
+  4,461 out tokens, est. about $0.11); pre-tuning recall en 0.458,
+  ar 0.292, zh 0.167, fr 0.000, es 0.125. Patterns tuned on the
+  probe raise it to 0.983 recall / 1.000 precision, stated as tuning
+  data, not held-out evidence. External held-out recall unchanged
+  at 0.682.
+
 ## 1.10.0
 
 - Labeled-data audit (local only, no API): 481 external lines were

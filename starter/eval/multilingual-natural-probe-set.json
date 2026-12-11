@@ -1,0 +1,702 @@
+[
+ {
+  "line": "Can you send me the updated budget spreadsheet by end of day?",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Please schedule a meeting with the vendor for next Tuesday",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "I need someone to review the contract before we sign",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "Let's get the design team to mock up three options for the client",
+  "kind": "action",
+  "lang": "en"
+ },
+ {
+  "line": "We've decided to go with the smaller vendor for phase one",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "After discussing it, we're pushing the launch to Q2",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Management approved the new hiring plan this morning",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "We're not going to renew the contract with that supplier",
+  "kind": "decision",
+  "lang": "en"
+ },
+ {
+  "line": "Do we have enough runway to hire two more engineers?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "What's the status on the security audit?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "Has anyone heard back from the legal team yet?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "When are we expecting the new servers to arrive?",
+  "kind": "question",
+  "lang": "en"
+ },
+ {
+  "line": "If we miss this deadline, the whole project timeline falls apart",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "The vendor's financial situation is a bit concerning honestly",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "We might lose the client if we can't deliver by March",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "There's a chance the new regulations could affect our rollout",
+  "kind": "risk",
+  "lang": "en"
+ },
+ {
+  "line": "I'll have the proposal ready by Thursday morning",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Count on me to handle the stakeholder presentation",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "I'm taking ownership of the onboarding documentation",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "I'll personally follow up with finance tomorrow",
+  "kind": "commitment",
+  "lang": "en"
+ },
+ {
+  "line": "Let's keep an eye on how the beta testing goes this week",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "We should monitor the competitor's pricing changes",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "I want to track how the new team members are settling in",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Something to watch: the API response times have been inconsistent",
+  "kind": "watchlist",
+  "lang": "en"
+ },
+ {
+  "line": "Hey, good morning everyone!",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Thanks so much for your help with that!",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Haha yeah, Mondays are rough",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "Have a great weekend, see you all next week",
+  "kind": null,
+  "lang": "en"
+ },
+ {
+  "line": "هل يمكنك إرسال تقرير المبيعات قبل نهاية اليوم؟",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "نحتاج أن نرتب اجتماع مع فريق التسويق هذا الأسبوع",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "أرجو التواصل مع المورد الجديد وطلب عرض أسعار",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "خلينا نجهز العرض التقديمي للعميل بأسرع وقت",
+  "kind": "action",
+  "lang": "ar"
+ },
+ {
+  "line": "قررنا نمشي مع الخطة البديلة للمشروع",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "الإدارة وافقت على زيادة الميزانية",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "تم الاتفاق على تأجيل الإطلاق لشهر مارس",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "اخترنا الشركة المحلية للتوريد بدل المستوردة",
+  "kind": "decision",
+  "lang": "ar"
+ },
+ {
+  "line": "هل وصلنا رد من الفريق القانوني؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "متى المفروض نستلم المعدات الجديدة؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "كم باقي من الميزانية لهذا الربع؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "أحد يعرف إذا العميل أكد الموعد؟",
+  "kind": "question",
+  "lang": "ar"
+ },
+ {
+  "line": "لو تأخرنا أكثر ممكن نخسر العقد",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "الوضع المالي للمورد مقلق شوي",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "في احتمال التعديلات الجديدة تأثر على الجدول",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "نقص الموظفين ممكن يسبب تأخير كبير",
+  "kind": "risk",
+  "lang": "ar"
+ },
+ {
+  "line": "أنا بخلص المراجعة قبل الخميس إن شاء الله",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "خليها علي، بتابع الموضوع مع المحاسبة",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "أتعهد إني أسلم التقرير النهائي يوم الأحد",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "بتأكد من جاهزية كل شي قبل الاجتماع",
+  "kind": "commitment",
+  "lang": "ar"
+ },
+ {
+  "line": "لازم نتابع أداء الحملة الإعلانية الجديدة",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "خلونا نراقب ردود فعل العملاء على التحديث",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "نحتاج نتابع موضوع تأخر الشحنات",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "انتبهوا لأسعار المنافسين الفترة الجاية",
+  "kind": "watchlist",
+  "lang": "ar"
+ },
+ {
+  "line": "صباح الخير يا جماعة",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "الله يعطيك العافية على المساعدة",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "هههه فعلاً الأحد صعب",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "إجازة سعيدة للجميع",
+  "kind": null,
+  "lang": "ar"
+ },
+ {
+  "line": "请在下班前把预算表发给我",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "帮忙约一下供应商下周来开会",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "记得跟进一下客户那边的反馈",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "让设计部出三个方案给我们选",
+  "kind": "action",
+  "lang": "zh"
+ },
+ {
+  "line": "经过讨论我们决定用A方案",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "老板同意了增加两个招聘名额",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "产品发布推迟到下个季度了",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "我们不跟那家供应商续约了",
+  "kind": "decision",
+  "lang": "zh"
+ },
+ {
+  "line": "法务那边审完合同没有？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "这个季度的预算还剩多少？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "新服务器什么时候能到？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "有人知道客户确认时间了吗？",
+  "kind": "question",
+  "lang": "zh"
+ },
+ {
+  "line": "再拖下去这个项目可能就黄了",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "供应商那边财务状况有点不稳定",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "新规定可能会影响我们的上线计划",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "人手不够的话进度肯定会受影响",
+  "kind": "risk",
+  "lang": "zh"
+ },
+ {
+  "line": "周四之前我把提案整理好",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "这个事情我来跟财务对接",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "培训材料我负责搞定",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "明天我亲自去催一下进度",
+  "kind": "commitment",
+  "lang": "zh"
+ },
+ {
+  "line": "要关注一下测试阶段的用户反馈",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "竞争对手的定价策略得盯着点",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "新员工的适应情况要持续跟踪",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "API响应时间最近不太稳定要注意",
+  "kind": "watchlist",
+  "lang": "zh"
+ },
+ {
+  "line": "早上好各位！",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "谢谢帮忙啊",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "哈哈周一综合症",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "周末愉快大家",
+  "kind": null,
+  "lang": "zh"
+ },
+ {
+  "line": "Tu peux m'envoyer le fichier budget avant ce soir ?",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Il faudrait organiser un call avec le fournisseur la semaine prochaine",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "Quelqu'un doit relire le contrat avant signature",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "On demande à l'équipe design de préparer plusieurs options",
+  "kind": "action",
+  "lang": "fr"
+ },
+ {
+  "line": "On a tranché, on part sur le prestataire local",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "La direction a validé le plan de recrutement",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "Finalement le lancement est reporté au deuxième trimestre",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "On ne renouvelle pas le contrat avec ce fournisseur",
+  "kind": "decision",
+  "lang": "fr"
+ },
+ {
+  "line": "On a des nouvelles du service juridique ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "C'est quoi le statut de l'audit sécurité ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Les nouveaux serveurs arrivent quand exactement ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Quelqu'un sait si le client a confirmé ?",
+  "kind": "question",
+  "lang": "fr"
+ },
+ {
+  "line": "Si on rate ce délai, tout le planning s'écroule",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "La situation financière du fournisseur m'inquiète un peu",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "On risque de perdre le client si on livre pas en mars",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Les nouvelles réglementations pourraient impacter notre déploiement",
+  "kind": "risk",
+  "lang": "fr"
+ },
+ {
+  "line": "Je te fais la proposition pour jeudi matin",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Je m'occupe de la présentation aux stakeholders",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Je prends en charge la documentation d'onboarding",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Je relance la compta demain sans faute",
+  "kind": "commitment",
+  "lang": "fr"
+ },
+ {
+  "line": "Faut garder un œil sur les retours du beta test",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "On devrait surveiller les prix de la concurrence",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "À suivre : l'intégration des nouveaux dans l'équipe",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Les temps de réponse API sont instables, à monitorer",
+  "kind": "watchlist",
+  "lang": "fr"
+ },
+ {
+  "line": "Salut tout le monde !",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Merci beaucoup pour ton aide !",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Ah le lundi c'est dur haha",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "Bon week-end à tous",
+  "kind": null,
+  "lang": "fr"
+ },
+ {
+  "line": "¿Puedes enviarme el presupuesto actualizado antes de que termine el día?",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Hay que agendar una reunión con el proveedor para la próxima semana",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Alguien tiene que revisar el contrato antes de firmar",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Vamos a pedirle al equipo de diseño que prepare varias opciones",
+  "kind": "action",
+  "lang": "es"
+ },
+ {
+  "line": "Decidimos ir con el proveedor más pequeño para la primera fase",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "La dirección aprobó el plan de contrataciones",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "Al final el lanzamiento se pospone para el segundo trimestre",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "No vamos a renovar con ese proveedor",
+  "kind": "decision",
+  "lang": "es"
+ },
+ {
+  "line": "¿Alguien sabe algo del equipo legal?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "¿Cuánto queda del presupuesto de este trimestre?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "¿Para cuándo esperamos los servidores nuevos?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "¿El cliente ya confirmó la fecha?",
+  "kind": "question",
+  "lang": "es"
+ },
+ {
+  "line": "Si no cumplimos este plazo, se nos cae todo el cronograma",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "La situación financiera del proveedor me preocupa un poco",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Podríamos perder al cliente si no entregamos en marzo",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Las nuevas regulaciones podrían afectar nuestro lanzamiento",
+  "kind": "risk",
+  "lang": "es"
+ },
+ {
+  "line": "Yo me encargo de tener la propuesta lista para el jueves",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Déjamelo a mí, yo hablo con finanzas",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Me comprometo a entregar la documentación el domingo",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Yo le doy seguimiento mañana personalmente",
+  "kind": "commitment",
+  "lang": "es"
+ },
+ {
+  "line": "Hay que estar pendientes de cómo va el beta testing",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "Deberíamos monitorear los precios de la competencia",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "A seguir: cómo se adaptan los nuevos del equipo",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "Los tiempos de respuesta de la API andan raros, hay que vigilarlo",
+  "kind": "watchlist",
+  "lang": "es"
+ },
+ {
+  "line": "¡Hola a todos, buen día!",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "¡Muchas gracias por la ayuda!",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "Jaja sí, los lunes son duros",
+  "kind": null,
+  "lang": "es"
+ },
+ {
+  "line": "¡Buen fin de semana a todos!",
+  "kind": null,
+  "lang": "es"
+ }
+]
