@@ -12,6 +12,7 @@ reverse proxy with TLS in front before exposing it beyond localhost.
 """
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import threading
@@ -84,7 +85,10 @@ def make_handler(register, token, schedule=None):
             if self.path != "/ingest":
                 self._json(404, {"error": "not found"})
                 return
-            if not token or self.headers.get("X-Chief-Token") != token:
+            # Constant-time comparison: a plain != leaks how much of
+            # the token matched through response timing.
+            if not token or not hmac.compare_digest(
+                    self.headers.get("X-Chief-Token") or "", token):
                 self._json(401, {"error": "bad or missing X-Chief-Token"})
                 return
             length = int(self.headers.get("Content-Length") or 0)

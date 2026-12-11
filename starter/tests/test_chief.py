@@ -710,3 +710,29 @@ class EventLabelPredictTest(unittest.TestCase):
         for f, w in core.get_weights(self.reg).items():
             self.assertGreaterEqual(w["weight"], 0.0, f)
             self.assertLessEqual(w["weight"], 2.0 * w["initial"], f)
+
+
+class UpdateAllowlistAndPredictionModuleTest(unittest.TestCase):
+    def setUp(self):
+        self.reg = Register(":memory:")
+
+    def test_update_rejects_non_allowlisted_column(self):
+        item, _ = self.reg.add_item("action", "Guarded", now=T0)
+        with self.assertRaises(ValueError):
+            core._update_item_row(self.reg.conn, item,
+                                  {"owner='x'; DROP TABLE items; --": "y"})
+        # Allowlisted update still works through the same helper.
+        core._update_item_row(self.reg.conn, item, {"owner": "a"})
+        self.assertEqual(self.reg.get(item)["owner"], "a")
+
+    def test_prediction_module_pure_math_and_reexport(self):
+        from chief import prediction
+        self.assertIs(core.INITIAL_WEIGHTS, prediction.INITIAL_WEIGHTS)
+        weights = {f: {"weight": w, "initial": w}
+                   for f, w in prediction.INITIAL_WEIGHTS.items()}
+        self.assertEqual(prediction.compute_weight_steps([], weights), {})
+        steps = prediction.compute_weight_steps(
+            [(1, {"blocked": 1.0})] * 50, weights)
+        self.assertGreater(steps["blocked"], weights["blocked"]["weight"])
+        self.assertLessEqual(steps["blocked"],
+                             2.0 * weights["blocked"]["initial"])

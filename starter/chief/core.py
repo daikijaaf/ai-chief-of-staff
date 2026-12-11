@@ -21,9 +21,35 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from .prediction import (INITIAL_WEIGHTS, WEIGHT_LEARNING_RATE,
+                         WEIGHT_REGULARIZATION, WEIGHT_SHRINKAGE_N0,
+                         compute_weight_steps, raw_score)
+
 KINDS = ("action", "decision", "question", "risk", "commitment", "watchlist", "gap")
 STATUSES = ("open", "in_progress", "blocked", "done", "closed", "reopened")
 OPEN_STATUSES = ("open", "in_progress", "blocked", "reopened")
+
+# Columns an UPDATE on items may ever set. Values are always bound
+# parameters, but column names cannot be, so every dynamically built
+# UPDATE validates its column names against this allowlist first
+# (external review, 2026-12-12).
+ITEM_UPDATE_COLUMNS = frozenset({
+    "owner", "due", "deliverable", "definition_of_done", "status",
+    "blocker", "title", "needs_confirmation", "source_ref",
+    "source_ts", "normalized", "closed_at", "updated_at",
+})
+
+
+def _update_item_row(conn, item_id, updates):
+    """UPDATE one items row; column names allowlist-validated."""
+    unknown = set(updates) - ITEM_UPDATE_COLUMNS
+    if unknown:
+        raise ValueError(f"columns not updatable on items: {sorted(unknown)}")
+    if not updates:
+        return
+    sets = ", ".join(f"{k}=?" for k in updates)
+    conn.execute(f"UPDATE items SET {sets} WHERE id=?",
+                 (*updates.values(), item_id))
 
 
 def utcnow() -> datetime:
@@ -256,9 +282,7 @@ class Register:
                                             else source_ts)
                 if owner and due:
                     updates["needs_confirmation"] = 0
-                sets = ", ".join(f"{k}=?" for k in updates)
-                self.conn.execute(f"UPDATE items SET {sets} WHERE id=?",
-                                  (*updates.values(), row["id"]))
+                _update_item_row(self.conn, row["id"], updates)
                 self._commit()
                 self.audit("merge", f"item {row['id']} merged from {source_ref}", now)
                 return row["id"], True
@@ -321,9 +345,7 @@ class Register:
             fields["closed_at"] = fmt_dt(now)
         if "title" in fields:
             fields["normalized"] = normalize_title(fields["title"])
-        sets = ", ".join(f"{k}=?" for k in fields)
-        self.conn.execute(f"UPDATE items SET {sets} WHERE id=?",
-                          (*fields.values(), item_id))
+        _update_item_row(self.conn, item_id, fields)
         self._commit()
         self.audit("update", f"item {item_id}: {fields}", now)
         return self.get(item_id)
@@ -1004,23 +1026,9 @@ def auto_label(register, now=None):
                               "weight": weight})
     return added
 
-# Initial (hand-set) maximum contribution per feature. Live weights
-# start here, are stored in prediction_weights, and move online from
-# outcomes; predict_item always reads the current stored weights.
-INITIAL_WEIGHTS = {
-    "missing_due": 0.10, "overdue": 0.40, "due_soon": 0.20,
-    "stale": 0.25, "blocked": 0.20, "needs_confirmation": 0.10,
-    "missing_owner": 0.10, "no_events": 0.05,
-    "label:overdue-risk": 0.15, "label:stale-risk": 0.15,
-    "label:decision-pending": 0.15, "label:premise-violation": 0.15,
-}
-# Online-update hyper-parameters, chosen for small N: a tiny learning
-# rate, shrinkage n/(n+50) so a handful of outcomes barely moves
-# anything, L2 pull back toward the initial weights, and hard bounds
-# [0, 2x initial] so no feature can dominate or flip sign.
-WEIGHT_LEARNING_RATE = 0.02
-WEIGHT_REGULARIZATION = 0.05
-WEIGHT_SHRINKAGE_N0 = 50.0
+# Prediction-weight constants and pure update math live in
+# chief.prediction (extracted 2026-12-12); re-exported above so
+# core.INITIAL_WEIGHTS etc. keep working for existing callers.
 
 
 def get_weights(register):
@@ -1078,9 +1086,7 @@ def _feature_strengths(register, item, now):
     return x, vector, event_count
 
 
-def _raw_score(strengths, weights):
-    return min(1.0, sum(weights[f]["weight"] * v
-                        for f, v in strengths.items()))
+_raw_score = raw_score  # kept for internal callers; see chief.prediction
 
 
 def _item_outcome(item, now):
@@ -1134,25 +1140,18 @@ def update_weights(register, now=None,
         return {"updated": False, "reason": "no known outcomes",
                 "outcomes": 0, "weights": weights}
     n = len(samples)
-    shrink = n / (n + WEIGHT_SHRINKAGE_N0)
-    grad = {f: 0.0 for f in INITIAL_WEIGHTS}
-    for _, y, _, strengths in samples:
-        error = y - _raw_score(strengths, weights)
-        for f, v in strengths.items():
-            grad[f] += error * v / n
+    steps = compute_weight_steps(
+        [(y, strengths) for _, y, _, strengths in samples], weights,
+        learning_rate=learning_rate, regularization=regularization)
     changes = {}
     with register.batch():
-        for f, w in weights.items():
-            step = learning_rate * shrink * (
-                grad[f] - regularization * (w["weight"] - w["initial"]))
-            new = min(2.0 * w["initial"], max(0.0, w["weight"] + step))
-            if abs(new - w["weight"]) > 1e-12:
-                changes[f] = {"from": round(w["weight"], 6),
-                              "to": round(new, 6)}
-                register.conn.execute(
-                    "UPDATE prediction_weights SET weight=?, "
-                    "updates=updates+1, updated_at=? WHERE feature=?",
-                    (new, fmt_dt(now), f))
+        for f, new in steps.items():
+            changes[f] = {"from": round(weights[f]["weight"], 6),
+                          "to": round(new, 6)}
+            register.conn.execute(
+                "UPDATE prediction_weights SET weight=?, "
+                "updates=updates+1, updated_at=? WHERE feature=?",
+                (new, fmt_dt(now), f))
         register.record_event(
             "weights-update", None,
             f"online weight update from {n} outcomes: "

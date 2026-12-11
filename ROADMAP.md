@@ -18,3 +18,9 @@ Next, in order:
    adapter, recorded with its failure modes.
 5. **Supervisor effect test** — owner corrections with vs. without
    third-person supervisor review; publish either result.
+6. **core.py split** — ~1,900-line single file. First extraction done
+   (1.12.3): prediction weights + pure update math to
+   `chief/prediction.py`, re-exported from core. Next, in order of
+   isolation: label ledger, scheduler, extraction. Each step keeps
+   core re-exports so callers do not break, and lands only with the
+   full starter suite green.

@@ -3,6 +3,20 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.12.3
+
+- External review (80/100, cloned and ran tests/demo) fixes:
+  SCORECARD updated to current numbers (internal 185-line precision
+  0.981 / recall 0.993, held-out recall 0.682 on LLM-generated data),
+  Evidence self-score lowered 88 -> 70 (weighted self-total 92 -> 89),
+  external 80/100 rubric table recorded alongside. Webhook token
+  comparison is now constant-time (hmac.compare_digest). Dynamically
+  built UPDATEs on items validate column names against an allowlist.
+  Prediction weights and pure update math extracted from core.py to
+  chief/prediction.py (re-exported; behavior unchanged), with the
+  remaining split sequenced in ROADMAP. README title verified
+  matching the repository name. Starter tests: 68.
+
 ## 1.12.2
 
 - OS-lens self-evaluation incorporated into docs/11 as part of the
