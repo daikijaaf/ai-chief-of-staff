@@ -144,7 +144,7 @@ class Register:
     def add_item(self, kind, title, owner=None, due=None, deliverable=None,
                  definition_of_done=None, status="open", blocker=None,
                  source_ref=None, source_ts=None, needs_confirmation=False,
-                 meta=None, now=None, dedup=True):
+                 meta=None, now=None, dedup=True, check_premises=True):
         """Add an item. With dedup, a matching open item (same kind,
         normalized title, compatible owner) is merged instead of duplicated.
         Returns (item_id, merged_bool). Contradictory owner/due on a match
@@ -154,6 +154,12 @@ class Register:
         if status not in STATUSES:
             raise ValueError(f"unknown status: {status}")
         now = now or utcnow()
+        if check_premises and kind in ("decision", "action", "commitment"):
+            # Gate on every path that creates work/decisions, not only
+            # decision-add: chat ingestion and direct add_item included.
+            self.premise_gate(
+                " ".join(x for x in (title, deliverable or "") if x),
+                f"{kind} add", now=now)
         normalized = normalize_title(title)
         if dedup:
             rows = self.conn.execute(
@@ -336,21 +342,78 @@ class Register:
             sql += " WHERE active=1"
         return [dict(r) for r in self.conn.execute(sql + " ORDER BY id")]
 
+    # Common synonym expansion for premise keywords. Deliberately small
+    # and inspectable; it is NOT semantic understanding. A premise about
+    # "pork" also triggers on ham/bacon; unknown synonyms still slip
+    # through, and that limit is documented rather than hidden.
+    PREMISE_SYNONYMS = {
+        "pork": ("ham", "bacon", "sausage", "prosciutto", "pepperoni"),
+        "meat": ("beef", "pork", "chicken", "lamb", "ham", "bacon", "steak"),
+        "fish": ("sashimi", "sushi", "tuna", "salmon", "shrimp", "seafood"),
+        "seafood": ("fish", "shrimp", "sashimi", "sushi", "crab", "oyster"),
+        "dairy": ("cheese", "milk", "butter", "cream", "yogurt"),
+        "cheese": ("dairy",),
+        "alcohol": ("beer", "wine", "sake", "whisky", "whiskey", "vodka"),
+        "nuts": ("peanut", "almond", "walnut", "cashew"),
+        "gluten": ("wheat", "bread", "pasta", "flour"),
+    }
+    _NEGATORS = ("avoid", "no", "not", "never", "without", "exclude",
+                 "excluding", "free of", "skip", "omit", "hold the")
+
     def check_premises(self, text):
-        """Return list of premise violations for text (keyword match,
-        case-insensitive, word-boundary for ASCII terms)."""
+        """Return list of premise violations for text.
+
+        Keyword match (case-insensitive, word-boundary for ASCII) with
+        two refinements: common synonyms expand each keyword, and a
+        match inside a negation window ("avoid pork", "no fish",
+        "pork-free") does not count, so compliant text passes. Limits,
+        stated plainly: negation is a 4-word window heuristic, synonyms
+        are a small fixed table, and paraphrase still evades the gate.
+        It is a tripwire, not proof of compliance."""
         violations = []
         lowered = (text or "").lower()
         for premise in self.list_premises():
-            for keyword in [k.strip().lower()
-                            for k in premise["keywords"].split(",") if k.strip()]:
+            keywords = [k.strip().lower()
+                        for k in premise["keywords"].split(",") if k.strip()]
+            expanded = []
+            for k in keywords:
+                expanded.append(k)
+                expanded.extend(self.PREMISE_SYNONYMS.get(k, ()))
+            for keyword in expanded:
                 if keyword.isascii():
-                    hit = re.search(rf"\b{re.escape(keyword)}\b", lowered)
+                    matches = list(re.finditer(
+                        rf"\b{re.escape(keyword)}\b", lowered))
                 else:
-                    hit = keyword in lowered
+                    matches = list(re.finditer(re.escape(keyword), lowered))
+                hit = False
+                for m in matches:
+                    before = lowered[max(0, m.start() - 40):m.start()]
+                    after = lowered[m.end():m.end() + 6]
+                    segment = re.split(r"[.;!?\n]", before)[-1]
+                    window = " ".join(segment.split()[-4:])
+                    if after.startswith("-free") or after.startswith(" free"):
+                        continue
+                    if any(re.search(rf"\b{re.escape(n)}\b", window)
+                           for n in self._NEGATORS):
+                        continue
+                    hit = True
+                    break
                 if hit:
                     violations.append({**premise, "matched_keyword": keyword})
                     break
+        return violations
+
+    def premise_gate(self, text, context, now=None):
+        """Raise PremiseViolation (audited) if text violates the ledger."""
+        violations = self.check_premises(text)
+        if violations:
+            detail = "; ".join(
+                f"premise #{v['id']} ({v['subject']}: {v['rule']}) "
+                f"matched '{v['matched_keyword']}'" for v in violations)
+            self.audit("premise-violation",
+                       f"{context} rejected: {text} — {detail}",
+                       now, reversible=False)
+            raise PremiseViolation(detail)
         return violations
 
     # -- ingestion bookkeeping -------------------------------------------------
@@ -529,7 +592,8 @@ def load_records(path, source=None):
     return [r for r in records if r.text.strip()]
 
 
-def import_records(register, records, extractor=None, now=None):
+def import_records(register, records, extractor=None, now=None,
+                   force_confirmation=False):
     """Exactly-once import: already-processed records are skipped via
     per-source hashes; the source watermark advances to the newest
     timestamp seen. Returns measured counts."""
@@ -560,13 +624,19 @@ def import_records(register, records, extractor=None, now=None):
                 # anything the system had to infer = guessing, and flagged.
                 meta.setdefault("confidence",
                                 "guessing" if item.needs_confirmation else "observed")
-                _, merged = register.add_item(
-                    item.kind, item.title, owner=item.owner, due=item.due,
-                    source_ref=source_ref, source_ts=record.timestamp,
-                    needs_confirmation=item.needs_confirmation, meta=meta,
-                    now=now)
+                try:
+                    _, merged = register.add_item(
+                        item.kind, item.title, owner=item.owner, due=item.due,
+                        source_ref=source_ref, source_ts=record.timestamp,
+                        needs_confirmation=item.needs_confirmation or force_confirmation, meta=meta,
+                        now=now)
+                except PremiseViolation:
+                    # Rejected at the premise gate (audited in add_item);
+                    # ingestion continues, the item never enters.
+                    stats["premise_rejected"] = stats.get("premise_rejected", 0) + 1
+                    continue
                 stats["merged" if merged else "added"] += 1
-                if item.needs_confirmation:
+                if item.needs_confirmation or force_confirmation:
                     stats["needs_confirmation"] += 1
             register.mark_record(record.source, record.hash,
                                  watermark=record.timestamp, now=now)
@@ -1021,7 +1091,7 @@ def cost_report(register, budgets=None):
 
 
 def add_decision(register, title, why="", options="", premises="",
-                 review_date=None, now=None, reversible=True,
+                 review_date=None, now=None, reversible=None,
                  check_premises=True):
     """Decision journal entry: the WHY is a first-class field, with options
     considered, premises, and an outcome slot filled in later.
@@ -1032,23 +1102,27 @@ def add_decision(register, title, why="", options="", premises="",
     decision for the audit log; irreversible decisions are exactly the
     ones that must stay with the principal."""
     if check_premises:
-        violations = register.check_premises(
-            " ".join([title, why, options, premises]))
-        if violations:
-            detail = "; ".join(
-                f"premise #{v['id']} ({v['subject']}: {v['rule']}) "
-                f"matched '{v['matched_keyword']}'" for v in violations)
-            register.audit("premise-violation",
-                           f"decision rejected: {title} — {detail}",
-                           now, reversible=False)
-            raise PremiseViolation(detail)
+        register.premise_gate(" ".join([title, why, options, premises]),
+                              "decision", now=now)
+    # reversible defaults to None (unknown), never True: unclassified
+    # must not read as safe. Irreversible decisions are routed to the
+    # owner decision queue as a needs-confirmation question.
     item_id, _ = register.add_item(
         "decision", title, due=review_date, now=now, dedup=False,
+        check_premises=False,
         meta={"why": why, "options": options, "premises": premises,
               "outcome": None, "confidence": "observed",
-              "reversible": bool(reversible)})
+              "reversible": reversible})
     register.audit("decision", f"#{item_id}: {title}", now,
                    reversible=reversible)
+    if reversible is False:
+        register.add_item(
+            "question",
+            f"Owner decision required (irreversible): {title}",
+            owner="owner", needs_confirmation=True, now=now, dedup=False,
+            check_premises=False,
+            meta={"decision_id": item_id, "reversible": False,
+                  "confidence": "observed"})
     return item_id
 
 
@@ -1140,6 +1214,8 @@ def priorities(register, now=None, limit=20):
 
 # Source-trust x action-governance tiers: who a message came from decides
 # what the system may do with it, before content is even considered.
+# Enforced in adapters/webhook.py: unknown tier rejected, external/known
+# imports forced to needs-confirmation, owner imports normally.
 TRUST_TIERS = {
     "external": {"access": "read-only", "actions": "notify"},
     "known": {"access": "limited", "actions": "notify"},

@@ -37,12 +37,13 @@ class WebhookTest(unittest.TestCase):
         self.reg.close()
         self.tmp.cleanup()
 
-    def _post(self, payload, token="test-token"):
+    def _post(self, payload, token="test-token", tier=None):
         request = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/ingest",
             data=json.dumps(payload).encode(),
             headers={"Content-Type": "application/json",
-                     "X-Chief-Token": token})
+                     "X-Chief-Token": token,
+                     **({"X-Chief-Tier": tier} if tier else {})})
         with urllib.request.urlopen(request, timeout=5) as response:
             return response.status, json.loads(response.read())
 
@@ -58,6 +59,17 @@ class WebhookTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self._post(payload, token="wrong")
         self.assertEqual(ctx.exception.code, 401)
+
+    def test_trust_tier_enforced(self):
+        payload = [{"timestamp": "2026-01-05T10:00:00", "author": "A",
+                    "text": "Action: @A by 2026-02-01: external request"}]
+        # Default tier is external: forced needs-confirmation.
+        _, stats = self._post(payload)
+        self.assertEqual(stats["trust_tier"], "external")
+        self.assertEqual(stats["needs_confirmation"], 1)
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self._post(payload, tier="superuser")
+        self.assertEqual(ctx.exception.code, 400)
 
     def test_teams_shape_and_health(self):
         records = records_from_payload({"messages": [{

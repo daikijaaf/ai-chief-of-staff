@@ -1,10 +1,10 @@
 {
- "url": "https://www.freee.co.jp/",
- "final_url": "https://www.freee.co.jp/",
+ "url": "https://www.sample-saas.example.jp/",
+ "final_url": "https://www.sample-saas.example.jp/",
  "fetched_at": "2026-12-06T16:52:15+00:00",
  "before": {
-  "url": "https://www.freee.co.jp/",
-  "final_url": "https://www.freee.co.jp/",
+  "url": "https://www.sample-saas.example.jp/",
+  "final_url": "https://www.sample-saas.example.jp/",
   "fetched_at": "2026-12-06T16:52:15+00:00",
   "http_status": 200,
   "user_agent": "(local re-diagnosis)",
@@ -77,7 +77,7 @@
     "status": "pass",
     "fraction": 1.0,
     "points": 4.0,
-    "detail": "サイトマップが取得できます: https://www.freee.co.jp/sitemap.xml",
+    "detail": "サイトマップが取得できます: https://www.sample-saas.example.jp/sitemap.xml",
     "feedback": "サイトマップがあります。主要ページの追加・削除に合わせて更新してください。"
    },
    {
@@ -204,8 +204,8 @@
   ]
  },
  "after_html": {
-  "url": "https://www.freee.co.jp/",
-  "final_url": "https://www.freee.co.jp/",
+  "url": "https://www.sample-saas.example.jp/",
+  "final_url": "https://www.sample-saas.example.jp/",
   "fetched_at": "2026-12-06T16:52:15+00:00",
   "http_status": 200,
   "user_agent": "(local re-diagnosis)",
@@ -278,7 +278,7 @@
     "status": "pass",
     "fraction": 1.0,
     "points": 4.0,
-    "detail": "サイトマップが取得できます: https://www.freee.co.jp/sitemap.xml",
+    "detail": "サイトマップが取得できます: https://www.sample-saas.example.jp/sitemap.xml",
     "feedback": "サイトマップがあります。主要ページの追加・削除に合わせて更新してください。"
    },
    {
@@ -405,8 +405,8 @@
   ]
  },
  "after_pack": {
-  "url": "https://www.freee.co.jp/",
-  "final_url": "https://www.freee.co.jp/",
+  "url": "https://www.sample-saas.example.jp/",
+  "final_url": "https://www.sample-saas.example.jp/",
   "fetched_at": "2026-12-06T16:52:15+00:00",
   "http_status": 200,
   "user_agent": "(local re-diagnosis)",
@@ -479,7 +479,7 @@
     "status": "pass",
     "fraction": 1.0,
     "points": 4.0,
-    "detail": "サイトマップが取得できます: https://www.freee.co.jp/sitemap.xml",
+    "detail": "サイトマップが取得できます: https://www.sample-saas.example.jp/sitemap.xml",
     "feedback": "サイトマップがあります。主要ページの追加・削除に合わせて更新してください。"
    },
    {

@@ -53,7 +53,7 @@ General items 60 points + Japanese-specific items 40 points. The weights are pub
 | Tokyo Metropolitan Government (municipality) | 66 | 28.3 | No llms.txt, no structured data |
 | Keio Corporation (railway) | 62 | 6.8 | No llms.txt, no sitemap, date/phone machine readability |
 | Yahoo! News (news) | 68 | 22.4 | No llms.txt, robots.txt rejects AI crawlers |
-| freee (SaaS) | 77 | 7.7 | Only the missing llms.txt |
+| SampleSaaS (SaaS) | 77 | 7.7 | Only the missing llms.txt |
 | Vercel (overseas comparison) | 89 | 155.9 | Only token efficiency heavily deducted (huge HTML) |
 | MongoDB (overseas comparison) | 78 | 68.8 | Form labels/autocomplete |
 
@@ -63,7 +63,7 @@ General items 60 points + Japanese-specific items 40 points. The weights are pub
 
 ## Generating an agent-facing summary (llms.txt draft)
 
-From the same analysis as the diagnosis, it can generate an llms.txt-format draft summarizing the site name, main sections, main links, and links to required information pages. The output states at the top that it is a **draft**. Example: [`results/sample-llms-draft.txt`](results/sample-llms-draft.txt) (generated from freee's top page).
+From the same analysis as the diagnosis, it can generate an llms.txt-format draft summarizing the site name, main sections, main links, and links to required information pages. The output states at the top that it is a **draft**. Example: [`results/sample-llms-draft.txt`](results/sample-llms-draft.txt) (generated from the sample site's top page).
 
 ## Diagnose → optimize → re-diagnose (effect measurement)
 
@@ -79,7 +79,7 @@ Diagnosis alone does not change a site. This repository includes an optimization
 - **Installation pack** (`pack` subcommand): outputs (a) the llms.txt draft, (b) a robots.txt AI-crawler policy proposal (as a diff against the current policy, with comments giving material for the allow/deny decision, but **the policy decision belongs to the site operator** and the proposal does not dictate it), (c) the fixed HTML, (d) the change list, and (e) an effect-measurement report, into one folder.
 - **Effect measurement** (`effect` subcommand): fetches once, then scores before the fix / after the fix (same external conditions) / after applying the pack (a simulation assuming llms.txt publication + adoption of robots proposal A) on the same 17 items, and shows per-item changes.
 
-Live measurement (freee, re-fetched 2026-12-07):
+Live measurement (sample SaaS, re-fetched 2026-12-07):
 
 | Stage | Score |
 |---|---:|
@@ -113,7 +113,7 @@ The diagnostic score (17 items) is **not billable**. The score is a work tool; o
 - Changes applied by optimization are automatically accumulated in a per-engagement evidence log (append-only): "when, what was changed, which metric it is expected to affect".
 - Fee calculation (fixed fee + improvement points per metric × unit price, cap applied, deterioration not billed, outside the measurement period excluded) outputs all inputs and intermediate steps. With the frozen measurement records, a third party can recompute the same amount. What can be shown if a fee is disputed is this evidence, the frozen records, and the calculation detail.
 
-### Live sample (freee, placeholder contract terms)
+### Live sample (sample SaaS, placeholder contract terms)
 
 One engagement was run under placeholder terms: fixed fee ¥100,000, task completion rate ¥5,000/pt, citation/recommendation rate ¥8,000/pt, cap ¥500,000, period 2026-12-01 to 2027-03-31 ([`results/business/`](results/business/)).
 
@@ -178,7 +178,7 @@ A single-page app of static files only. No build needed; open `web/index.html` i
 - In-browser LLM output is unverified generated text. Do not use it beyond auxiliary judgment and drafts.
 - **Optimization output is a draft.** Descriptions, alt text, and structured data include estimates. Human confirmation is required before publication. Server-side settings (publishing robots.txt, Content-Type headers, sitemaps) and eliminating JS-rendering dependence are outside optimization and separated as manual work.
 - After-pack scores are simulations (assumptions). The actual site has not changed.
-- The performance-fee live sample is a single engagement (freee) under placeholder contract terms. Re-measurement tasks/diagnosis simulate optimization applied to the top page, not changes to the real site (only the citation panel was measured on the real site with a real model).
+- The performance-fee live sample is a single engagement (sample SaaS) under placeholder contract terms. Re-measurement tasks/diagnosis simulate optimization applied to the top page, not changes to the real site (only the citation panel was measured on the real site with a real model).
 
 ## Documents
 

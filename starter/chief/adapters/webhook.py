@@ -98,8 +98,21 @@ def make_handler(register, token, schedule=None):
             except (ValueError, UnicodeDecodeError) as exc:
                 self._json(400, {"error": str(exc)})
                 return
+            # Trust tiers enforced, not just defined: self-declared tier
+            # header must be a known tier (default external, the most
+            # restricted); external/known imports are forced to
+            # needs-confirmation so nothing from outside becomes work
+            # without owner review. Note the header is only as trustworthy
+            # as the token holder; per-source tokens are adopter work.
+            tier = self.headers.get("X-Chief-Tier", "external")
+            if tier not in core.TRUST_TIERS:
+                self._json(400, {"error": f"unknown X-Chief-Tier: {tier}"})
+                return
             with lock:
-                stats = core.import_records(register, records)
+                stats = core.import_records(
+                    register, records,
+                    force_confirmation=(tier != "owner"))
+            stats["trust_tier"] = tier
             self._json(200, stats)
 
     return Handler

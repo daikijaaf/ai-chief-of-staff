@@ -114,8 +114,12 @@ def main(argv=None):
     p = sub.add_parser("decision-add"); p.add_argument("title")
     p.add_argument("--why", default=""); p.add_argument("--options", default="")
     p.add_argument("--premises", default=""); p.add_argument("--review-date")
-    p.add_argument("--irreversible", action="store_true",
-                   help="classify as irreversible in the audit log")
+    p.add_argument("--reversible", dest="reversible", action="store_const",
+                   const=True, default=None,
+                   help="classify as reversible (default: unknown)")
+    p.add_argument("--irreversible", dest="reversible", action="store_const",
+                   const=False,
+                   help="irreversible: routes to the owner decision queue")
     p = sub.add_parser("premise-add"); p.add_argument("subject")
     p.add_argument("rule"); p.add_argument("--keywords", default="",
                                            help="comma-separated trigger terms")
@@ -234,7 +238,7 @@ def main(argv=None):
                 item_id = core.add_decision(
                     reg, args.title, why=args.why, options=args.options,
                     premises=args.premises, review_date=args.review_date,
-                    now=now, reversible=not args.irreversible)
+                    now=now, reversible=args.reversible)
             except core.PremiseViolation as exc:
                 raise SystemExit(f"rejected by premise ledger: {exc}")
             print(f"decision #{item_id} recorded with its why")

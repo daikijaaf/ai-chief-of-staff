@@ -1015,8 +1015,8 @@
   "ok": true
  },
  {
-  "url": "https://www.freee.co.jp/",
-  "final_url": "https://www.freee.co.jp/",
+  "url": "https://www.sample-saas.example.jp/",
+  "final_url": "https://www.sample-saas.example.jp/",
   "fetched_at": "2026-12-06T16:23:28+00:00",
   "http_status": 200,
   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
@@ -1089,7 +1089,7 @@
     "status": "pass",
     "fraction": 1.0,
     "points": 4.0,
-    "detail": "サイトマップが取得できます: https://www.freee.co.jp/sitemap.xml",
+    "detail": "サイトマップが取得できます: https://www.sample-saas.example.jp/sitemap.xml",
     "feedback": "サイトマップがあります。主要ページの追加・削除に合わせて更新してください。"
    },
    {
@@ -1214,7 +1214,7 @@
     "feedback": "EC サイトでないため判定対象外です。"
    }
   ],
-  "label": "SaaS（freee）",
+  "label": "SaaS（サンプル）",
   "ok": true
  },
  {

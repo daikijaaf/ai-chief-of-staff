@@ -127,7 +127,7 @@
 | J6 日付・電話番号の機械可読性 | 日本語特化 | 判定不能 | — | 本文に日付・電話番号が見当たらないため判定できません |
 | J7 日本 EC 必須ページへの導線（特商法等） | 日本語特化 | 判定不能 | — | コマースサイトの兆候がないため、この項目は判定しません |
 
-### https://www.freee.co.jp/
+### https://www.sample-saas.example.jp/
 
 - スコア: **77 / 100**（獲得 56.25 点 ÷ 判定可能な重み 73）
 - 取得: 2026-12-06T16:23:28+00:00 / HTTP 200 / HTML 104761 バイト / 本文 4476 文字
@@ -139,7 +139,7 @@
 | G3 構造化データ（JSON-LD 等） | 一般 | 合格 | 7/7 | JSON-LD が 1 件あり、型は Organization |
 | G4 セマンティック HTML（見出し・ランドマーク・alt） | 一般 | 一部 | 6/8 | h1 は 0 件、見出し階層の飛び なし、ランドマーク 4/4（footer, header, main, nav）、画像 117 件中 alt 属性あり 117 件 |
 | G5 meta description / OGP | 一般 | 合格 | 5/5 | meta description あり、og:title あり、og:description あり、og:image / twitter:card あり |
-| G6 サイトマップ | 一般 | 合格 | 4/4 | サイトマップが取得できます: https://www.freee.co.jp/sitemap.xml |
+| G6 サイトマップ | 一般 | 合格 | 4/4 | サイトマップが取得できます: https://www.sample-saas.example.jp/sitemap.xml |
 | G7 フォームの label と autocomplete | 一般 | 判定不能 | — | このページにフォーム項目がありません |
 | G8 CAPTCHA の存在（一般） | 一般 | 合格 | 4/4 | 初期 HTML に CAPTCHA の痕跡はありません |
 | G9 初期 HTML に本文が含まれるか（JS 必須度） | 一般 | 合格 | 5/5 | 初期 HTML から抽出できた本文テキストは 4476 文字です |

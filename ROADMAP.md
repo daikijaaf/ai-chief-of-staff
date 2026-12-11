@@ -1,20 +1,20 @@
 # Roadmap
 
+Done since first publication: live adapters (webhook with trust-tier
+enforcement, watcher, Graph interface, LLM extractor), premise gate
+on all creation paths, supervisor job + self-diagnosis log, first
+live pilot with anonymized aggregates ([PILOT-METRICS.md](PILOT-METRICS.md)),
+excluded example suites repaired into CI.
+
 Next, in order:
 
-1. **Live adapters** — Teams/Slack/email/calendar ingestion behind the
-   starter's import shapes and `Extractor` interface, read-only first,
-   with the same exactly-once watermarks and trust tiers.
-2. **Pilot feedback loop** — first adopter runs the first-week ramp;
-   every place they stall becomes a capability gap with evidence, and
-   the setup docs are fixed at the stall point, not around it.
-3. **Measured-operation report** — one live operation publishes its
-   starter metrics over a quarter: items tracked, stale aging,
-   decision-queue age, correction rate, hours returned with the
-   estimate validated against a time log.
-4. **Fix excluded example suites** — autonomous-baseline-agent snapshot
-   idempotency failures and user-spend-model-lab clean-copy test error,
-   then add them to CI.
-5. **LLM extractor reference adapter** — behind the existing interface,
-   with precision measured against the rule extractor on a labeled set
-   before anyone relies on it.
+1. **Pilot duration** — weeks, not hours: proxy-decision count, owner
+   overturn rate, correction rate, decision-queue age trend.
+2. **Real-chat extraction labels** — human-labeled sample; precision /
+   recall against the rule baseline before anyone relies on it.
+3. **Third-party ramp** — one adopter runs the first-week setup cold;
+   every stall becomes a gap with evidence, docs fixed at the stall.
+4. **Live tenant read** — one real Graph/mailbox read through the
+   adapter, recorded with its failure modes.
+5. **Supervisor effect test** — owner corrections with vs. without
+   third-person supervisor review; publish either result.

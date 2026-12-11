@@ -429,3 +429,54 @@ class SupervisorTest(unittest.TestCase):
                   for line in core.audit_jsonl(self.reg).splitlines()]
         decisions = [e for e in events if e["action"] == "decision"]
         self.assertEqual([d["reversible"] for d in decisions], [True, False])
+
+
+class PremiseGateAllPathsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.reg = Register(str(Path(self.tmp.name) / "t.db"))
+        self.reg.add_premise("Guest A", "no pork, no fish",
+                             keywords="pork,fish", now=T0)
+
+    def tearDown(self):
+        self.reg.close()
+        self.tmp.cleanup()
+
+    def test_add_item_gate_rejects_action_and_decision(self):
+        with self.assertRaises(core.PremiseViolation):
+            self.reg.add_item("action", "Order pork platter", now=T0)
+        with self.assertRaises(core.PremiseViolation):
+            self.reg.add_item("decision", "Serve grilled fish", now=T0)
+        self.assertEqual(self.reg.list_items(), [])
+
+    def test_ingestion_decision_line_rejected_and_counted(self):
+        records = [core.Record("chat", "2026-01-05T10:00:00", "A",
+                               "Decision: book the fish restaurant\n"
+                               "Decision: book the sake bar")]
+        stats = core.import_records(self.reg, records, now=T0)
+        self.assertEqual(stats["premise_rejected"], 1)
+        self.assertEqual(stats["added"], 1)
+        actions = [json.loads(line)["action"]
+                   for line in core.audit_jsonl(self.reg).splitlines()]
+        self.assertIn("premise-violation", actions)
+
+    def test_negation_passes_and_synonym_triggers(self):
+        self.assertEqual(self.reg.check_premises("Avoid pork for Guest A"), [])
+        self.assertEqual(self.reg.check_premises("pork-free menu, no fish"), [])
+        self.assertEqual(len(self.reg.check_premises("ham sandwich")), 1)
+        self.assertEqual(len(self.reg.check_premises("sashimi set")), 1)
+        # Negation window does not excuse a second, positive mention.
+        self.assertEqual(len(self.reg.check_premises(
+            "Avoid pork. Also order pork for others")), 1)
+
+    def test_reversible_default_unknown_and_irreversible_queued(self):
+        core.add_decision(self.reg, "Unclassified call", now=T0)
+        events = [json.loads(line)
+                  for line in core.audit_jsonl(self.reg).splitlines()]
+        dec = [e for e in events if e["action"] == "decision"]
+        self.assertIsNone(dec[0]["reversible"])
+        core.add_decision(self.reg, "Sign the contract", now=T0,
+                          reversible=False)
+        queue = self.reg.decision_queue(now=T0)
+        self.assertTrue(any("Owner decision required (irreversible)"
+                            in q["title"] for q in queue))

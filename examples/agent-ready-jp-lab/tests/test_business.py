@@ -166,24 +166,24 @@ class TestCitations(unittest.TestCase):
             self.assertTrue(panel.version)
 
     def test_judge_answer(self):
-        j = cit.judge_answer("おすすめは freee です。多くの会社で使われています。",
-                             ["freee", "freee.co.jp"])
+        j = cit.judge_answer("おすすめは SampleSaaS です。多くの会社で使われています。",
+                             ["SampleSaaS", "sample-saas.example.jp"])
         self.assertTrue(j["mentioned"])
         self.assertTrue(j["recommended"])
-        j2 = cit.judge_answer("freee というサービスもあります。詳細は公式サイトで。",
-                              ["freee"])
+        j2 = cit.judge_answer("SampleSaaS というサービスもあります。詳細は公式サイトで。",
+                              ["SampleSaaS"])
         self.assertTrue(j2["mentioned"])
         self.assertFalse(j2["recommended"])
-        j3 = cit.judge_answer("弥生会計が定番です。", ["freee"])
+        j3 = cit.judge_answer("弥生会計が定番です。", ["SampleSaaS"])
         self.assertFalse(j3["mentioned"])
 
     def test_dryrun_rates(self):
         panel = cit.load_panel("saas")
         answers = [{"question_id": q["id"],
-                    "answer": "freee がおすすめです。"} for q in panel.questions[:10]]
+                    "answer": "SampleSaaS がおすすめです。"} for q in panel.questions[:10]]
         answers += [{"question_id": q["id"], "answer": "分かりません。"}
                     for q in panel.questions[10:]]
-        run = cit.run_panel_dryrun(panel, ["freee"], answers)
+        run = cit.run_panel_dryrun(panel, ["SampleSaaS"], answers)
         self.assertEqual(run["mention_rate"], 0.5)
         self.assertEqual(run["recommend_rate"], 0.5)
         self.assertEqual(run["cost"]["actual_usd"], 0.0)

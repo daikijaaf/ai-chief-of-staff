@@ -3,6 +3,24 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.4.0
+
+- Premise gate on every creation path: add_item (decision/action/
+  commitment) and chat ingestion reject violations with audit records
+  and a premise_rejected count; negation window ("avoid pork",
+  "pork-free") passes, small synonym table (pork->ham/bacon, fish->
+  sashimi) triggers. Limits documented: tripwire, not compliance proof.
+- Reversibility defaults to unknown (null), never True; irreversible
+  decisions route to the owner decision queue.
+- Trust tiers enforced in the webhook: unknown tier rejected,
+  external/known imports forced to needs-confirmation.
+- Example anonymization completed: sample client fully synthetic
+  (site_url, brand_terms), copied homepage and llms.txt drafts
+  replaced with synthetic fixtures.
+- PILOT-METRICS.md: anonymized day-one aggregates with period and
+  small-N caveats; Solomon-distance effect stated as unmeasured.
+- Starter tests: 50.
+
 ## 1.3.0
 
 - Flagship features implemented in the starter, not just prose:

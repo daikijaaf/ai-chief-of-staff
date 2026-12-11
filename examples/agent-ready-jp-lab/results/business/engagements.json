@@ -2,12 +2,12 @@
  {
   "id": "sample-saas",
   "client": "Sample SaaS K.K.（架空のサンプル案件）",
-  "site_url": "https://www.freee.co.jp/",
+  "site_url": "https://www.sample-saas.example.jp/",
   "industry": "saas",
   "brand_terms": [
-   "freee",
-   "freee.co.jp",
-   "freee会計"
+   "SampleSaaS",
+   "sample-saas.example.jp",
+   "SampleSaaS会計"
   ],
   "contract": {
    "fixed_fee_jpy": 100000,

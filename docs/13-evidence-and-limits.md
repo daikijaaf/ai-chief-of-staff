@@ -20,7 +20,7 @@ as a result.
 
 Details and caveats live in each example's README under
 [../examples/](../examples/). Test suites verified locally and wired
-into CI: starter 36, agent-ready-jp-lab 72, rag-eval-lab 34,
+into CI: starter 50, agent-ready-jp-lab 72, rag-eval-lab 34,
 trading-research-agents-lab 93 (standard library only), plus
 autonomous-baseline-agent 22 and user-spend-model-lab 24 (openpyxl
 only; the spend-model tests build their generated taxonomy/model on a
@@ -112,3 +112,13 @@ zero not because the operation was healthy but because due dates and
 blockers were unfilled. The starter now reports unmeasured items
 explicitly instead of letting zero imply health. Outcome numbers from
 the pilot are not claimed until they cover a meaningful period.
+
+## Solomon-distance supervisor: design, effect unmeasured
+
+The objective supervisor reviews the actor in the third person
+("what would I advise him" first), borrowing Solomon's paradox from
+human judgment research. Whether third-person framing improves LLM
+judgment is NOT measured here; same-model actor/supervisor errors may
+correlate. The supervisor job, self-diagnosis log, and premise gate
+are implemented in the starter; the framing's effect is design.
+Pilot aggregates: [../PILOT-METRICS.md](../PILOT-METRICS.md).
