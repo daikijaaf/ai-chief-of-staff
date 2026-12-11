@@ -79,10 +79,10 @@ def build_dataset():
     ]
     rows += [(line, None, None, None) for line in negatives]
     japanese = [
-        "決定: 来月から新しい料金体系を採用する",
-        "アクション: 担当者は来週までに報告書を提出する",
-        "リスク: 供給業者の納期遅延の可能性",
-        "質問: この案件の責任者は誰か",
+        ("決定: 来月から新しい料金体系を採用する", "decision"),
+        ("アクション: 担当者は来週までに報告書を提出する", "action"),
+        ("リスク: 供給業者の納期遅延の可能性", "risk"),
+        ("質問: この案件の責任者は誰か", "question"),
         "来週の会議は木曜日に変更になりました",
         "予算は承認されました",
         "新しいメンバーが月曜日から参加します",
@@ -90,7 +90,8 @@ def build_dataset():
         "資料を確認してください",
         "出張の予約が完了しました",
     ]
-    rows += [(line, None, None, None) for line in japanese]
+    rows += [(e[0], e[1], None, None) if isinstance(e, tuple)
+             else (e, None, None, None) for e in japanese]
     # Hard cases: plausible real-chat phrasings the documented marker
     # conventions do NOT cover. Labeled by intent, so misses count.
     hard = [

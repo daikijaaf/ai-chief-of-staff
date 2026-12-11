@@ -20,7 +20,7 @@ as a result.
 
 Details and caveats live in each example's README under
 [../examples/](../examples/). Test suites verified locally and wired
-into CI: starter 50, agent-ready-jp-lab 72, rag-eval-lab 34,
+into CI: starter 63, agent-ready-jp-lab 72, rag-eval-lab 34,
 trading-research-agents-lab 93 (standard library only), plus
 autonomous-baseline-agent 22 and user-spend-model-lab 24 (openpyxl
 only; the spend-model tests build their generated taxonomy/model on a
@@ -43,13 +43,25 @@ precision on real chat.
 
 ### Extraction evaluation and pilot simulation (synthetic, labeled)
 
-`starter/eval/extraction_eval.py`: 185 labeled synthetic lines
-(marked, ambiguous, negative, Japanese, and hard unmarked phrasings).
-Rule extractor: precision 1.000, recall 0.906 overall; owner accuracy
-60/60 and due accuracy 60/60 where stated. The misses are exactly
-the unmarked/Japanese-marker hard cases; the design point is never
-invent, miss visibly. This measures the rule set against labeled
-lines, not real chat.
+`starter/eval/extraction_eval.py`: 185 labeled synthetic lines.
+After the 2026-12-12 pattern expansion it scores precision 0.987 /
+recall 0.993 and is no longer the hard test.
+
+`starter/eval/external_eval.py` (2026-12-12, external LLM-generated
+labeled data under an authorized $50 API budget; actual usage
+3,910 input / 11,782 output tokens, estimated about $0.31): on
+natural phrasing the rule extractor's recall was 0.034 (precision
+1.000) before tuning. After adding Japanese markers and natural
+English/Japanese patterns, tuned on a 271-line set: precision
+1.000 / recall 0.690 there, and precision 1.000 / recall 0.428 on
+a 210-line held-out set generated afterward with different topics.
+The tuning/held-out gap is the generalization estimate. An LLM
+classifier blind-labeling the held-out set agreed with the
+generator labels 210/210, but the same model generated and
+labeled, so that is agreement, not field accuracy. Conclusion:
+rules alone miss most natural phrasing; the LLM extractor or
+marker discipline must close the gap. Real-chat accuracy remains
+unmeasured.
 
 `starter/eval/pilot_simulation.py`: a four-week SIMULATION (invented
 company and chat, deterministic generator) through the real import,

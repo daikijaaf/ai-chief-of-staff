@@ -3,36 +3,36 @@
   "lines": 185,
   "per_kind": {
     "action": {
-      "tp": 60,
-      "fp": 0,
-      "fn": 4,
-      "precision": 1.0,
-      "recall": 0.938,
-      "f1": 0.968
+      "tp": 65,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.985,
+      "recall": 1.0,
+      "f1": 0.992
     },
     "decision": {
-      "tp": 20,
+      "tp": 24,
       "fp": 0,
-      "fn": 3,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.87,
-      "f1": 0.93
+      "recall": 1.0,
+      "f1": 1.0
     },
     "question": {
-      "tp": 15,
+      "tp": 19,
       "fp": 0,
-      "fn": 3,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.833,
-      "f1": 0.909
+      "recall": 1.0,
+      "f1": 1.0
     },
     "risk": {
-      "tp": 15,
+      "tp": 18,
       "fp": 0,
-      "fn": 2,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.882,
-      "f1": 0.938
+      "recall": 1.0,
+      "f1": 1.0
     },
     "commitment": {
       "tp": 15,
@@ -43,20 +43,20 @@
       "f1": 0.968
     },
     "watchlist": {
-      "tp": 10,
-      "fp": 0,
-      "fn": 1,
-      "precision": 1.0,
-      "recall": 0.909,
-      "f1": 0.952
+      "tp": 11,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.917,
+      "recall": 1.0,
+      "f1": 0.957
     }
   },
   "overall": {
-    "tp": 135,
-    "fp": 0,
-    "fn": 14,
-    "precision": 1.0,
-    "recall": 0.906
+    "tp": 152,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.987,
+    "recall": 0.993
   },
   "owner_accuracy": "60/60",
   "due_accuracy": "60/60",

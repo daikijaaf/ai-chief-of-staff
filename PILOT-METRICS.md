@@ -12,7 +12,9 @@ no names, no message content, no company data.
 - Supervisor corrections applied: 5
 - Overdue items made visible by backfill: 6
 - Extraction precision/recall on real chat: NOT measured.
-  (Synthetic labeled lines only: precision 1.000, recall 0.906.)
+  (Generated natural-phrasing sets: precision 1.000, recall 0.428
+  held-out; see docs/13. LLM blind labeling agreed 210/210 with
+  generator labels, same-model caveat.)
 
 What this proves: the loop runs in a real operation and corrections
 land in code the same day. What it does not prove: decision quality,
@@ -71,7 +73,7 @@ Aggregates only; no names or content.
 
 Timeline (dated mentions by week from 2026-10-12): week 3: 16,
 week 4: 77, week 5: 35, week 6: 8, week 7: 50, week 8: 15
-(202 total; weeks 0-2 nearly empty in the sources, a coverage gap,
+(201 in the listed weeks, 202 total; weeks 0-2 nearly empty in the sources, a coverage gap,
 not evidence of inactivity).
 
 Register at snapshot: 82 items (44 questions, 28 actions, 6 gaps,

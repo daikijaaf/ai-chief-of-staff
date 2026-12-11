@@ -1,0 +1,1086 @@
+[
+ {
+  "line": "@Ken can you check the API response times before EOD?",
+  "kind": "action"
+ },
+ {
+  "line": "決定事項：新しいベンダーとの契約を進める",
+  "kind": "decision"
+ },
+ {
+  "line": "What's the status on the migration project?",
+  "kind": "question"
+ },
+ {
+  "line": "Risk: If we miss the deadline, we lose the client",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll have the report ready by Friday",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep an eye on the server load this week",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Good morning everyone!",
+  "kind": null
+ },
+ {
+  "line": "Maria please update the spreadsheet with Q3 numbers",
+  "kind": "action"
+ },
+ {
+  "line": "We've decided to go with Option B for the redesign",
+  "kind": "decision"
+ },
+ {
+  "line": "懸念：予算が足りないかもしれません",
+  "kind": "risk"
+ },
+ {
+  "line": "宿題：田中さんがドキュメントを作成する",
+  "kind": "action"
+ },
+ {
+  "line": "確認事項：クライアントの要件は変更されましたか？",
+  "kind": "question"
+ },
+ {
+  "line": "Thanks for the update!",
+  "kind": null
+ },
+ {
+  "line": "Tom, would you mind reviewing the PR when you get a chance?",
+  "kind": "action"
+ },
+ {
+  "line": "After discussion, we're moving forward with the new timeline",
+  "kind": "decision"
+ },
+ {
+  "line": "Concern: the vendor might not deliver on time",
+  "kind": "risk"
+ },
+ {
+  "line": "I commit to finishing the integration by next Tuesday",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's monitor the conversion rates after launch",
+  "kind": "watchlist"
+ },
+ {
+  "line": "FYI the meeting room changed to 3B",
+  "kind": null
+ },
+ {
+  "line": "@Yuki ログファイルを確認してもらえますか？",
+  "kind": "action"
+ },
+ {
+  "line": "決定：来週からリモートワークを導入する",
+  "kind": "decision"
+ },
+ {
+  "line": "What's our fallback plan if this doesn't work?",
+  "kind": "question"
+ },
+ {
+  "line": "There's a risk of data loss during the transfer",
+  "kind": "risk"
+ },
+ {
+  "line": "約束します：金曜日までにデザインを完成させます",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch: competitor pricing changes",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Sounds good to me",
+  "kind": null
+ },
+ {
+  "line": "Priya can you sync with the design team today?",
+  "kind": "action"
+ },
+ {
+  "line": "It's been agreed that we'll use the new framework",
+  "kind": "decision"
+ },
+ {
+  "line": "まだ決まっていないのは、どのツールを使うかです",
+  "kind": "question"
+ },
+ {
+  "line": "If the API changes, our integration will break",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll take care of the client presentation",
+  "kind": "commitment"
+ },
+ {
+  "line": "このKPIを注視しておいてください",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Hey team, hope everyone had a good weekend",
+  "kind": null
+ },
+ {
+  "line": "Need someone to handle the security audit - Aya?",
+  "kind": "action"
+ },
+ {
+  "line": "Final decision: launching on March 15th",
+  "kind": "decision"
+ },
+ {
+  "line": "Do we have approval from legal yet?",
+  "kind": "question"
+ },
+ {
+  "line": "懸念事項：サーバーの容量が不足する可能性",
+  "kind": "risk"
+ },
+ {
+  "line": "I promise to get back to you by tomorrow morning",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's keep tracking the user feedback closely",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Just joined the call",
+  "kind": null
+ },
+ {
+  "line": "@Tom please set up the staging environment",
+  "kind": "action"
+ },
+ {
+  "line": "We concluded that the current approach is best",
+  "kind": "decision"
+ },
+ {
+  "line": "誰がこのタスクを担当しますか？",
+  "kind": "question"
+ },
+ {
+  "line": "Potential issue: third-party service downtime",
+  "kind": "risk"
+ },
+ {
+  "line": "任せてください、月曜日までに終わらせます",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor: customer churn rate",
+  "kind": "watchlist"
+ },
+ {
+  "line": "The weather is nice today",
+  "kind": null
+ },
+ {
+  "line": "Maria, could you prepare the demo for Thursday?",
+  "kind": "action"
+ },
+ {
+  "line": "合意事項：新しいプロセスを採用する",
+  "kind": "decision"
+ },
+ {
+  "line": "Has anyone tested this on mobile?",
+  "kind": "question"
+ },
+ {
+  "line": "Risk of scope creep if we add more features now",
+  "kind": "risk"
+ },
+ {
+  "line": "You have my word, it'll be done",
+  "kind": "commitment"
+ },
+ {
+  "line": "競合の動きを見守りましょう",
+  "kind": "watchlist"
+ },
+ {
+  "line": "lol that's funny",
+  "kind": null
+ },
+ {
+  "line": "Ken, make sure to update the documentation",
+  "kind": "action"
+ },
+ {
+  "line": "The team has decided to postpone the release",
+  "kind": "decision"
+ },
+ {
+  "line": "予算の承認はいつ下りますか？",
+  "kind": "question"
+ },
+ {
+  "line": "We might face performance issues with this approach",
+  "kind": "risk"
+ },
+ {
+  "line": "I guarantee delivery by end of sprint",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep tabs on the support ticket volume",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Sure, no problem",
+  "kind": null
+ },
+ {
+  "line": "Yuki、テストケースを追加してください",
+  "kind": "action"
+ },
+ {
+  "line": "Decided: we're using PostgreSQL for the new service",
+  "kind": "decision"
+ },
+ {
+  "line": "What's the ETA on the fix?",
+  "kind": "question"
+ },
+ {
+  "line": "セキュリティ上のリスクがあります",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll personally ensure the quality checks are done",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch the error rates after deployment",
+  "kind": "watchlist"
+ },
+ {
+  "line": "お疲れ様です",
+  "kind": null
+ },
+ {
+  "line": "Aya, please coordinate with the QA team",
+  "kind": "action"
+ },
+ {
+  "line": "Agreement reached: budget increased by 20%",
+  "kind": "decision"
+ },
+ {
+  "line": "この機能は必要ですか？",
+  "kind": "question"
+ },
+ {
+  "line": "Concern about meeting compliance requirements",
+  "kind": "risk"
+ },
+ {
+  "line": "必ず来週中に提出します",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's monitor memory usage on prod servers",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Got it, thanks",
+  "kind": null
+ },
+ {
+  "line": "Someone needs to follow up with the client - Priya?",
+  "kind": "action"
+ },
+ {
+  "line": "結論：このプランで進めます",
+  "kind": "decision"
+ },
+ {
+  "line": "Are we still on track for the Q4 deadline?",
+  "kind": "question"
+ },
+ {
+  "line": "If we don't act now, we'll lose market share",
+  "kind": "risk"
+ },
+ {
+  "line": "Consider it done, I'll handle it",
+  "kind": "commitment"
+ },
+ {
+  "line": "システムのパフォーマンスを監視してください",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Interesting article, thanks for sharing",
+  "kind": null
+ },
+ {
+  "line": "@Maria can you draft the proposal by Wednesday?",
+  "kind": "action"
+ },
+ {
+  "line": "We've settled on the microservices architecture",
+  "kind": "decision"
+ },
+ {
+  "line": "誰に確認すればいいですか？",
+  "kind": "question"
+ },
+ {
+  "line": "There's a chance the deployment could fail",
+  "kind": "risk"
+ },
+ {
+  "line": "私が責任を持って対応します",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep an eye on the latency metrics",
+  "kind": "watchlist"
+ },
+ {
+  "line": "BRB, grabbing coffee",
+  "kind": null
+ },
+ {
+  "line": "Tom、このバグを修正してもらえますか？",
+  "kind": "action"
+ },
+ {
+  "line": "Consensus: moving to bi-weekly releases",
+  "kind": "decision"
+ },
+ {
+  "line": "What tools are we using for monitoring?",
+  "kind": "question"
+ },
+ {
+  "line": "リソース不足のリスクがあります",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll make sure the tests pass before merge",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch: API rate limits",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Happy Friday everyone!",
+  "kind": null
+ },
+ {
+  "line": "Ken, loop in the security team on this",
+  "kind": "action"
+ },
+ {
+  "line": "決定しました：新しいUIデザインを採用します",
+  "kind": "decision"
+ },
+ {
+  "line": "Still waiting on confirmation - any updates?",
+  "kind": "question"
+ },
+ {
+  "line": "Potential risk: single point of failure in the system",
+  "kind": "risk"
+ },
+ {
+  "line": "約束通り、明日までに完了させます",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's track the signup conversion funnel",
+  "kind": "watchlist"
+ },
+ {
+  "line": "会議お疲れ様でした",
+  "kind": null
+ },
+ {
+  "line": "Yuki, could you investigate the memory leak?",
+  "kind": "action"
+ },
+ {
+  "line": "After much debate, Option A was chosen",
+  "kind": "decision"
+ },
+ {
+  "line": "次のステップは何ですか？",
+  "kind": "question"
+ },
+ {
+  "line": "If the cache fails, response times will spike",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll own the rollout process",
+  "kind": "commitment"
+ },
+ {
+  "line": "サーバーのCPU使用率を監視しましょう",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Just an FYI, nothing urgent",
+  "kind": null
+ },
+ {
+  "line": "Priya please share the meeting notes",
+  "kind": "action"
+ },
+ {
+  "line": "The board approved the new strategy",
+  "kind": "decision"
+ },
+ {
+  "line": "Who's the point of contact for this?",
+  "kind": "question"
+ },
+ {
+  "line": "懸念：テストカバレッジが低い",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll get it to you first thing Monday",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor the bounce rate on the landing page",
+  "kind": "watchlist"
+ },
+ {
+  "line": "lgtm 👍",
+  "kind": null
+ },
+ {
+  "line": "@Aya テスト環境を準備してください",
+  "kind": "action"
+ },
+ {
+  "line": "Finalized: pricing tier structure",
+  "kind": "decision"
+ },
+ {
+  "line": "Do we need additional resources?",
+  "kind": "question"
+ },
+ {
+  "line": "Risk that the timeline is too aggressive",
+  "kind": "risk"
+ },
+ {
+  "line": "絶対に間に合わせます",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep watching the customer satisfaction scores",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Noted, will keep that in mind",
+  "kind": null
+ },
+ {
+  "line": "Maria, run the performance tests please",
+  "kind": "action"
+ },
+ {
+  "line": "決定：プロジェクトを2フェーズに分ける",
+  "kind": "decision"
+ },
+ {
+  "line": "What's blocking the deployment?",
+  "kind": "question"
+ },
+ {
+  "line": "Could cause data inconsistency issues",
+  "kind": "risk"
+ },
+ {
+  "line": "I pledge to have zero critical bugs at launch",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch list: third-party API stability",
+  "kind": "watchlist"
+ },
+ {
+  "line": "よろしくお願いします",
+  "kind": null
+ },
+ {
+  "line": "Tom can you handle the code review for this PR?",
+  "kind": "action"
+ },
+ {
+  "line": "We agreed to extend the deadline by one week",
+  "kind": "decision"
+ },
+ {
+  "line": "確認：本番環境へのデプロイはいつですか？",
+  "kind": "question"
+ },
+ {
+  "line": "If the team is stretched too thin, quality will suffer",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll have the analysis completed tonight",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's keep an eye on the NPS scores",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Thanks all for joining",
+  "kind": null
+ },
+ {
+  "line": "Ken、ミーティングの議事録を作成してください",
+  "kind": "action"
+ },
+ {
+  "line": "Official decision: sunset the legacy system in June",
+  "kind": "decision"
+ },
+ {
+  "line": "Any blockers I should know about?",
+  "kind": "question"
+ },
+ {
+  "line": "リスク：外部依存関係が不安定",
+  "kind": "risk"
+ },
+ {
+  "line": "You can count on me, it'll be ready",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor: database connection pool usage",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Haha nice one",
+  "kind": null
+ },
+ {
+  "line": "Yuki, please prepare the release notes",
+  "kind": "action"
+ },
+ {
+  "line": "合意：週次のスタンドアップを導入する",
+  "kind": "decision"
+ },
+ {
+  "line": "When can we expect the prototype?",
+  "kind": "question"
+ },
+ {
+  "line": "Concern: insufficient testing time",
+  "kind": "risk"
+ },
+ {
+  "line": "私がフォローアップします",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep tracking the ad spend ROI",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Sure thing",
+  "kind": null
+ },
+ {
+  "line": "@Priya could you reach out to the vendor?",
+  "kind": "action"
+ },
+ {
+  "line": "It's been decided: no more scope changes this sprint",
+  "kind": "decision"
+ },
+ {
+  "line": "このアプローチで問題ないですか？",
+  "kind": "question"
+ },
+ {
+  "line": "May result in customer complaints",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll personally follow up with them tomorrow",
+  "kind": "commitment"
+ },
+ {
+  "line": "サインアップ数を注視しておきましょう",
+  "kind": "watchlist"
+ },
+ {
+  "line": "See you all tomorrow",
+  "kind": null
+ },
+ {
+  "line": "Aya, verify the SSL certificates are valid",
+  "kind": "action"
+ },
+ {
+  "line": "決定事項：新しいロゴを使用する",
+  "kind": "decision"
+ },
+ {
+  "line": "Has the contract been signed?",
+  "kind": "question"
+ },
+ {
+  "line": "If pricing changes, existing customers may churn",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll ensure we're compliant by audit date",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's watch how the new feature performs",
+  "kind": "watchlist"
+ },
+ {
+  "line": "承知しました",
+  "kind": null
+ },
+ {
+  "line": "Maria please schedule the retrospective",
+  "kind": "action"
+ },
+ {
+  "line": "Concluded: keeping the current vendor",
+  "kind": "decision"
+ },
+ {
+  "line": "まだ未決定の項目はありますか？",
+  "kind": "question"
+ },
+ {
+  "line": "懸念事項：ユーザー受け入れテストが不十分",
+  "kind": "risk"
+ },
+ {
+  "line": "任せてください",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor the CDN cache hit ratio",
+  "kind": "watchlist"
+ },
+ {
+  "line": "On my way to the office now",
+  "kind": null
+ },
+ {
+  "line": "@Tom バックアップスクリプトを確認して",
+  "kind": "action"
+ },
+ {
+  "line": "The steering committee approved the budget",
+  "kind": "decision"
+ },
+ {
+  "line": "What's the priority level for this bug?",
+  "kind": "question"
+ },
+ {
+  "line": "Could negatively impact user experience",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll deliver the first draft by EOD",
+  "kind": "commitment"
+ },
+ {
+  "line": "引き続き競合の価格を監視しましょう",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Perfect, thanks!",
+  "kind": null
+ },
+ {
+  "line": "Ken, finalize the API documentation",
+  "kind": "action"
+ },
+ {
+  "line": "決定：テスト自動化に投資する",
+  "kind": "decision"
+ },
+ {
+  "line": "Who approved this change?",
+  "kind": "question"
+ },
+ {
+  "line": "Risk: dependency on a single engineer",
+  "kind": "risk"
+ },
+ {
+  "line": "全力でサポートします",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep an eye on memory consumption",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Let me check and get back to you",
+  "kind": null
+ },
+ {
+  "line": "Yuki、クライアントにメールを送ってください",
+  "kind": "action"
+ },
+ {
+  "line": "Agreement: switching to monthly billing cycles",
+  "kind": "decision"
+ },
+ {
+  "line": "Is this compatible with our current stack?",
+  "kind": "question"
+ },
+ {
+  "line": "サービス停止のリスクがあります",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll take ownership of this initiative",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch: user session duration trends",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Adding that to my notes",
+  "kind": null
+ },
+ {
+  "line": "Priya, compile the weekly metrics report",
+  "kind": "action"
+ },
+ {
+  "line": "最終決定：クラウド移行を来月開始する",
+  "kind": "decision"
+ },
+ {
+  "line": "Any concerns with this approach?",
+  "kind": "question"
+ },
+ {
+  "line": "If we rush, we'll introduce technical debt",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll handle the stakeholder communication",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's track the payment failure rate",
+  "kind": "watchlist"
+ },
+ {
+  "line": "No worries at all",
+  "kind": null
+ },
+ {
+  "line": "@Aya create tickets for the remaining bugs",
+  "kind": "action"
+ },
+ {
+  "line": "We've chosen React for the frontend",
+  "kind": "decision"
+ },
+ {
+  "line": "確認事項：セキュリティレビューは完了しましたか？",
+  "kind": "question"
+ },
+ {
+  "line": "Potential for data breach if not addressed",
+  "kind": "risk"
+ },
+ {
+  "line": "責任を持って最後まで対応します",
+  "kind": "commitment"
+ },
+ {
+  "line": "サーバーのディスク容量を監視してください",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Great work team!",
+  "kind": null
+ },
+ {
+  "line": "Maria, can you own the customer outreach?",
+  "kind": "action"
+ },
+ {
+  "line": "決定：新しい認証システムを導入する",
+  "kind": "decision"
+ },
+ {
+  "line": "What's the rollback procedure?",
+  "kind": "question"
+ },
+ {
+  "line": "懸念：チームの燃え尽き症候群",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll see it through to completion",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep monitoring the email open rates",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Joining in 5 minutes",
+  "kind": null
+ },
+ {
+  "line": "Tom、デプロイ手順を文書化してください",
+  "kind": "action"
+ },
+ {
+  "line": "Official: Q2 targets are locked in",
+  "kind": "decision"
+ },
+ {
+  "line": "Do we have sign-off from the product team?",
+  "kind": "question"
+ },
+ {
+  "line": "If the integration fails, we're blocked",
+  "kind": "risk"
+ },
+ {
+  "line": "間違いなく期限までに終わらせます",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch the SSL certificate expiry dates",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Talk to you later",
+  "kind": null
+ },
+ {
+  "line": "Ken could you set up the CI/CD pipeline?",
+  "kind": "action"
+ },
+ {
+  "line": "合意事項：コードフリーズは来週金曜日",
+  "kind": "decision"
+ },
+ {
+  "line": "デザインの最終確認はいつですか？",
+  "kind": "question"
+ },
+ {
+  "line": "Risk of overrunning the budget",
+  "kind": "risk"
+ },
+ {
+  "line": "I give you my word it'll be done right",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's watch the server response times closely",
+  "kind": "watchlist"
+ },
+ {
+  "line": "素晴らしいですね",
+  "kind": null
+ },
+ {
+  "line": "@Yuki please update the config files",
+  "kind": "action"
+ },
+ {
+  "line": "Decided to deprecate the old API version",
+  "kind": "decision"
+ },
+ {
+  "line": "Who's handling the database migration?",
+  "kind": "question"
+ },
+ {
+  "line": "可用性が低下する恐れがあります",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll personally verify everything works",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor: app crash reports",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Okay sounds good",
+  "kind": null
+ },
+ {
+  "line": "Aya, review the security configurations",
+  "kind": "action"
+ },
+ {
+  "line": "結論：追加のエンジニアを雇う",
+  "kind": "decision"
+ },
+ {
+  "line": "Are there any open action items?",
+  "kind": "question"
+ },
+ {
+  "line": "Concern: timeline doesn't account for QA",
+  "kind": "risk"
+ },
+ {
+  "line": "全部私に任せてください",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep tabs on the load balancer health",
+  "kind": "watchlist"
+ },
+ {
+  "line": "情報共有ありがとうございます",
+  "kind": null
+ },
+ {
+  "line": "Priya can you migrate the test data?",
+  "kind": "action"
+ },
+ {
+  "line": "The leadership team decided to rebrand",
+  "kind": "decision"
+ },
+ {
+  "line": "次のマイルストーンは何ですか？",
+  "kind": "question"
+ },
+ {
+  "line": "If not fixed, it could escalate quickly",
+  "kind": "risk"
+ },
+ {
+  "line": "I commit to zero downtime during migration",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch: DNS propagation status",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Thank you everyone",
+  "kind": null
+ },
+ {
+  "line": "@Maria アクセス権限を設定してください",
+  "kind": "action"
+ },
+ {
+  "line": "決定：新しいオフィスに移転する",
+  "kind": "decision"
+ },
+ {
+  "line": "What dependencies does this have?",
+  "kind": "question"
+ },
+ {
+  "line": "懸念：ドキュメントが不足している",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll make it happen",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's keep watching the queue depth",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Will do",
+  "kind": null
+ },
+ {
+  "line": "Tom please validate the input parameters",
+  "kind": "action"
+ },
+ {
+  "line": "Consensus reached: adopting agile methodology",
+  "kind": "decision"
+ },
+ {
+  "line": "確認：テスト環境は準備できましたか？",
+  "kind": "question"
+ },
+ {
+  "line": "Could cause cascading failures downstream",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll ensure timely delivery",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor: container resource utilization",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Nice to meet you all",
+  "kind": null
+ },
+ {
+  "line": "Ken、エラーログを分析してください",
+  "kind": "action"
+ },
+ {
+  "line": "It was decided to increase test coverage to 80%",
+  "kind": "decision"
+ },
+ {
+  "line": "When is the next sync meeting?",
+  "kind": "question"
+ },
+ {
+  "line": "Risk: insufficient disaster recovery plan",
+  "kind": "risk"
+ },
+ {
+  "line": "約束します、品質は妥協しません",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's track the feature adoption metrics",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Have a great day!",
+  "kind": null
+ }
+]

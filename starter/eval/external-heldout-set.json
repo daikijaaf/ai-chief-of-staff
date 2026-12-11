@@ -1,0 +1,842 @@
+[
+ {
+  "line": "Sara, can you coordinate with the warehouse team to expedite the shipment?",
+  "kind": "action"
+ },
+ {
+  "line": "We've decided to go with Vendor B for the packaging materials.",
+  "kind": "decision"
+ },
+ {
+  "line": "What's the status on the Q3 budget approval?",
+  "kind": "question"
+ },
+ {
+  "line": "If we miss the port deadline, we could face $50K in demurrage fees.",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll have the financial projections ready by Thursday EOD.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's keep an eye on the shipping container prices this month.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Hey everyone, happy Monday!",
+  "kind": null
+ },
+ {
+  "line": "Ben、来週の面接スケジュールを調整してください。",
+  "kind": "action"
+ },
+ {
+  "line": "新しいプロダクトマネージャーを採用することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "Lars, do we have enough inventory for the launch?",
+  "kind": "question"
+ },
+ {
+  "line": "Supply chain delays might push our launch back 2 weeks.",
+  "kind": "risk"
+ },
+ {
+  "line": "金曜日までに候補者リストを送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor the exchange rate fluctuations closely.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Thanks for the update, Rina!",
+  "kind": null
+ },
+ {
+  "line": "Omar, please finalize the logistics contract today.",
+  "kind": "action"
+ },
+ {
+  "line": "We're moving forward with the Tokyo distribution center.",
+  "kind": "decision"
+ },
+ {
+  "line": "採用予算はいくらですか？",
+  "kind": "question"
+ },
+ {
+  "line": "Hiring delays could impact our product timeline significantly.",
+  "kind": "risk"
+ },
+ {
+  "line": "I commit to closing the vendor negotiation by next Monday.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep tracking the competitor's pricing strategy.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "FYI, the meeting room changed to 4B.",
+  "kind": null
+ },
+ {
+  "line": "Keiko, send the revised offer letter to the candidate.",
+  "kind": "action"
+ },
+ {
+  "line": "決定：マーケティング予算を15%増加します。",
+  "kind": "decision"
+ },
+ {
+  "line": "When can we expect the warehouse capacity report?",
+  "kind": "question"
+ },
+ {
+  "line": "円安が続くと輸入コストが大幅に上がるリスクがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll personally follow up with the freight company tomorrow.",
+  "kind": "commitment"
+ },
+ {
+  "line": "在庫レベルを毎日チェックしてください。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Just got back from lunch, what did I miss?",
+  "kind": null
+ },
+ {
+  "line": "Please book the conference room for the finance review.",
+  "kind": "action"
+ },
+ {
+  "line": "After much discussion, we chose the premium packaging option.",
+  "kind": "decision"
+ },
+ {
+  "line": "製品発売日はいつになりますか？",
+  "kind": "question"
+ },
+ {
+  "line": "Budget overruns could jeopardize the entire project.",
+  "kind": "risk"
+ },
+ {
+  "line": "レポートは水曜日までに必ず提出します。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch the customs clearance status for the Korea shipment.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Noted, thanks Lars.",
+  "kind": null
+ },
+ {
+  "line": "Sara、財務チームとのミーティングをセットアップしてください。",
+  "kind": "action"
+ },
+ {
+  "line": "We've selected the third recruitment agency for tech roles.",
+  "kind": "decision"
+ },
+ {
+  "line": "Has anyone confirmed the delivery timeline with DHL?",
+  "kind": "question"
+ },
+ {
+  "line": "Late product launch means losing holiday sales window.",
+  "kind": "risk"
+ },
+ {
+  "line": "You have my word, the contracts will be signed this week.",
+  "kind": "commitment"
+ },
+ {
+  "line": "物流コストの推移を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Adding this to the shared drive now.",
+  "kind": null
+ },
+ {
+  "line": "Ben, review and approve the purchase orders by noon.",
+  "kind": "action"
+ },
+ {
+  "line": "最終的にオンライン発売を優先することにしました。",
+  "kind": "decision"
+ },
+ {
+  "line": "What's our current cash runway looking like?",
+  "kind": "question"
+ },
+ {
+  "line": "If the candidate rejects, we're back to square one.",
+  "kind": "risk"
+ },
+ {
+  "line": "I guarantee the prototype will ship before the demo.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's monitor customer pre-order numbers daily.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "会議室は3階です。",
+  "kind": null
+ },
+ {
+  "line": "Rina, please draft the job description for the analyst role.",
+  "kind": "action"
+ },
+ {
+  "line": "決定しました：東京オフィスを拡張します。",
+  "kind": "decision"
+ },
+ {
+  "line": "Omar, any update on the customs paperwork?",
+  "kind": "question"
+ },
+ {
+  "line": "材料費の高騰が利益率を圧迫する可能性があります。",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll make sure the payment is processed today.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Track the new hire onboarding completion rates.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Sure thing, will do.",
+  "kind": null
+ },
+ {
+  "line": "Get the warehouse team to count inventory this afternoon.",
+  "kind": "action"
+ },
+ {
+  "line": "We're proceeding with the Series B terms as proposed.",
+  "kind": "decision"
+ },
+ {
+  "line": "発送状況を確認できますか？",
+  "kind": "question"
+ },
+ {
+  "line": "Regulatory changes could delay our market entry.",
+  "kind": "risk"
+ },
+ {
+  "line": "約束します、明日の朝までに見積もりを送ります。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep an eye on the supplier's delivery performance.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Sounds good to me!",
+  "kind": null
+ },
+ {
+  "line": "Keiko、新入社員のトレーニング資料を準備してください。",
+  "kind": "action"
+ },
+ {
+  "line": "Lars has decided to postpone the product announcement.",
+  "kind": "decision"
+ },
+ {
+  "line": "Who's handling the investor presentation this week?",
+  "kind": "question"
+ },
+ {
+  "line": "Without backup suppliers, we risk production stoppage.",
+  "kind": "risk"
+ },
+ {
+  "line": "Consider it done, I'll handle the logistics coordination.",
+  "kind": "commitment"
+ },
+ {
+  "line": "競合他社の新製品発表を監視してください。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "That's a great point, Ben.",
+  "kind": null
+ },
+ {
+  "line": "Sara, loop in the legal team on this contract issue.",
+  "kind": "action"
+ },
+ {
+  "line": "採用方針を変更し、リモートワーカーも対象にします。",
+  "kind": "decision"
+ },
+ {
+  "line": "Any concerns about the Q4 revenue forecast?",
+  "kind": "question"
+ },
+ {
+  "line": "港のストライキがあれば出荷が全て止まります。",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll ensure all interviews are completed by Friday.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor the app store review status after launch.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Let me check and get back to you.",
+  "kind": null
+ },
+ {
+  "line": "Omar, need you to reconcile the expense reports today.",
+  "kind": "action"
+ },
+ {
+  "line": "Final decision: we're launching in APAC markets first.",
+  "kind": "decision"
+ },
+ {
+  "line": "予算の承認はいつ下りますか？",
+  "kind": "question"
+ },
+ {
+  "line": "Talent shortage in this market is a real concern.",
+  "kind": "risk"
+ },
+ {
+  "line": "来週月曜日までに全ての書類を完成させます。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's watch how the beta users respond this week.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Acknowledged.",
+  "kind": null
+ },
+ {
+  "line": "Make sure to update the inventory management system.",
+  "kind": "action"
+ },
+ {
+  "line": "We've agreed to increase starting salaries by 8%.",
+  "kind": "decision"
+ },
+ {
+  "line": "Lars, what's the hold up with the shipping manifest?",
+  "kind": "question"
+ },
+ {
+  "line": "燃料価格の上昇が配送コストに影響を与える恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "I promise to have the hiring pipeline updated tonight.",
+  "kind": "commitment"
+ },
+ {
+  "line": "原材料の価格動向を注視してください。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Perfect, thanks everyone.",
+  "kind": null
+ },
+ {
+  "line": "Rina、サプライヤーに発注書を送ってください。",
+  "kind": "action"
+ },
+ {
+  "line": "After review, we chose the offshore manufacturing partner.",
+  "kind": "decision"
+ },
+ {
+  "line": "Do we have approval for the overtime budget?",
+  "kind": "question"
+ },
+ {
+  "line": "If this hire falls through, the team is understaffed for launch.",
+  "kind": "risk"
+ },
+ {
+  "line": "全ての面接フィードバックを今日中に提出します。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch the warehouse capacity as orders increase.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Got it, moving on.",
+  "kind": null
+ },
+ {
+  "line": "Ben, can you handle the vendor payment processing?",
+  "kind": "action"
+ },
+ {
+  "line": "決定：新しい物流パートナーと契約します。",
+  "kind": "decision"
+ },
+ {
+  "line": "Has finance approved the new headcount request?",
+  "kind": "question"
+ },
+ {
+  "line": "Currency volatility could eat into our margins.",
+  "kind": "risk"
+ },
+ {
+  "line": "You'll have the launch checklist by tomorrow noon.",
+  "kind": "commitment"
+ },
+ {
+  "line": "顧客からのフィードバックを監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Quick coffee break, back in 10.",
+  "kind": null
+ },
+ {
+  "line": "Keiko, please arrange the product demo for investors.",
+  "kind": "action"
+ },
+ {
+  "line": "We've opted for air freight despite higher costs.",
+  "kind": "decision"
+ },
+ {
+  "line": "物流センターの稼働率はどうですか？",
+  "kind": "question"
+ },
+ {
+  "line": "Delayed hiring puts our go-to-market at serious risk.",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll personally ensure the samples reach the client Monday.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep tabs on the regulatory filing status.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "No worries, take your time.",
+  "kind": null
+ },
+ {
+  "line": "Sara、候補者との最終面接を設定してください。",
+  "kind": "action"
+ },
+ {
+  "line": "Lars made the call to cut the marketing budget by 10%.",
+  "kind": "decision"
+ },
+ {
+  "line": "What's the ETA on the production samples?",
+  "kind": "question"
+ },
+ {
+  "line": "品質問題が発生するとブランドイメージに傷がつきます。",
+  "kind": "risk"
+ },
+ {
+  "line": "By end of day, the financial model will be complete.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor social media sentiment around the launch.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Adding you to the calendar invite now.",
+  "kind": null
+ },
+ {
+  "line": "Omar, follow up with customs about the delayed shipment.",
+  "kind": "action"
+ },
+ {
+  "line": "人事部として、新しい福利厚生パッケージを採用します。",
+  "kind": "decision"
+ },
+ {
+  "line": "Any blockers on the product certification process?",
+  "kind": "question"
+ },
+ {
+  "line": "Without insurance, damaged goods are a total loss.",
+  "kind": "risk"
+ },
+ {
+  "line": "契約書は明日の午前中に送付します。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's track the return rate after the first week.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Interesting, tell me more.",
+  "kind": null
+ },
+ {
+  "line": "Need someone to compile the monthly finance report.",
+  "kind": "action"
+ },
+ {
+  "line": "We've selected the premium tier for cloud hosting.",
+  "kind": "decision"
+ },
+ {
+  "line": "Rina、新しいベンダーの信用調査は終わりましたか？",
+  "kind": "question"
+ },
+ {
+  "line": "Late payments from clients could strain our cash flow.",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll get the job postings live by this afternoon.",
+  "kind": "commitment"
+ },
+ {
+  "line": "サプライチェーンのリードタイムを監視してください。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Welcome to the team, Omar!",
+  "kind": null
+ },
+ {
+  "line": "Lars, please sign off on the logistics agreement.",
+  "kind": "action"
+ },
+ {
+  "line": "最終決定：ソフトローンチを来月実施します。",
+  "kind": "decision"
+ },
+ {
+  "line": "Who approved the additional warehouse space rental?",
+  "kind": "question"
+ },
+ {
+  "line": "新規採用者が定着しなければトレーニングコストが無駄になります。",
+  "kind": "risk"
+ },
+ {
+  "line": "The shipment tracking will be set up by tonight.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch the inventory turnover ratio closely.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "See you all at the standup.",
+  "kind": null
+ },
+ {
+  "line": "Ben、出荷書類を確認して承認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "After team input, we chose the agile development approach.",
+  "kind": "decision"
+ },
+ {
+  "line": "Is the recruitment budget sufficient for senior roles?",
+  "kind": "question"
+ },
+ {
+  "line": "Shipping delays during peak season could hurt sales.",
+  "kind": "risk"
+ },
+ {
+  "line": "人事評価レポートは金曜日に提出します。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's monitor the warehouse error rate weekly.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "That meeting ran long, sorry for the delay.",
+  "kind": null
+ },
+ {
+  "line": "Keiko, reach out to the headhunter about the CFO search.",
+  "kind": "action"
+ },
+ {
+  "line": "We're going with the fixed-price contract model.",
+  "kind": "decision"
+ },
+ {
+  "line": "製品の価格設定は決まりましたか？",
+  "kind": "question"
+ },
+ {
+  "line": "If interest rates rise, our financing costs balloon.",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll confirm the launch date with marketing today.",
+  "kind": "commitment"
+ },
+ {
+  "line": "競合の採用動向を監視しましょう。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Let's sync up later this week.",
+  "kind": null
+ },
+ {
+  "line": "Sara, distribute the updated org chart to all teams.",
+  "kind": "action"
+ },
+ {
+  "line": "決定：外部コンサルタントを雇わないことにしました。",
+  "kind": "decision"
+ },
+ {
+  "line": "Omar, have you heard back from the freight forwarder?",
+  "kind": "question"
+ },
+ {
+  "line": "倉庫の容量不足で注文を処理できないリスクがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "By Friday, all candidate feedback will be consolidated.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Keep watching the lead generation metrics.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Great work on this, Rina.",
+  "kind": null
+ },
+ {
+  "line": "Process the refunds for the cancelled orders immediately.",
+  "kind": "action"
+ },
+ {
+  "line": "Lars has decided to hire two more logistics coordinators.",
+  "kind": "decision"
+ },
+ {
+  "line": "次のシリーズのファンディングはいつ始まりますか？",
+  "kind": "question"
+ },
+ {
+  "line": "Component shortages could halt production completely.",
+  "kind": "risk"
+ },
+ {
+  "line": "予算案は来週の火曜日までに完成させます。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor the payment processing error rates.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Sounds like a plan.",
+  "kind": null
+ },
+ {
+  "line": "Ben、来週の採用イベントの準備を進めてください。",
+  "kind": "action"
+ },
+ {
+  "line": "We've finalized the product pricing at $299.",
+  "kind": "decision"
+ },
+ {
+  "line": "What's the latest on the warehouse lease negotiation?",
+  "kind": "question"
+ },
+ {
+  "line": "サイバー攻撃で顧客データが漏洩する恐れがあります。",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll have the vendor comparison ready by Wednesday.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's watch the customer churn rate this quarter.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Copied, thanks for sharing.",
+  "kind": null
+ },
+ {
+  "line": "Rina, schedule the product photoshoot for next week.",
+  "kind": "action"
+ },
+ {
+  "line": "財務チームは新しい経費精算システムを採用します。",
+  "kind": "decision"
+ },
+ {
+  "line": "Lars, can we get a status update on the beta testing?",
+  "kind": "question"
+ },
+ {
+  "line": "Overstocking could tie up capital and hurt liquidity.",
+  "kind": "risk"
+ },
+ {
+  "line": "全ての出荷ラベルを今日中に印刷します。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Track the daily order fulfillment rate.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "On my way to the office now.",
+  "kind": null
+ },
+ {
+  "line": "Keiko、財務報告書のデータを確認してください。",
+  "kind": "action"
+ },
+ {
+  "line": "We've chosen to outsource customer support temporarily.",
+  "kind": "decision"
+ },
+ {
+  "line": "Any news on the pending job offers?",
+  "kind": "question"
+ },
+ {
+  "line": "製品リコールになれば莫大なコストがかかります。",
+  "kind": "risk"
+ },
+ {
+  "line": "I promise the inventory count will be done tonight.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Monitor hiring pipeline velocity each week.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Quick reminder about tomorrow's deadline.",
+  "kind": null
+ },
+ {
+  "line": "Omar, please coordinate the cross-border shipping docs.",
+  "kind": "action"
+ },
+ {
+  "line": "決定しました：本社を移転しません。",
+  "kind": "decision"
+ },
+ {
+  "line": "What's our profit margin on the new product line?",
+  "kind": "question"
+ },
+ {
+  "line": "If key personnel leave, project continuity is at risk.",
+  "kind": "risk"
+ },
+ {
+  "line": "採用オファーは明日の朝に送付します。",
+  "kind": "commitment"
+ },
+ {
+  "line": "Let's keep watching supplier quality scores.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Looking forward to the launch event!",
+  "kind": null
+ },
+ {
+  "line": "Sara, arrange transportation for the trade show booth.",
+  "kind": "action"
+ },
+ {
+  "line": "Lars decided we'll handle fulfillment in-house.",
+  "kind": "decision"
+ },
+ {
+  "line": "候補者の希望給与はいくらですか？",
+  "kind": "question"
+ },
+ {
+  "line": "Tariff changes could increase costs by 20%.",
+  "kind": "risk"
+ },
+ {
+  "line": "I'll close out the monthly financials by Friday noon.",
+  "kind": "commitment"
+ },
+ {
+  "line": "海外市場の需要動向を監視してください。",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Let me know if you need anything else.",
+  "kind": null
+ },
+ {
+  "line": "Ben, make sure the product samples are shipped today.",
+  "kind": "action"
+ },
+ {
+  "line": "新しい採用プロセスを導入することに決めました。",
+  "kind": "decision"
+ },
+ {
+  "line": "Rina, do we have the final headcount numbers yet?",
+  "kind": "question"
+ },
+ {
+  "line": "発売延期は投資家の信頼を損なう可能性があります。",
+  "kind": "risk"
+ },
+ {
+  "line": "The logistics report will be on your desk by 3 PM.",
+  "kind": "commitment"
+ },
+ {
+  "line": "Watch for any supply chain disruption news.",
+  "kind": "watchlist"
+ },
+ {
+  "line": "Joining the call in 5 minutes.",
+  "kind": null
+ }
+]

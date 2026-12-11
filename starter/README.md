@@ -139,9 +139,10 @@ python3 eval/extraction_eval.py   # 185 labeled synthetic lines
 python3 eval/pilot_simulation.py  # 4-week SIMULATION + import timing
 ```
 
-Rule extraction on the labeled set: precision 1.000, recall 0.906
-(hard unmarked and Japanese-marker lines are the misses; owner and
-due accuracy 60/60 where stated). The simulation is labeled as a
+Rule extraction: template set precision 0.987 / recall 0.993;
+externally generated natural-phrasing sets (eval/external_eval.py)
+precision 1.000 / recall 0.690 tuning, 0.428 held-out. Rules alone
+miss most natural phrasing; see docs/13. The simulation is labeled as a
 simulation everywhere; it is not a pilot. Import timing on the build
 machine: 10,000 records in about 5.4 seconds. Results JSON sits next
 to each script. Real-chat accuracy and field usefulness remain

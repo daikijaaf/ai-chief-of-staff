@@ -3,6 +3,18 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.8.0
+
+- External-data extraction evaluation (authorized API budget $50;
+  actual usage 3,910 in / 11,782 out tokens, est. about $0.31).
+  Generated labeled sets: 271 tuning + 210 held-out lines
+  (starter/eval/external-*.json). Natural-phrasing rule recall was
+  0.034 before tuning; after adding Japanese markers and natural
+  English/Japanese patterns: tuning precision 1.000 / recall 0.690,
+  held-out precision 1.000 / recall 0.428. LLM blind labeling agreed
+  with generator labels 210/210 (same model: agreement, not field
+  accuracy). Real-chat accuracy still unmeasured.
+
 ## 1.7.0
 
 - Two-month backtest (2026-10-12 to 2026-12-12) on anonymized

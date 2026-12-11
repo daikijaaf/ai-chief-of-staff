@@ -70,6 +70,8 @@ CREATE TABLE IF NOT EXISTS items(
   needs_confirmation INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL, updated_at TEXT NOT NULL, closed_at TEXT,
   meta TEXT NOT NULL DEFAULT '{}');
+CREATE INDEX IF NOT EXISTS items_dedup ON items(kind, normalized, status);
+CREATE INDEX IF NOT EXISTS items_status ON items(status, kind);
 CREATE TABLE IF NOT EXISTS processed(
   source TEXT NOT NULL, record_hash TEXT NOT NULL,
   PRIMARY KEY(source, record_hash));
@@ -495,7 +497,7 @@ class Register:
             "invalidates,created_at) VALUES(?,?,?,?,?,?,?)",
             (item_id, label, float(weight), source, float(source_trust),
              int(bool(invalidate)), fmt_dt(now or utcnow())))
-        self._commit()
+        # No commit here: audit() commits label+audit+event atomically.
         self.audit("label-invalidate" if invalidate else "label-add",
                    f"item #{item_id} label '{label}' weight {weight} "
                    f"via {source} (trust {source_trust})",
@@ -617,10 +619,61 @@ class FakeExtractor(Extractor):
 _OWNER = r"@?([A-Za-z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z]+)?)"
 _DATE = r"(\d{4}-\d{2}-\d{2})"
 _PATTERNS = [
+    ("watchlist", re.compile(r"^(.*(?:監視|注視|チェック)してください.*)$")),
     ("decision", re.compile(r"^(?:decision|decided)\s*:\s*(.+)$", re.I)),
     ("question", re.compile(r"^(?:open question|question)\s*:\s*(.+)$", re.I)),
     ("risk", re.compile(r"^risk\s*:\s*(.+)$", re.I)),
     ("watchlist", re.compile(r"^watch\s*:\s*(.+)$", re.I)),
+    # Japanese markers (measured 2026-12-12 on an externally generated
+    # labeled set: natural phrasing recall was 0.034 before these).
+    ("decision", re.compile(r"^(?:決定事項|決定|合意事項|合意)\s*[：:]\s*(.+)$")),
+    ("action", re.compile(r"^(?:宿題|アクション|対応事項|タスク)\s*[：:]\s*(.+)$")),
+    ("risk", re.compile(r"^(?:懸念事項|懸念|リスク)\s*[：:]\s*(.+)$")),
+    ("question", re.compile(r"^(?:確認事項|質問|未決事項)\s*[：:]\s*(.+)$")),
+    ("commitment", re.compile(r"^(?:約束します|約束)\s*[：:]\s*(.+)$")),
+    ("watchlist", re.compile(r"^(?:監視|ウォッチ|注視)\s*[：:]\s*(.+)$")),
+    # Natural English phrasings, ordered before the generic question rule.
+    ("action", re.compile(r"^(@[A-Za-z][\w-]*\s+(?:can|could|would)\s+you\b.+)$", re.I)),
+    ("action", re.compile(r"^(@[A-Za-z][\w-]*\s+please\b.+)$", re.I)),
+    ("action", re.compile(r"^([A-Z][a-z]+,?\s+please\s+\w+.+)$")),
+    ("action", re.compile(r"^([A-Z][a-z]+,?\s+would you mind\b.+)$")),
+    ("action", re.compile(r"^(action item\s*:\s*.+)$", re.I)),
+    ("action", re.compile(r"^(todo\s+[A-Z][a-z]+\s*:\s*.+)$", re.I)),
+    ("action", re.compile(r"^(.+(?:してもらえますか|お願いできますか|確認をお願いします)[？?]?)$")),
+    ("commitment", re.compile(r"^(I(?:'ll|\s+will|\s+commit\s+to)\b.+)$", re.I)),
+    ("commitment", re.compile(r"^([A-Z][a-z]+\s+will\s+(?:handle|take care of|own|lead|deliver|prepare)\b.+)$")),
+    ("decision", re.compile(r"^(?:decided|agreed)\s*[-:]\s*(.+)$", re.I)),
+    ("decision", re.compile(r"^(.*\b(?:we(?:'ve|\s+have)?\s+decided|we\s+decided|it(?:'s|\s+has\s+been)\s+agreed|agreed\s+that|final decision|moving forward with|going with|go with option)\b.+)$", re.I)),
+    ("risk", re.compile(r"^concern\s*:\s*(.+)$", re.I)),
+    ("risk", re.compile(r"^(.*\b(?:there(?:'s|\s+is)\s+a\s+risk|risk\s+of|might\s+not|may\s+slip|concerned\s+that|worried\s+that)\b.+)$", re.I)),
+    ("watchlist", re.compile(r"^(.*\b(?:keep an eye on|let'?s monitor|monitor the|watch for|keep watching)\b.+)$", re.I)),
+    ("question", re.compile(r"^(.*\bwe need to decide\b.+)$", re.I)),
+    ("question", re.compile(r"^(.*まだ決まっていない.*)$")),
+    ("question", re.compile(r"^((?:what|who|when|where|why|how|which|should we|do we|can we|is there|are we)\b.+\?)$", re.I)),
+    ("action", re.compile(r"^([A-Z][a-z]+,?\s+(?:can|could)\s+you\b.+)$")),
+    ("action", re.compile(r"^([A-Z][a-z]+,?\s+make sure to\b.+)$")),
+    ("action", re.compile(r"^(need someone to\b.+)$", re.I)),
+    ("commitment", re.compile(r"^(I\s+(?:promise|guarantee)\b.+)$", re.I)),
+    ("commitment", re.compile(r"^(.*任せてください.*)$")),
+    ("decision", re.compile(r"^final decision\s*:\s*(.+)$", re.I)),
+    ("decision", re.compile(r"^(.*\b(?:concluded that|has decided|have decided)\b.+)$", re.I)),
+    ("risk", re.compile(r"^(?:potential issue|issue)\s*:\s*(.+)$", re.I)),
+    ("risk", re.compile(r"^(risk of\b.+)$", re.I)),
+    ("watchlist", re.compile(r"^monitor\s*:\s*(.+)$", re.I)),
+    ("watchlist", re.compile(r"^(.*\b(?:keep tracking|keep tabs on)\b.+)$", re.I)),
+    ("watchlist", re.compile(r"^(.*(?:注視しておいて|見守りましょう|見守ってください).*)$")),
+    ("question", re.compile(r"^(.+ますか[？?])$")),
+    ("question", re.compile(r"^((?:has|have|did|does|is|are)\b.+\?)$", re.I)),
+    ("action", re.compile(r"^(.+してください[。]?)$")),
+    ("action", re.compile(r"^(someone needs to\b.+)$", re.I)),
+    ("commitment", re.compile(r"^(必ず.+します[。]?)$")),
+    ("decision", re.compile(r"^(?:結論)\s*[：:]\s*(.+)$")),
+    ("decision", re.compile(r"^agreement reached\s*:\s*(.+)$", re.I)),
+    ("risk", re.compile(r"^(.*リスクがあります.*)$")),
+    ("risk", re.compile(r"^(concern about\b.+)$", re.I)),
+    ("risk", re.compile(r"^(.*\bmight face\b.+)$", re.I)),
+    ("watchlist", re.compile(r"^(watch the\b.+)$", re.I)),
+    ("question", re.compile(r"^(.+ですか[？?])$")),
 ]
 
 
@@ -823,36 +876,49 @@ def auto_label(register, now=None):
     (item,label) so hourly runs do not flood the ledger."""
     now = now or utcnow()
     added = []
-    for item in register.list_items():
-        if item["status"] not in OPEN_STATUSES:
-            continue
-        due = parse_dt(item["due"])
-        updated = parse_dt(item["updated_at"])
-        derived = []
-        if due is not None and due < now:
-            derived.append(("overdue-risk", 0.95))
-        elif due is not None and due - now <= timedelta(days=2):
-            derived.append(("overdue-risk", 0.7))
-        if (item["kind"] == "question" or item["needs_confirmation"]
-                or item["status"] == "blocked"):
-            derived.append(("decision-pending", 0.8))
-        if updated is not None and now - updated >= timedelta(days=7):
-            derived.append(("stale-risk", 0.75))
-        violations = register.conn.execute(
-            "SELECT COUNT(*) FROM events WHERE event_type='premise-violation' "
-            "AND item_id=?", (item["id"],)).fetchone()[0]
-        if violations:
-            derived.append(("premise-violation", 0.9))
-        for label, weight in derived:
-            if _recent_auto_label(register, item["id"], label, now):
+    # Prefetch in two queries instead of per-item/per-label lookups:
+    # premise-violation counts and latest auto-label times.
+    violations_by_item = dict(register.conn.execute(
+        "SELECT item_id, COUNT(*) FROM events "
+        "WHERE event_type='premise-violation' AND item_id IS NOT NULL "
+        "GROUP BY item_id"))
+    recent_auto = {}
+    for item_id, label, last in register.conn.execute(
+            "SELECT item_id, label, MAX(created_at) FROM labels "
+            "WHERE source='auto' AND invalidates=0 "
+            "GROUP BY item_id, label"):
+        parsed = parse_dt(last)
+        if parsed is not None and now - parsed < timedelta(hours=24):
+            recent_auto[(item_id, label)] = True
+    # One commit for the whole run; add_label/audit defer inside batch.
+    with register.batch():
+        for item in register.list_items():
+            if item["status"] not in OPEN_STATUSES:
                 continue
-            register.add_label(item["id"], label, weight=weight,
-                               source="auto", source_trust=AUTO_LABEL_TRUST,
-                               now=now)
-            added.append({"item_id": item["id"], "label": label,
-                          "weight": weight})
+            due = parse_dt(item["due"])
+            updated = parse_dt(item["updated_at"])
+            derived = []
+            if due is not None and due < now:
+                derived.append(("overdue-risk", 0.95))
+            elif due is not None and due - now <= timedelta(days=2):
+                derived.append(("overdue-risk", 0.7))
+            if (item["kind"] == "question" or item["needs_confirmation"]
+                    or item["status"] == "blocked"):
+                derived.append(("decision-pending", 0.8))
+            if updated is not None and now - updated >= timedelta(days=7):
+                derived.append(("stale-risk", 0.75))
+            if violations_by_item.get(item["id"]):
+                derived.append(("premise-violation", 0.9))
+            for label, weight in derived:
+                if recent_auto.get((item["id"], label)):
+                    continue
+                register.add_label(item["id"], label, weight=weight,
+                                   source="auto",
+                                   source_trust=AUTO_LABEL_TRUST,
+                                   now=now)
+                added.append({"item_id": item["id"], "label": label,
+                              "weight": weight})
     return added
-
 
 def predict_item(register, item_id, now=None):
     """Heuristic risk prediction for one item, with its basis.
@@ -871,7 +937,9 @@ def predict_item(register, item_id, now=None):
     updated = parse_dt(item["updated_at"])
     created = parse_dt(item["created_at"])
     vector = register.label_vector(item_id, now=now)
-    events = register.list_events(item_id=item_id, limit=1000)
+    event_count = register.conn.execute(
+        "SELECT COUNT(*) FROM events WHERE item_id=?",
+        (item_id,)).fetchone()[0]
     features = {}
     if due is None:
         features["missing_due"] = 0.10
@@ -892,7 +960,7 @@ def predict_item(register, item_id, now=None):
                   "premise-violation"):
         if vector.get(label):
             features[f"label:{label}"] = round(0.15 * vector[label], 4)
-    if not events:
+    if not event_count:
         features["no_events"] = 0.05
     score = round(min(1.0, sum(features.values())), 4)
     if item["status"] not in OPEN_STATUSES:
@@ -913,7 +981,7 @@ def predict_item(register, item_id, now=None):
         suggestion = "monitor"
     return {"item_id": item_id, "title": item["title"],
             "risk_score": score, "basis": features,
-            "label_vector": vector, "event_count": len(events),
+            "label_vector": vector, "event_count": event_count,
             "age_days": (now - created).days if created else None,
             "next_action": suggestion,
             "model": "heuristic baseline (hand-set weights, not trained)"}
