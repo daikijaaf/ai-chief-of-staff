@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Starter tests (stdlib only)
@@ -24,7 +24,7 @@ jobs:
         lab: [agent-ready-jp-lab, rag-eval-lab, trading-research-agents-lab]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Example tests (stdlib only, verified locally)
@@ -37,7 +37,7 @@ jobs:
         lab: [autonomous-baseline-agent, user-spend-model-lab]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install openpyxl (only dependency of these two labs)
