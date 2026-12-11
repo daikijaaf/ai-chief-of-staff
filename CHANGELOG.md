@@ -3,6 +3,23 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.3.0
+
+- Flagship features implemented in the starter, not just prose:
+  premise ledger (`premise-add`/`premise-list`, premises table) with a
+  decision gate (keyword match; violations rejected and audited),
+  hourly-triage and 6-hour supervisor-review jobs in the default
+  schedule, supervisor self-diagnosis log generation
+  (`diagnosis-log`, deterministic evidence checks), and an audit
+  reversible flag (true/false/null) on decisions.
+- External review fixes: SECURITY.md now distinguishes the no-network
+  core from the opt-in network adapters; SCORECARD pilot wording
+  reconciled with 1.2.0; test counts consistent (45); README gains an
+  implemented-vs-design table and reconciles the simple-reply class
+  with hard stops (reversibility judged socially, not formally).
+- Sample engagement in examples anonymized to a fictional client;
+  the measured public site is not a client.
+
 ## 1.2.0
 
 - First live pilot entered operation; findings folded back into the

@@ -9,7 +9,7 @@ a dimension is still weak, it says so.
 | Coverage | 15% | 96 | 13 chapters including the autonomous-company capstone (vision, diagnosis, build, operate, manage, board report) over the whole executive job: [docs/README.md](docs/README.md); office functions and self-evolution included |
 | Readability / entry | 15% | 92 | [START-HERE.md](START-HERE.md) three paths (10 min / 1 hour / first week), chapter index with times, boot sequence, decision checklist, [architecture diagram](docs/architecture.svg) |
 | Evidence | 20% | 88 | Seven measured examples with negative results; starter demo measured; extraction evaluation on 185 labeled lines (precision 1.000, recall 0.906); four-week simulation labeled as simulation; import timing measured; [docs/13](docs/13-evidence-and-limits.md) separates measured / design / unmeasured. Still no real pilot or real-chat labels |
-| Reproducibility | 25% | 93 | Runnable [starter](starter/README.md): register, exactly-once ingestion, extraction, dedup, inbox, scheduler, watchdog, brief, gap log, cost ledger, metrics, doctor; live adapters (webhook, watcher, Graph interface, LLM extractor) with mock tests; deploy units (systemd/launchd/cron/Docker); 36 tests passing; 10-minute quickstart. No live tenant exercised |
+| Reproducibility | 25% | 93 | Runnable [starter](starter/README.md): register, exactly-once ingestion, extraction, dedup, inbox, scheduler, watchdog, brief, gap log, cost ledger, metrics, doctor; live adapters (webhook, watcher, Graph interface, LLM extractor) with mock tests; deploy units (systemd/launchd/cron/Docker); 45 tests passing; 10-minute quickstart. No live tenant exercised |
 | Anonymization / safety | 10% | 93 | Zero-hit mechanical grep over the tree; standing stops, trust tiers, [SECURITY.md](SECURITY.md) threat model |
 | Maintenance | 15% | 92 | [VERSION](VERSION), [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md) with release process, [ROADMAP.md](ROADMAP.md), CI running starter + five example suites, issue/PR templates, dependabot |
 
@@ -30,8 +30,11 @@ and claiming them now would break the package's own evidence rule.
   and LLM extractor exist and pass mock/localhost tests; none has run
   against a real tenant, mailbox, or model endpoint from this
   repository.
-- **No pilot.** Nobody has yet run the first-week ramp cold. Ramp time
-  is a design target, not a measured result.
+- **Pilot is day-one, not proof.** A first live pilot entered
+  operation (see CHANGELOG 1.2.0) and its findings are folded back
+  same-day; nobody has yet run the first-week ramp cold as a third
+  party, and no outcome numbers cover a meaningful period. Ramp time
+  remains a design target, not a measured result.
 - **Core operation unmeasured.** Hours returned, decision throughput,
   and correction rates in a live operation are instrumented
   (`metrics`, audit log) but not yet reported over a quarter.

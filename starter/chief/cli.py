@@ -114,6 +114,13 @@ def main(argv=None):
     p = sub.add_parser("decision-add"); p.add_argument("title")
     p.add_argument("--why", default=""); p.add_argument("--options", default="")
     p.add_argument("--premises", default=""); p.add_argument("--review-date")
+    p.add_argument("--irreversible", action="store_true",
+                   help="classify as irreversible in the audit log")
+    p = sub.add_parser("premise-add"); p.add_argument("subject")
+    p.add_argument("rule"); p.add_argument("--keywords", default="",
+                                           help="comma-separated trigger terms")
+    sub.add_parser("premise-list")
+    p = sub.add_parser("diagnosis-log"); p.add_argument("--out")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
     p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
@@ -223,10 +230,31 @@ def main(argv=None):
         elif args.cmd == "priorities":
             _print_items(core.priorities(reg, now=now))
         elif args.cmd == "decision-add":
-            item_id = core.add_decision(reg, args.title, why=args.why,
-                                        options=args.options, premises=args.premises,
-                                        review_date=args.review_date, now=now)
+            try:
+                item_id = core.add_decision(
+                    reg, args.title, why=args.why, options=args.options,
+                    premises=args.premises, review_date=args.review_date,
+                    now=now, reversible=not args.irreversible)
+            except core.PremiseViolation as exc:
+                raise SystemExit(f"rejected by premise ledger: {exc}")
             print(f"decision #{item_id} recorded with its why")
+        elif args.cmd == "premise-add":
+            premise_id = reg.add_premise(args.subject, args.rule,
+                                         keywords=args.keywords, now=now)
+            print(f"premise #{premise_id} recorded")
+        elif args.cmd == "premise-list":
+            for premise in reg.list_premises():
+                print(f"#{premise['id']} {premise['subject']}: {premise['rule']} "
+                      f"[keywords: {premise['keywords']}]")
+            if not reg.list_premises():
+                print("(none)")
+        elif args.cmd == "diagnosis-log":
+            text = core.self_diagnosis_log(reg, now=now)
+            if args.out:
+                Path(args.out).write_text(text + "\n", encoding="utf-8")
+                print(f"self-diagnosis written to {args.out}")
+            else:
+                print(text)
         elif args.cmd == "decision-outcome":
             item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
             print(f"decision #{item['id']} outcome recorded")

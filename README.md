@@ -124,9 +124,26 @@ with remaining gaps named. Positioning vs AI-CEO projects:
   card, with the basis attached. Nothing substantive is decided for you;
   nothing trivial is asked of you.
 - **Hard stops stay hard.** Spending any amount, sending anything
-  outward, and decisions that are yours by nature require your explicit
-  go-ahead, every time, regardless of how much autonomy the system has
-  elsewhere.
+  substantive outward, and decisions that are yours by nature require
+  your explicit go-ahead, every time. The one bounded exception is
+  the simple-reply class above: short, factual chat replies inside a
+  scope you granted, counted against a daily outbound limit and
+  audited; anything substantive, external, or irreversible is never
+  in that class. Reversibility is judged socially, not formally: a
+  sent message can be deleted, the trust it spent cannot.
+
+## Implemented vs design (truthful status)
+
+| Capability | Status |
+| --- | --- |
+| Register, ingestion, dedup, PMO tracking, scheduler, watchdog | Implemented in starter, tested |
+| Premise ledger with decision gate (keyword match, rejection audited) | Implemented in starter, tested |
+| Supervisor self-diagnosis log + 6-hour supervisor job, hourly triage job | Implemented in starter (deterministic checks); the supervisor *agent* that reads it is the adopter's harness |
+| Decision proxy tiers, audit reversible flag | Implemented as classification + journal; the agent taking proxy decisions is the adopter's harness |
+| Solomon's-paradox third-person framing | Design + prompt discipline; no measurement that it improves LLM judgment (see docs/13) |
+| Webhook / Graph / LLM adapters | Implemented, mock-tested; no live tenant exercised |
+| Autonomous company, market monitoring at scale | Design with runnable diagnosis/reporting core; not proof |
+| Live pilot | Day-one pilot running in the author's operation; findings folded back, outcome numbers not yet meaningful |
 
 ## Who this is for
 

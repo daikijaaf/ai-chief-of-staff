@@ -12,6 +12,16 @@
       "action": "directive-inbox"
     },
     {
+      "name": "hourly-triage",
+      "cadence_hours": 1,
+      "action": "decision-queue"
+    },
+    {
+      "name": "supervisor-review",
+      "cadence_hours": 6,
+      "action": "supervisor-review"
+    },
+    {
       "name": "daily-triage",
       "cadence_hours": 24,
       "action": "decision-queue"

@@ -1,9 +1,12 @@
 """Runnable minimal core for the AI Chief of Staff package.
 
-Standard library only. No network, no sending, no API calls.
+Standard library only. The core itself makes no network calls and sends
+nothing; optional adapters (webhook server, Graph fetch, LLM extractor)
+live in chief.adapters, are off unless explicitly run, and read their
+tokens from environment variables only.
 Local SQLite register + file ingestion + rule-based extraction +
 dedup/reconciliation + cadence/watchdog + market brief + self-evolution
-gap log + metrics. LLM extraction plugs in behind the Extractor interface.
+gap log + premise ledger + supervisor self-diagnosis + metrics.
 """
 from __future__ import annotations
 
@@ -62,7 +65,12 @@ CREATE TABLE IF NOT EXISTS processed(
 CREATE TABLE IF NOT EXISTS watermarks(
   source TEXT PRIMARY KEY, watermark TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS audit(
-  id INTEGER PRIMARY KEY, ts TEXT NOT NULL, action TEXT NOT NULL, detail TEXT);
+  id INTEGER PRIMARY KEY, ts TEXT NOT NULL, action TEXT NOT NULL, detail TEXT,
+  reversible INTEGER);
+CREATE TABLE IF NOT EXISTS premises(
+  id INTEGER PRIMARY KEY, subject TEXT NOT NULL, rule TEXT NOT NULL,
+  keywords TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS conflicts(
   id INTEGER PRIMARY KEY, item_id INTEGER, detail TEXT NOT NULL,
   source_ref TEXT, created_at TEXT NOT NULL, resolved INTEGER NOT NULL DEFAULT 0);
@@ -78,6 +86,10 @@ CREATE TABLE IF NOT EXISTS job_runs(
 """
 
 
+class PremiseViolation(ValueError):
+    """A proposed decision matches a premise-ledger rule and is rejected."""
+
+
 class Register:
     def __init__(self, db_path):
         self.db_path = str(db_path)
@@ -86,6 +98,10 @@ class Register:
         self.conn = sqlite3.connect(self.db_path, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
+        # Migration for registers created before the reversible flag.
+        cols = [r[1] for r in self.conn.execute("PRAGMA table_info(audit)")]
+        if "reversible" not in cols:
+            self.conn.execute("ALTER TABLE audit ADD COLUMN reversible INTEGER")
         self.conn.commit()
         self._batch_depth = 0
 
@@ -115,10 +131,14 @@ class Register:
     def close(self):
         self.conn.close()
 
-    def audit(self, action, detail="", now=None):
+    def audit(self, action, detail="", now=None, reversible=None):
+        """reversible: True/False when the action's reversibility is known,
+        None when unclassified. Proxy decisions must classify; an
+        unclassified audit entry is a gap, not a default."""
         self.conn.execute(
-            "INSERT INTO audit(ts,action,detail) VALUES(?,?,?)",
-            (fmt_dt(now or utcnow()), action, detail))
+            "INSERT INTO audit(ts,action,detail,reversible) VALUES(?,?,?,?)",
+            (fmt_dt(now or utcnow()), action, detail,
+             None if reversible is None else int(bool(reversible))))
         self._commit()
 
     def add_item(self, kind, title, owner=None, due=None, deliverable=None,
@@ -294,6 +314,44 @@ class Register:
         if unresolved_only:
             sql += " WHERE resolved=0"
         return [dict(r) for r in self.conn.execute(sql + " ORDER BY id")]
+
+    # -- premise ledger --------------------------------------------------------
+    def add_premise(self, subject, rule, keywords="", now=None):
+        """Record a premise proposals must not violate. keywords is a
+        comma-separated list (or iterable) of trigger terms; a decision
+        whose text contains any keyword is rejected. Keyword matching is
+        deliberately simple and inspectable, not semantic."""
+        if not isinstance(keywords, str):
+            keywords = ",".join(keywords)
+        cur = self.conn.execute(
+            "INSERT INTO premises(subject,rule,keywords,created_at) VALUES(?,?,?,?)",
+            (subject, rule, keywords, fmt_dt(now or utcnow())))
+        self._commit()
+        self.audit("premise-add", f"{subject}: {rule}", now, reversible=True)
+        return cur.lastrowid
+
+    def list_premises(self, active_only=True):
+        sql = "SELECT * FROM premises"
+        if active_only:
+            sql += " WHERE active=1"
+        return [dict(r) for r in self.conn.execute(sql + " ORDER BY id")]
+
+    def check_premises(self, text):
+        """Return list of premise violations for text (keyword match,
+        case-insensitive, word-boundary for ASCII terms)."""
+        violations = []
+        lowered = (text or "").lower()
+        for premise in self.list_premises():
+            for keyword in [k.strip().lower()
+                            for k in premise["keywords"].split(",") if k.strip()]:
+                if keyword.isascii():
+                    hit = re.search(rf"\b{re.escape(keyword)}\b", lowered)
+                else:
+                    hit = keyword in lowered
+                if hit:
+                    violations.append({**premise, "matched_keyword": keyword})
+                    break
+        return violations
 
     # -- ingestion bookkeeping -------------------------------------------------
     def seen_record(self, source, record_hash):
@@ -521,6 +579,8 @@ DEFAULT_SCHEDULE = {
     "jobs": [
         {"name": "chat-check", "cadence_hours": 0.25, "action": "stale-report", "max_checks_per_task": 3},
         {"name": "directive-inbox", "cadence_hours": 0.25, "action": "directive-inbox"},
+        {"name": "hourly-triage", "cadence_hours": 1, "action": "decision-queue"},
+        {"name": "supervisor-review", "cadence_hours": 6, "action": "supervisor-review"},
         {"name": "daily-triage", "cadence_hours": 24, "action": "decision-queue"},
         {"name": "weekly-pmo-review", "cadence_hours": 168, "action": "stale-report"},
         {"name": "weekly-market-brief", "cadence_hours": 168, "action": "market-brief"},
@@ -581,6 +641,9 @@ def run_job(register, job, out_dir=None, now=None, inbox_dir=None):
             totals = process_inbox(register, inbox_dir or "inbox", now=now)
             detail = f"inbox: {totals['files']} files, {totals['added']} added"
             body = json.dumps(totals, indent=2)
+        elif action == "supervisor-review":
+            body = self_diagnosis_log(register, now=now)
+            detail = "supervisor self-diagnosis generated"
         elif action == "gap-review":
             body = evolution_review(register, now=now)
             detail = "evolution review generated"
@@ -870,11 +933,13 @@ def _ensure_extra(register):
 
 
 def audit_jsonl(register):
-    """Audit log as a streamable JSONL event feed (one event per line)."""
+    """Audit log as a streamable JSONL event feed (one event per line).
+    reversible is true/false when classified, null when unclassified."""
     rows = register.conn.execute(
-        "SELECT ts,action,detail FROM audit ORDER BY id").fetchall()
-    return "\n".join(json.dumps({"ts": r[0], "action": r[1], "detail": r[2]})
-                     for r in rows)
+        "SELECT ts,action,detail,reversible FROM audit ORDER BY id").fetchall()
+    return "\n".join(json.dumps(
+        {"ts": r[0], "action": r[1], "detail": r[2],
+         "reversible": None if r[3] is None else bool(r[3])}) for r in rows)
 
 
 def process_inbox(register, inbox_dir, now=None):
@@ -956,14 +1021,95 @@ def cost_report(register, budgets=None):
 
 
 def add_decision(register, title, why="", options="", premises="",
-                 review_date=None, now=None):
+                 review_date=None, now=None, reversible=True,
+                 check_premises=True):
     """Decision journal entry: the WHY is a first-class field, with options
-    considered, premises, and an outcome slot filled in later."""
+    considered, premises, and an outcome slot filled in later.
+
+    Premise gate: the decision text is checked against the premise
+    ledger before recording; a keyword violation rejects the decision
+    (PremiseViolation) and is audited. reversible classifies the
+    decision for the audit log; irreversible decisions are exactly the
+    ones that must stay with the principal."""
+    if check_premises:
+        violations = register.check_premises(
+            " ".join([title, why, options, premises]))
+        if violations:
+            detail = "; ".join(
+                f"premise #{v['id']} ({v['subject']}: {v['rule']}) "
+                f"matched '{v['matched_keyword']}'" for v in violations)
+            register.audit("premise-violation",
+                           f"decision rejected: {title} — {detail}",
+                           now, reversible=False)
+            raise PremiseViolation(detail)
     item_id, _ = register.add_item(
         "decision", title, due=review_date, now=now, dedup=False,
         meta={"why": why, "options": options, "premises": premises,
-              "outcome": None, "confidence": "observed"})
+              "outcome": None, "confidence": "observed",
+              "reversible": bool(reversible)})
+    register.audit("decision", f"#{item_id}: {title}", now,
+                   reversible=reversible)
     return item_id
+
+
+def self_diagnosis_log(register, now=None):
+    """Supervisor self-diagnosis, generated from register evidence only.
+
+    Deterministic checks, third-person framing (Solomon distance): what
+    would an outside supervisor advise? Praise and corrections both
+    require evidence counts; nothing is scored without data. The
+    principal can pull this at any time (CLI: diagnosis-log)."""
+    now = now or utcnow()
+    m = metrics(register, now=now)
+    unmeasured = register.conn.execute(
+        "SELECT COUNT(*) FROM items WHERE status IN (%s) "
+        "AND (due IS NULL OR source_ts IS NULL)"
+        % ",".join("?" * len(OPEN_STATUSES)), OPEN_STATUSES).fetchone()[0]
+    premises = register.list_premises()
+    violations = register.conn.execute(
+        "SELECT COUNT(*) FROM audit WHERE action='premise-violation'"
+    ).fetchone()[0]
+    unclassified = register.conn.execute(
+        "SELECT COUNT(*) FROM audit WHERE reversible IS NULL").fetchone()[0]
+    corrections = register.conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(applied),0) FROM corrections").fetchone()
+    praise, fixes = [], []
+    if premises:
+        praise.append(f"premise ledger holds {len(premises)} active rule(s); "
+                      f"{violations} violation(s) rejected at the gate")
+    else:
+        fixes.append("premise ledger is empty: proposals are unchecked "
+                     "against recorded premises")
+    if unmeasured:
+        fixes.append(f"{unmeasured} open item(s) unmeasured (missing "
+                     "due/source_ts): stale counts do not cover them")
+    else:
+        praise.append("every open item carries due/source_ts; stale "
+                      "counts cover the whole register")
+    if m["decision_queue"]:
+        fixes.append(f"decision queue holds {m['decision_queue']} item(s), "
+                     f"avg age {m['decision_queue_avg_age_days']}d")
+    else:
+        praise.append("decision queue is empty")
+    if corrections[0] and corrections[1] < corrections[0]:
+        fixes.append(f"{corrections[0] - corrections[1]} correction(s) "
+                     "logged but not applied: recording is not applying")
+    elif corrections[0]:
+        praise.append(f"all {corrections[0]} logged correction(s) applied")
+    lines = [f"# Self-diagnosis ({fmt_dt(now)})", "",
+             "Advice to him, from outside: fix the first correction below "
+             "before adding new capability.", "",
+             f"Items: {m['items_total']} {m['by_status']}; "
+             f"stale(7d): {m['stale_7d']}; blocked: {m['blocked']}; "
+             f"conflicts open: {m['conflicts_open']}; "
+             f"audit entries: {m['audit_entries']} "
+             f"({unclassified} unclassified for reversibility)", "",
+             "## Praise (evidence-backed)",
+             *([f"- {p}" for p in praise] or ["- None earned yet."]),
+             "", "## Corrections",
+             *([f"- {f}" for f in fixes] or ["- None."]),
+             "", "## Top gaps", evolution_review(register, now=now)]
+    return "\n".join(lines)
 
 
 def record_decision_outcome(register, item_id, outcome, now=None):

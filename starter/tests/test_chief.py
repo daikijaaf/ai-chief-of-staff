@@ -343,3 +343,89 @@ class AutonomousCompanyTest(unittest.TestCase):
         self.assertIn("Unknown in the register", report)  # cash never invented
         self.assertIn("Supplier slip", report)
         self.assertIn("Approve budget?", report)
+
+
+class PremiseLedgerTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.reg = Register(str(Path(self.tmp.name) / "t.db"))
+
+    def tearDown(self):
+        self.reg.close()
+        self.tmp.cleanup()
+
+    def test_premise_add_and_list(self):
+        pid = self.reg.add_premise("Guest A", "vegetarian, no fish",
+                                   keywords="fish,sushi,meat", now=T0)
+        premises = self.reg.list_premises()
+        self.assertEqual(len(premises), 1)
+        self.assertEqual(premises[0]["id"], pid)
+        self.assertIn("fish", premises[0]["keywords"])
+
+    def test_decision_violating_premise_is_rejected(self):
+        self.reg.add_premise("Guest A", "vegetarian, no fish",
+                             keywords="fish,sushi", now=T0)
+        with self.assertRaises(core.PremiseViolation):
+            core.add_decision(self.reg, "Book the sushi place for Guest A",
+                              why="near office", now=T0)
+        # Rejection is audited and nothing was recorded as a decision.
+        self.assertEqual(self.reg.list_items(kind="decision"), [])
+        actions = [json.loads(line)["action"]
+                   for line in core.audit_jsonl(self.reg).splitlines()]
+        self.assertIn("premise-violation", actions)
+
+    def test_decision_without_violation_passes(self):
+        self.reg.add_premise("Guest A", "vegetarian, no fish",
+                             keywords="fish,sushi", now=T0)
+        item_id = core.add_decision(self.reg, "Book the sake bar",
+                                    why="self-serve, bring food", now=T0)
+        self.assertEqual(self.reg.get(item_id)["kind"], "decision")
+
+    def test_keyword_match_is_word_bounded(self):
+        self.reg.add_premise("Guest A", "no fish", keywords="fish", now=T0)
+        self.assertEqual(self.reg.check_premises("fishing for compliments "
+                                                 "is not on the menu"), [])
+        self.assertEqual(len(self.reg.check_premises("grilled fish")), 1)
+
+
+class SupervisorTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.reg = Register(str(Path(self.tmp.name) / "t.db"))
+
+    def tearDown(self):
+        self.reg.close()
+        self.tmp.cleanup()
+
+    def test_default_schedule_has_hourly_and_supervisor(self):
+        jobs = {j["name"]: j for j in core.load_schedule()["jobs"]}
+        self.assertEqual(jobs["hourly-triage"]["cadence_hours"], 1)
+        self.assertEqual(jobs["supervisor-review"]["cadence_hours"], 6)
+        self.assertEqual(jobs["supervisor-review"]["action"],
+                         "supervisor-review")
+
+    def test_supervisor_job_generates_diagnosis(self):
+        self.reg.add_item("question", "Approve?", now=T0)
+        result = core.run_job(
+            self.reg,
+            {"name": "supervisor-review", "cadence_hours": 6,
+             "action": "supervisor-review"}, now=T1)
+        self.assertEqual(result["status"], "ok")
+        self.assertIn("self-diagnosis", result["detail"])
+
+    def test_self_diagnosis_flags_unmeasured_and_empty_ledger(self):
+        self.reg.add_item("action", "No dates", now=T0)
+        log = core.self_diagnosis_log(self.reg, now=T1)
+        self.assertIn("unmeasured", log)
+        self.assertIn("premise ledger is empty", log)
+        self.assertIn("Advice to him", log)
+
+    def test_audit_reversible_flag(self):
+        core.add_decision(self.reg, "Reversible call", now=T0,
+                          reversible=True)
+        core.add_decision(self.reg, "Irreversible call", now=T0,
+                          reversible=False)
+        events = [json.loads(line)
+                  for line in core.audit_jsonl(self.reg).splitlines()]
+        decisions = [e for e in events if e["action"] == "decision"]
+        self.assertEqual([d["reversible"] for d in decisions], [True, False])

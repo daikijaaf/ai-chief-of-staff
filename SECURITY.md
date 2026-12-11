@@ -1,10 +1,18 @@
 # Security and privacy
 
-## What the starter never does
+## What the starter core never does, and what adapters do
 
-- No network calls. No sending. No API keys held or needed.
-- Local files only: one SQLite register, imported files, outputs you
-  ask for. Nothing leaves the machine because nothing can.
+- The core (`chief/core.py`) makes no network calls, sends nothing,
+  and holds no keys. Local files only: one SQLite register, imported
+  files, outputs you ask for.
+- Optional adapters (`chief/adapters/`) are off unless explicitly run
+  and do touch the network: the webhook server listens for ingestion
+  POSTs (token header required, localhost by default), the Graph
+  adapter fetches Teams messages read-only, and the LLM extractor
+  sends record text to the model endpoint you configure. Tokens come
+  from environment variables only and are never stored in the
+  register. Running an adapter is a deliberate act by the adopter;
+  the trust tiers below govern what ingested content may trigger.
 - No self-granted permissions: the system proposes scope changes; the
   principal approves them ([docs/11](docs/11-self-evolution.md)).
 
