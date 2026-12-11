@@ -65,7 +65,8 @@ template supplement (balanced kinds incl. negatives) scores 1.000 /
 coverage of those forms only, not field accuracy.
 The tuning/held-out gap is the generalization estimate. An LLM
 classifier blind-labeling the held-out set agreed with the
-generator labels 210/210, but the same model generated and
+generator labels 210/210 (before the one duplicate line was removed
+from the held-out set), but the same model generated and
 labeled, so that is agreement, not field accuracy. Conclusion:
 rules alone miss most natural phrasing; the LLM extractor or
 marker discipline must close the gap. Real-chat accuracy remains

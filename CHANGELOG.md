@@ -3,6 +3,16 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.12.1
+
+- Consistency pass: README title aligned to repository name;
+  supervisor cadence clarified (6-hour starter default, hourly
+  adaptive in live pilot); SCORECARD evidence updated to the
+  expanded labeled sets and now records the independent external
+  review scores (55, then 63, stricter rubric) alongside the
+  self-assessment; 210/210 blind-labeling figure clarified as
+  pre-dedup. No code change. Starter tests: 66.
+
 ## 1.12.0
 
 - Dynamic prediction weights: stored in `prediction_weights`, seeded

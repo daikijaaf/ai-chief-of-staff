@@ -14,7 +14,7 @@ no names, no message content, no company data.
 - Extraction precision/recall on real chat: NOT measured.
   (Generated natural-phrasing sets: precision 1.000, recall 0.682
   held-out (209 lines after dedup audit); see docs/13. LLM blind labeling agreed 210/210 with
-  generator labels, same-model caveat.)
+  generator labels before dedup, same-model caveat.)
 
 What this proves: the loop runs in a real operation and corrections
 land in code the same day. What it does not prove: decision quality,

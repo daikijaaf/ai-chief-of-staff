@@ -1,4 +1,4 @@
-# AI Chief of Staff — the autonomous company
+# Self-Evolving Agent OS — the autonomous company
 
 The owner conveys the vision. The agent does everything else: it
 diagnoses the situation, builds the business, operates it, and manages
@@ -140,7 +140,7 @@ with remaining gaps named. Positioning vs AI-CEO projects:
 | Premise ledger with decision gate (keyword match, rejection audited) | Implemented in starter, tested |
 | Weighted label ledger (append-only assertions, decay, weight vectors) | Implemented in starter, tested; learned models on top are design |
 | Event ledger + auto-labeling + heuristic risk prediction, hourly triage acts on predictions | Implemented in starter, tested; heuristic baseline with dynamic weights (hand-set start, online-updated from outcomes, bounded and regularized; `weights-show`/`weights-update`), not a trained model; prediction quality unmeasured |
-| Supervisor self-diagnosis log + 6-hour supervisor job, hourly triage job | Implemented in starter (deterministic checks); the supervisor *agent* that reads it is the adopter's harness |
+| Supervisor self-diagnosis log + supervisor job (6-hour default in starter; live pilot runs hourly, adaptive to change volume), hourly triage job | Implemented in starter (deterministic checks); the supervisor *agent* that reads it is the adopter's harness |
 | Decision proxy tiers, audit reversible flag | Implemented as classification + journal; the agent taking proxy decisions is the adopter's harness |
 | Solomon's-paradox third-person framing | Design + prompt discipline; no measurement that it improves LLM judgment (see docs/13) |
 | Webhook / Graph / LLM adapters | Implemented, mock-tested; no live tenant exercised |
