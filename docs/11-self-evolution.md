@@ -203,3 +203,16 @@ brainstorming. Adapted mechanism: see
 Runnable core: the [starter](../starter/README.md) implements the gap
 log with leverage/frequency/risk/effort scoring, the correction log,
 and the evolution-review generator described here.
+
+## Objective supervisor and Solomon's paradox
+
+Self-improvement by the acting agent alone fails the way self-advice
+fails for people: the actor cannot see its own dropped premises.
+Solomon's paradox (people judge others' problems more wisely than
+their own) is engineered in as distance: a separate supervisor agent
+reviews the operation on a slower cadence, refers to the actor in the
+third person, writes "what would I advise him" before evaluating, and
+records evidence-backed praise and corrections. The actor applies the
+same move before proxy decisions: state the advice as if the case
+belonged to someone else, then decide. Neither agent lowers the bar
+out of sympathy for context.

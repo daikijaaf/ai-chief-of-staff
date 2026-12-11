@@ -101,3 +101,14 @@ A number in this repository is either measured (with its data and
 caveats attached), an estimate (labeled, assumptions stated), or absent.
 If you find one that is none of those, it is a bug; see
 [../CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## First live pilot, first findings
+
+The design entered a real operation (private register, anonymized
+here). Day-one findings, stated as findings not marketing: a daily
+cycle was too slow and moved to hourly; decision proxy needed an
+explicit tier line from the principal; and stale/blocked metrics read
+zero not because the operation was healthy but because due dates and
+blockers were unfilled. The starter now reports unmeasured items
+explicitly instead of letting zero imply health. Outcome numbers from
+the pilot are not claimed until they cover a meaningful period.

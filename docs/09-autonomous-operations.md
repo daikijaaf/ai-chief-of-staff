@@ -247,3 +247,14 @@ change a variable or stop. Adapted mechanism: see
 Runnable core: the [starter](../starter/README.md) implements the
 scheduler (`run-due`), watchdog report, directive inbox, audit JSONL
 stream, and poll guard described here.
+
+## Cadence and decision proxy (pilot-tuned)
+
+A daily cycle proved too slow in the first live pilot: decisions and
+chat threads move hourly. The operating cadence is hourly ingestion
+and triage, with reporting only on change. Decision proxy is tiered:
+reversible, low-risk decisions are taken by the agent and journaled
+with reasons; spending, external sending, irreversible decisions, and
+people/contract matters stay with the principal. The tier line is the
+principal's to draw, and drawing it explicitly is what makes proxy
+decisions legitimate rather than presumptuous.

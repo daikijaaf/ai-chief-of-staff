@@ -3,6 +3,20 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.2.0
+
+- First live pilot entered operation; findings folded back into the
+  design: hourly cadence instead of daily, tiered decision proxy
+  (reversible/low-risk decided and journaled; spending, sending,
+  irreversible, people/contract stay with the principal), and an
+  objective supervisor agent on a slower cadence.
+- Solomon's paradox engineered as distance: supervisor evaluates the
+  actor in the third person ("what would I advise him" first); actor
+  states third-person advice before proxy decisions.
+- Starter: stale report now counts unmeasured items (missing
+  due/source timestamp) explicitly, so zero stale no longer implies
+  health when the underlying fields are unfilled.
+
 ## 1.1.0
 
 - Live adapters (stdlib, mock-tested): webhook ingestion with token

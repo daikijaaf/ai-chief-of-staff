@@ -541,10 +541,18 @@ def run_job(register, job, out_dir=None, now=None, inbox_dir=None):
     try:
         if action == "stale-report":
             stale = register.stale_items(now=now)
-            detail = f"{len(stale)} stale items; {len(register.aging_blockers(now))} blocked"
+            unmeasured = register.conn.execute(
+                "SELECT COUNT(*) FROM items WHERE status IN (%s) "
+                "AND (due IS NULL OR source_ts IS NULL)"
+                % ",".join("?" * len(OPEN_STATUSES)), OPEN_STATUSES).fetchone()[0]
+            detail = (f"{len(stale)} stale items; {len(register.aging_blockers(now))} blocked; "
+                      f"{unmeasured} unmeasured (missing due/source_ts)")
             body = "\n".join(f"- [{i['kind']}] {i['title']} (owner {i['owner'] or '?'}, "
                              f"due {i['due'] or '?'}, updated {i['updated_at']})"
-                             for i in stale) or "No stale items."
+                             for i in stale) or "No stale items among measured items."
+            if unmeasured:
+                body += (f"\nUNMEASURED: {unmeasured} open items lack due/source_ts; "
+                         "stale/blocked counts do not cover them.")
         elif action == "decision-queue":
             queue = register.decision_queue(now=now)
             detail = f"{len(queue)} decisions waiting"
