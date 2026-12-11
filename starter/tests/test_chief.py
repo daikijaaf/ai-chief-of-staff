@@ -1,0 +1,335 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from chief import core
+from chief.cli import run_demo
+from chief.core import Register, RuleExtractor, FakeExtractor, Extracted, parse_dt
+
+T0 = parse_dt("2026-01-12")
+T1 = parse_dt("2026-02-01")
+
+
+class ChiefTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db = str(Path(self.tmp.name) / "test.db")
+        self.reg = Register(self.db)
+
+    def tearDown(self):
+        self.reg.close()
+        self.tmp.cleanup()
+
+    # register CRUD
+    def test_add_and_list(self):
+        item_id, merged = self.reg.add_item("action", "Draft plan", owner="OwnerA",
+                                            due="2026-01-20", now=T0)
+        self.assertFalse(merged)
+        items = self.reg.list_items(kind="action")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["id"], item_id)
+
+    def test_unknown_kind_rejected(self):
+        with self.assertRaises(ValueError):
+            self.reg.add_item("nonsense", "X", now=T0)
+
+    def test_update_and_close(self):
+        item_id, _ = self.reg.add_item("action", "Draft plan", now=T0)
+        self.reg.update_item(item_id, status="blocked", blocker="waiting", now=T0)
+        self.assertEqual(self.reg.get(item_id)["status"], "blocked")
+        self.reg.close_item(item_id, now=T1)
+        self.assertEqual(self.reg.get(item_id)["status"], "done")
+        self.assertIsNotNone(self.reg.get(item_id)["closed_at"])
+
+    def test_dedup_merge(self):
+        first, _ = self.reg.add_item("action", "Draft pilot plan", owner="OwnerA",
+                                     due="2026-01-20", source_ref="meeting@1", now=T0)
+        second, merged = self.reg.add_item("action", "Draft pilot plan", owner="OwnerA",
+                                           due="2026-01-20", source_ref="chat@2", now=T0)
+        self.assertTrue(merged)
+        self.assertEqual(first, second)
+        self.assertIn("chat@2", self.reg.get(first)["source_ref"])
+
+    def test_conflict_not_overwritten(self):
+        item_id, _ = self.reg.add_item("action", "Draft plan", owner="OwnerA",
+                                       due="2026-01-20", now=T0)
+        again, merged = self.reg.add_item("action", "Draft plan", owner="OwnerA",
+                                          due="2026-01-25", source_ref="chat@9", now=T0)
+        self.assertEqual(again, item_id)
+        self.assertEqual(self.reg.get(item_id)["due"], "2026-01-20")
+        self.assertEqual(len(self.reg.conflicts()), 1)
+        self.assertEqual(len(self.reg.list_items()), 1)
+
+    def test_stale_and_blockers(self):
+        self.reg.add_item("action", "Old task", now=T0)
+        blocked_id, _ = self.reg.add_item("action", "Blocked task", status="blocked",
+                                          blocker="vendor", now=T0)
+        stale = self.reg.stale_items(threshold_days=7, now=T1)
+        self.assertEqual(len(stale), 2)
+        aging = self.reg.aging_blockers(now=T1)
+        self.assertEqual(aging[0]["id"], blocked_id)
+        self.assertEqual(aging[0]["blocked_days"], 20)
+
+    def test_decision_queue(self):
+        self.reg.add_item("question", "Who approves?", now=T0)
+        self.reg.add_item("action", "Ambiguous task", needs_confirmation=True, now=T0)
+        self.reg.add_item("action", "Clear task", owner="OwnerA",
+                          due="2026-01-20", now=T0)
+        self.assertEqual(len(self.reg.decision_queue(now=T1)), 2)
+
+    # extraction
+    def test_extraction_patterns(self):
+        text = ("Decision: Launch in March\n"
+                "Action: @OwnerA by 2026-01-20: Draft plan\n"
+                "TODO: Update checklist (@OwnerB, due 2026-01-28)\n"
+                "Action: Book venue\n"
+                "Question: Who approves?\n"
+                "Risk: Lead time may slip\n"
+                "Commitment: @OwnerC will send draft by 2026-01-18\n"
+                "Watch: Competitor pricing")
+        items = RuleExtractor().extract(text)
+        kinds = [i.kind for i in items]
+        self.assertEqual(kinds, ["decision", "action", "action", "action",
+                                 "question", "risk", "commitment", "watchlist"])
+        self.assertEqual(items[1].owner, "OwnerA")
+        self.assertEqual(items[1].due, "2026-01-20")
+        self.assertTrue(items[3].needs_confirmation)  # never guessed
+        self.assertIsNone(items[3].owner)
+
+    def test_fake_extractor_interface(self):
+        fake = FakeExtractor([Extracted("action", "Preset", owner="OwnerA",
+                                        due="2026-01-20")])
+        records = [core.Record("src", "2026-01-12", None, "anything")]
+        stats = core.import_records(self.reg, records, extractor=fake, now=T0)
+        self.assertEqual(stats["added"], 1)
+
+    # ingestion exactly-once + watermarks
+    def test_import_exactly_once(self):
+        path = Path(self.tmp.name) / "chat.json"
+        path.write_text(json.dumps({"messages": [
+            {"createdDateTime": "2026-01-15T09:00:00",
+             "from": {"displayName": "OwnerA"},
+             "body": {"content": "Action: @OwnerA by 2026-01-20: Draft plan"}}]}))
+        first = core.import_records(self.reg, core.load_records(path), now=T0)
+        second = core.import_records(self.reg, core.load_records(path), now=T0)
+        self.assertEqual(first["added"], 1)
+        self.assertEqual(second["skipped"], 1)
+        self.assertEqual(second["extracted"], 0)
+        self.assertEqual(self.reg.watermark("chat.json"), "2026-01-15T09:00:00")
+
+    def test_import_text_and_status_update(self):
+        path = Path(self.tmp.name) / "meeting.md"
+        path.write_text("[2026-01-12 10:00] Meeting\n"
+                        "Action: Prepare table (OwnerB, due 2026-01-22)\n"
+                        "[2026-01-15 09:00] Update\n"
+                        "Done: Prepare table\n")
+        stats = core.import_records(self.reg, core.load_records(path), now=T0)
+        self.assertEqual(stats["added"], 1)
+        self.assertEqual(stats["status_updates"], 1)
+        self.assertEqual(self.reg.list_items()[0]["status"], "done")
+
+    def test_generic_json_list(self):
+        path = Path(self.tmp.name) / "records.json"
+        path.write_text(json.dumps([{"timestamp": "2026-01-12", "author": "OwnerA",
+                                     "text": "Decision: Go"}]))
+        records = core.load_records(path)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0].author, "OwnerA")
+
+    # scheduler / watchdog
+    def test_due_jobs_and_run(self):
+        schedule = core.load_schedule()
+        due = core.due_jobs(self.reg, schedule, now=T0)
+        self.assertEqual(len(due), len(schedule["jobs"]))
+        results = core.run_due(self.reg, schedule, now=T0, inbox_dir=str(Path(self.tmp.name) / "inbox"))
+        self.assertTrue(all(r["status"] == "ok" for r in results))
+        self.assertEqual(core.due_jobs(self.reg, schedule, now=T0), [])
+
+    def test_watchdog_reports_never_run(self):
+        report = core.watchdog_report(self.reg, core.load_schedule(), now=T0)
+        self.assertIn("never run", report)
+
+    def test_failed_job_recorded(self):
+        result = core.run_job(self.reg, {"name": "bad", "cadence_hours": 1,
+                                         "action": "nope"}, now=T0)
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("recorded job failures: 1",
+                      core.watchdog_report(self.reg, core.load_schedule(), now=T0))
+
+    # market
+    def test_market_brief_and_staleness(self):
+        core.add_research(self.reg, "Price cut", "So what: respond.\n"
+                          "Decision needed: match or hold?",
+                          observed_at="2026-01-25", expires_at="2026-03-01", now=T0)
+        core.add_research(self.reg, "Old estimate", "",
+                          observed_at="2025-06-01", expires_at="2025-12-31", now=T0)
+        brief = core.market_brief(self.reg, now=T1)
+        self.assertIn("Price cut", brief)
+        self.assertIn("match or hold", brief)
+        self.assertIn("Old estimate expired", brief)
+        self.assertEqual(len(core.stale_research(self.reg, now=T1)), 1)
+
+    def test_screen_score(self):
+        result = core.screen_score({"strategic_fit": 5, "market_access": 4,
+                                    "capability": 4, "economics": 3,
+                                    "risk": 2, "speed": 4})
+        self.assertGreater(result["normalized"], 0.5)
+        with self.assertRaises(ValueError):
+            core.screen_score({"strategic_fit": 9})
+
+    # evolution
+    def test_gap_scoring_and_ranking(self):
+        core.add_gap(self.reg, "Small gap", 2, 2, 1, 4, now=T0)
+        core.add_gap(self.reg, "Big gap", 5, 5, 3, 2, now=T0)
+        ranked = core.ranked_gaps(self.reg)
+        self.assertEqual(ranked[0]["title"], "Big gap")
+        with self.assertRaises(ValueError):
+            core.add_gap(self.reg, "Bad", 9, 1, 1, 1, now=T0)
+
+    def test_evolution_review(self):
+        core.add_gap(self.reg, "Gap", 3, 3, 3, 3, now=T0)
+        core.add_correction(self.reg, "Fix owner naming", now=T0)
+        review = core.evolution_review(self.reg, now=T1)
+        self.assertIn("Open capability gaps: 1", review)
+        self.assertIn("corrections logged: 1", review)
+
+    # metrics / doctor
+    def test_metrics(self):
+        self.reg.add_item("action", "Task", owner="OwnerA", due="2026-01-20", now=T0)
+        result = core.metrics(self.reg, now=T1, expected_titles=["Task", "Missing"])
+        self.assertEqual(result["items_total"], 1)
+        self.assertEqual(result["extraction"]["recall"], 0.5)
+        self.assertIn("ESTIMATE ONLY", result["hours_returned_estimate"]["assumptions"])
+
+    def test_doctor(self):
+        checks = core.doctor(self.db)
+        self.assertTrue(all(passed for _, passed, _ in checks), checks)
+
+    # demo end to end
+    def test_demo(self):
+        result = run_demo(db_path=str(Path(self.tmp.name) / "demo.db"))
+        self.assertTrue(result["synthetic"])
+        self.assertEqual(result["import"]["extracted"], 13)
+        self.assertEqual(result["import"]["merged"], 3)
+        self.assertEqual(result["import"]["status_updates"], 1)
+        self.assertEqual(result["conflicts"], 1)
+        self.assertGreater(result["reimport_skipped"], 0)
+        self.assertEqual(result["metrics"]["extraction"]["recall"], 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class RelatedWorkFoldInsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.reg = Register(str(Path(self.tmp.name) / "t.db"))
+
+    def tearDown(self):
+        self.reg.close()
+        self.tmp.cleanup()
+
+    def test_directive_inbox_exactly_once(self):
+        inbox = Path(self.tmp.name) / "inbox"
+        inbox.mkdir()
+        (inbox / "directive.md").write_text(
+            "Decision: Pilot scope is two regions\n"
+            "Action: @OwnerA by 2026-02-10: Draft pilot charter\n")
+        totals = core.process_inbox(self.reg, inbox, now=T0)
+        self.assertEqual(totals["files"], 1)
+        self.assertEqual(totals["added"], 2)
+        self.assertTrue((inbox / "processed" / "directive.md").exists())
+        again = core.process_inbox(self.reg, inbox, now=T0)
+        self.assertEqual(again["files"], 0)
+
+    def test_anti_polling_guard(self):
+        self.assertTrue(core.poll_guard(self.reg, "task-1", max_checks=2, now=T0))
+        self.assertTrue(core.poll_guard(self.reg, "task-1", max_checks=2, now=T0))
+        self.assertFalse(core.poll_guard(self.reg, "task-1", max_checks=2, now=T0))
+        core.reset_poll(self.reg, "task-1")
+        self.assertTrue(core.poll_guard(self.reg, "task-1", max_checks=2, now=T0))
+
+    def test_cost_ledger_and_budgets(self):
+        core.record_cost(self.reg, "researcher", 1.25, "call", now=T0)
+        core.record_cost(self.reg, "researcher", 0.75, "call", now=T0)
+        core.record_cost(self.reg, "drafter", 3.0, "call", now=T0)
+        report = core.cost_report(self.reg, budgets={
+            "daily_total": 4.0, "per_role": {"drafter": 2.0},
+            "outbound_daily_limit": 20})
+        self.assertEqual(report["total_recorded"], 5.0)
+        self.assertEqual(report["per_role"]["researcher"]["calls"], 2)
+        self.assertEqual(report["over_budget_roles"], ["drafter"])
+        self.assertTrue(report["over_daily_total"])
+
+    def test_decision_journal_why_and_outcome(self):
+        item_id = core.add_decision(self.reg, "Enter via partner",
+                                    why="Channel access beats control here",
+                                    options="subsidiary; acquisition",
+                                    premises="partner covers channel X",
+                                    review_date="2026-04-01", now=T0)
+        item = core.record_decision_outcome(self.reg, item_id,
+                                            "first revenue in 2 quarters", now=T1)
+        meta = json.loads(item["meta"])
+        self.assertEqual(meta["why"], "Channel access beats control here")
+        self.assertEqual(meta["outcome"], "first revenue in 2 quarters")
+
+    def test_audit_jsonl_and_priorities_and_confidence(self):
+        records = [core.Record("chat", "2026-01-12", None,
+                               "Action: @OwnerA by 2026-01-20: Draft plan\n"
+                               "Action: Book venue")]
+        core.import_records(self.reg, records, now=T0)
+        lines = core.audit_jsonl(self.reg).strip().splitlines()
+        self.assertTrue(all(json.loads(line)["action"] for line in lines))
+        queue = core.priorities(self.reg, now=T0)
+        self.assertEqual(queue[0]["title"], "Draft plan")
+        metas = {i["title"]: json.loads(i["meta"]) for i in self.reg.list_items()}
+        self.assertEqual(metas["Draft plan"]["confidence"], "observed")
+        self.assertEqual(metas["Book venue"]["confidence"], "guessing")
+
+    def test_trust_and_financial_tiers(self):
+        self.assertEqual(core.TRUST_TIERS["external"]["access"], "read-only")
+        self.assertEqual(core.TRUST_TIERS["owner"]["actions"], "approve")
+        self.assertIn("hard cap", core.FINANCIAL_TIERS["C"])
+
+
+class AutonomousCompanyTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.reg = Register(str(Path(self.tmp.name) / "t.db"))
+
+    def tearDown(self):
+        self.reg.close()
+        self.tmp.cleanup()
+
+    def test_vision_record(self):
+        core.set_vision(self.reg, "Trusted partner in two regions",
+                        constants="user, revenue, transaction", now=T0)
+        vision = core.get_vision(self.reg)
+        self.assertIn("Trusted partner", vision["statement"])
+        self.assertEqual(vision["constants"], "user, revenue, transaction")
+
+    def test_diagnosis_requires_evidence(self):
+        with self.assertRaises(ValueError):
+            core.add_diagnosis_entry(self.reg, "product", score=3, now=T0)
+        core.add_diagnosis_entry(self.reg, "product", score=3,
+                                 evidence="pilot scope decided", now=T0)
+        core.add_diagnosis_entry(self.reg, "revenue_cash", score=None, now=T0)
+        card = core.diagnosis_scorecard(self.reg)
+        self.assertEqual(card["scored_areas"], 1)
+        self.assertEqual(card["unknown_areas"], 7)
+        self.assertEqual(card["mean_score"], 3.0)
+
+    def test_board_report_honest_unknowns(self):
+        core.set_vision(self.reg, "Vision X", now=T0)
+        self.reg.add_item("risk", "Supplier slip", now=T0)
+        self.reg.add_item("question", "Approve budget?", now=T0)
+        report = core.board_report(self.reg, now=T1)
+        self.assertIn("Vision X", report)
+        self.assertIn("Unknown in the register", report)  # cash never invented
+        self.assertIn("Supplier slip", report)
+        self.assertIn("Approve budget?", report)

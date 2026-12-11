@@ -233,3 +233,17 @@ functions in [10-executive-office-functions.md](10-executive-office-functions.md
 are scopes on this loop, and
 [11-self-evolution.md](11-self-evolution.md) is how new scopes are
 proposed — never self-granted.
+
+## Anti-polling protection
+
+Checking is not progress. A task may be checked at most a configured
+number of times with no change (starter default: 3, `max_checks_per_task`
+in the schedule; enforced by the poll guard). After that the system
+moves on, records that it moved on, and surfaces the item in the next
+digest instead of polling again. The same rule applies to retries:
+change a variable or stop. Adapted mechanism: see
+[../RELATED-WORK.md](../RELATED-WORK.md).
+
+Runnable core: the [starter](../starter/README.md) implements the
+scheduler (`run-due`), watchdog report, directive inbox, audit JSONL
+stream, and poll guard described here.

@@ -1,0 +1,44 @@
+# Changelog
+
+Format: newest first. Each release states what changed, what was
+measured, and what remains design. Version in [VERSION](VERSION).
+
+## 1.1.0
+
+- Live adapters (stdlib, mock-tested): webhook ingestion with token
+  auth, file watcher with anti-polling backoff, read-only Microsoft
+  Graph (Teams) fetch interface with least-privilege scope guidance,
+  LLM extractor with strict-JSON validation and counted rule fallback.
+- Deployment units: systemd service+timer, launchd, cron, Docker.
+- Measured: extraction evaluation on 185 labeled synthetic lines
+  (precision 1.000, recall 0.906); four-week pilot SIMULATION through
+  real paths (labeled simulation, not a pilot); 10,000-record import
+  in about 5.4 s on the build machine after batch-commit optimization.
+- Repaired the two CI-excluded example suites from a clean copy
+  (trimmed fixtures; generated-artifact bootstrap); CI now runs the
+  starter plus five example suites. Starter tests: 36.
+- Related work expanded to the wider autonomous-company landscape
+  (agent platforms, autonomous-company kits, software-company
+  simulators) with positioning and mechanisms taken/rejected.
+- Architecture diagram; honest score 92/100 (see SCORECARD.md).
+  Remaining gaps: no real pilot, no live tenant/model exercised,
+  autonomous company still design plus diagnosis/reporting core.
+
+## 1.0.0
+
+- Complete package: 13 design chapters (architecture, memory, rules,
+  operations, document standards, evaluation, PMO, market research and
+  strategy, autonomous operations, executive office, self-evolution,
+  evidence and limits), templates, skills, seven measured examples.
+- Runnable starter core (standard library only): SQLite register,
+  exactly-once file ingestion, rule extraction with confidence tags,
+  dedup/conflicts, directive inbox, scheduler + watchdog, market brief,
+  gap log, cost ledger, metrics, doctor, synthetic demo.
+  31 starter tests passing; demo measures 13 extracted / 3 merged /
+  1 conflict / 1 needs-confirmation on synthetic data.
+- Mechanisms adapted from public AI-CEO topic projects, credited in
+  [RELATED-WORK.md](RELATED-WORK.md); autonomous outreach/deployment
+  without approval explicitly rejected.
+- Entry: [START-HERE.md](START-HERE.md) three reading paths;
+  [SCORECARD.md](SCORECARD.md) honest self-assessment.
+- CI runs starter and standard-library example test suites.

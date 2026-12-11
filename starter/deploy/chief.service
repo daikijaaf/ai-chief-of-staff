@@ -1,0 +1,14 @@
+[Unit]
+Description=AI chief of staff webhook ingestion
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/chief/starter
+Environment=CHIEF_WEBHOOK_TOKEN=change-me
+ExecStart=/usr/bin/python3 -m chief --db /opt/chief/chief.db serve --host 127.0.0.1 --port 8791
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

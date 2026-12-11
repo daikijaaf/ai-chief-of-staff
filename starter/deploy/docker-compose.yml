@@ -1,0 +1,14 @@
+services:
+  chief:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      CHIEF_WEBHOOK_TOKEN: ${CHIEF_WEBHOOK_TOKEN:?set CHIEF_WEBHOOK_TOKEN}
+    ports:
+      - "127.0.0.1:8791:8791"
+    volumes:
+      - chief-data:/data
+    restart: unless-stopped
+volumes:
+  chief-data:

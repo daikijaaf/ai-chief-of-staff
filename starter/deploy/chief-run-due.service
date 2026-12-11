@@ -1,0 +1,7 @@
+[Unit]
+Description=AI chief of staff due jobs (triage, stale, watchdog)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/chief/starter
+ExecStart=/usr/bin/python3 -m chief --db /opt/chief/chief.db run-due --out /opt/chief/out

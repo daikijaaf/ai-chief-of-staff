@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" font-family="sans-serif" font-size="14">
+  <rect width="920" height="430" fill="#ffffff"/>
+  <text x="30" y="36" font-size="19" font-weight="bold" fill="#111">AI chief of staff — architecture</text>
+  <text x="30" y="58" fill="#555">Owner conveys vision and keeps decisions. The system runs everything else, inside standing stops.</text>
+  <g fill="#f4f6f8" stroke="#8a97a5">
+    <rect x="30" y="90" width="180" height="86" rx="6"/>
+    <rect x="260" y="90" width="180" height="86" rx="6"/>
+    <rect x="490" y="90" width="180" height="86" rx="6"/>
+    <rect x="720" y="90" width="170" height="86" rx="6"/>
+    <rect x="260" y="230" width="180" height="86" rx="6"/>
+    <rect x="490" y="230" width="180" height="86" rx="6"/>
+    <rect x="720" y="230" width="170" height="86" rx="6"/>
+    <rect x="30" y="230" width="180" height="86" rx="6"/>
+  </g>
+  <g fill="#111">
+    <text x="46" y="118" font-weight="bold">Inputs (always on)</text>
+    <text x="46" y="140">business chat · meetings</text>
+    <text x="46" y="160">market signals · inbox</text>
+    <text x="276" y="118" font-weight="bold">Ingestion</text>
+    <text x="276" y="140">webhook · watcher · files</text>
+    <text x="276" y="160">Graph adapter · exactly-once</text>
+    <text x="506" y="118" font-weight="bold">Register</text>
+    <text x="506" y="140">actions · decisions · risks</text>
+    <text x="506" y="160">commitments · audit log</text>
+    <text x="736" y="118" font-weight="bold">Owner surface</text>
+    <text x="736" y="140">decision queue · briefs</text>
+    <text x="736" y="160">board report · priorities</text>
+    <text x="46" y="258" font-weight="bold">Rules &amp; memory</text>
+    <text x="46" y="280">constants · charter</text>
+    <text x="46" y="300">standing stops · tiers</text>
+    <text x="276" y="258" font-weight="bold">Specialists</text>
+    <text x="276" y="280">PMO · market research</text>
+    <text x="276" y="300">strategy · office functions</text>
+    <text x="506" y="258" font-weight="bold">Scheduler</text>
+    <text x="506" y="280">cadences · watchdog</text>
+    <text x="506" y="300">anti-polling · cost ledger</text>
+    <text x="736" y="258" font-weight="bold">Self-evolution</text>
+    <text x="736" y="280">gap log · corrections</text>
+    <text x="736" y="300">missing-function review</text>
+  </g>
+  <g stroke="#445" stroke-width="1.6" fill="none">
+    <path d="M210 133 H252"/><path d="M440 133 H482"/><path d="M670 133 H712"/>
+    <path d="M580 176 V222"/><path d="M350 176 V222"/>
+    <path d="M440 273 H482"/><path d="M670 273 H712"/>
+    <path d="M120 230 V184"/>
+    <path d="M805 230 V184"/>
+  </g>
+  <g fill="#445">
+    <path d="M252 133 l-9 -4 v8 z"/><path d="M482 133 l-9 -4 v8 z"/><path d="M712 133 l-9 -4 v8 z"/>
+    <path d="M580 222 l-4 -9 h8 z"/><path d="M350 222 l-4 -9 h8 z"/>
+    <path d="M482 273 l-9 -4 v8 z"/><path d="M712 273 l-9 -4 v8 z"/>
+    <path d="M120 184 l-4 9 h8 z"/><path d="M805 184 l-4 9 h8 z"/>
+  </g>
+  <text x="30" y="356" fill="#555">Extraction: rules by default (precision 1.000, recall 0.906 on the synthetic labeled set); LLM adapter optional, schema-validated, falls back to rules.</text>
+  <text x="30" y="380" fill="#555">Nothing substantive is sent, spent, or decided without the owner. Autonomous company = design + diagnosis/reporting core, not a piloted self-running firm.</text>
+  <text x="30" y="404" fill="#555">Starter: Python standard library only, one SQLite register. Deploy: systemd / launchd / cron / Docker (starter/deploy/).</text>
+</svg>

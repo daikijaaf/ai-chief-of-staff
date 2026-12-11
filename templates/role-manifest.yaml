@@ -1,0 +1,23 @@
+# Role manifest — one specialist role, machine-readable.
+# Pairs with role-charter.md (the human-readable charter).
+# Adapted mechanism: see RELATED-WORK.md.
+role: [researcher]
+mission: [One line: what this role exists to produce]
+model: [model identifier, or "harness default"]
+tools:
+  - [web search]
+  - [register read]
+capabilities:
+  - [market monitoring]
+  - [source verification]
+concurrency: 2            # max parallel tasks for this role
+autonomy_stage: shadow    # shadow | supervised | autonomous
+budget:
+  daily_cap: [amount]     # hard cap; cost recorded per call in the ledger
+  per_call_cap: [amount]
+outbound:
+  daily_message_limit: 0  # 0 = this role never sends
+trust_tier: known         # external | known | owner
+evaluation:
+  outcome_unit: [verified research brief]
+  review_cadence: weekly

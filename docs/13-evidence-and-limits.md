@@ -1,0 +1,103 @@
+# 13 — Evidence and limits
+
+What is measured, what is design, and what is unmeasured. This chapter
+exists so nobody — including the system itself — quotes a design claim
+as a result.
+
+## Measured
+
+### Example projects (synthetic or public data, results stated plainly)
+
+| Project | Measured headline |
+| --- | --- |
+| rag-eval-lab | Recall@5 saturated at 1.000 for all six methods; correct refusals only 4–6 of 11 unanswerable questions; semantic search last (outcome 0.712) |
+| multi-agent-langgraph-lab | Real-model run: 2 of 6 tasks passed gold verification, zero unsupported claims, about $0.01 per verified outcome |
+| browser-agent-lab | 2 of 2 registered goals, 3.0 steps per outcome, 34 tests |
+| autonomous-baseline-agent | 73 items, 126 connections, 26 models, 0 verified surviving |
+| user-spend-model-lab | 1,376 leaves, 39 attribute groups at 100% coverage, 9,894/9,894 recomputation checks; leaf amounts are stacked assumptions |
+| trading-research-agents-lab | Committee +13.19% vs buy-and-hold +30.21%; best strategy not significant after correction (deflated Sharpe 0.917); IC negative for both scorers |
+| agent-ready-jp-lab | 17 checks/100 points; measured sites 56–89; URL diagnosis succeeded on 1 of 4 major sites (CORS) |
+
+Details and caveats live in each example's README under
+[../examples/](../examples/). Test suites verified locally and wired
+into CI: starter 36, agent-ready-jp-lab 72, rag-eval-lab 34,
+trading-research-agents-lab 93 (standard library only), plus
+autonomous-baseline-agent 22 and user-spend-model-lab 24 (openpyxl
+only; the spend-model tests build their generated taxonomy/model on a
+clean copy via `tests/bootstrap.py`, and the baseline lab ships
+trimmed fixtures so snapshot idempotency holds). browser-agent-lab
+and multi-agent-langgraph-lab need third-party packages (Playwright,
+LangGraph) and stay out of CI, stated here rather than hidden.
+
+### Starter demo (synthetic, reproducible in one command)
+
+`cd starter && python3 -m chief demo` on invented data measures:
+13 items extracted from a meeting transcript plus a chat export,
+9 added, 3 merged by deduplication, 1 status update applied,
+1 due-date conflict surfaced (not overwritten), 1 item flagged
+needs-confirmation, re-import skipped as exactly-once, extraction
+recall 9/9 against the labeled demo set, market brief and evolution
+review generated, stale and decision-queue counts reported. These
+numbers prove the mechanics run; synthetic data does not prove field
+precision on real chat.
+
+### Extraction evaluation and pilot simulation (synthetic, labeled)
+
+`starter/eval/extraction_eval.py`: 185 labeled synthetic lines
+(marked, ambiguous, negative, Japanese, and hard unmarked phrasings).
+Rule extractor: precision 1.000, recall 0.906 overall; owner accuracy
+60/60 and due accuracy 60/60 where stated. The misses are exactly
+the unmarked/Japanese-marker hard cases; the design point is never
+invent, miss visibly. This measures the rule set against labeled
+lines, not real chat.
+
+`starter/eval/pilot_simulation.py`: a four-week SIMULATION (invented
+company and chat, deterministic generator) through the real import,
+scheduler, metrics, and board-report paths: 28 records, 77 items
+added, 28 exactly-once skips on re-import, 5 status updates, weekly
+stale/decision-queue counts reported. A simulation is not a pilot and
+proves composition of mechanics only. Import timing on the build
+machine: 10,000 records in about 5.4 seconds (single run, indicative).
+
+Adapters (webhook, watcher, Graph interface, LLM extractor) are
+tested with mock transports and a localhost server; no live tenant,
+mailbox, or model endpoint has been exercised from this repository.
+
+## Design only (not yet proof)
+
+- PMO at scale: the register, extraction, dedup, stale and conflict
+  mechanics run in the starter; running them against a real
+  organization's full chat volume, with follow-up sending under
+  approval, is design ([07](07-project-management-pmo.md)).
+- Always-on market monitoring and the newcomer entry pack: the brief
+  generator and staleness flags run; continuous monitoring quality is
+  design ([08](08-market-research-and-strategy.md)).
+- Self-evolution: gap scoring, correction log, and review generation
+  run; whether the loop actually improves an operation over quarters
+  is design ([11](11-self-evolution.md)).
+- 24-hour autonomy: scheduler, watchdog, audit, and anti-polling run;
+  unattended operation inside granted scopes depends on the adopter's
+  harness, sessions, and approvals ([09](09-autonomous-operations.md)).
+
+## Unmeasured
+
+- Core-operation outcomes: hours returned to the principal, decisions
+  prepared vs taken, failure and correction rates in a live operation.
+  No such numbers are claimed anywhere in this package. The starter's
+  `metrics` command is the instrument: run it weekly, keep the audit
+  log, and produce your own numbers. Its hours-returned figure is a
+  labeled estimate with stated assumptions, never a measurement.
+- Live-adapter behavior against a real tenant or model endpoint,
+  and LLM extraction precision against the rule baseline on real
+  records. Interfaces and mock tests exist; field numbers do not.
+- Adopter ramp time. "About a week of part-time attention" is a design
+  target from [../SETUP.md](../SETUP.md), not a measured result; the
+  first pilot's feedback loop ([../ROADMAP.md](../ROADMAP.md)) is how
+  it gets measured.
+
+## The rule
+
+A number in this repository is either measured (with its data and
+caveats attached), an estimate (labeled, assumptions stated), or absent.
+If you find one that is none of those, it is a bug; see
+[../CONTRIBUTING.md](../CONTRIBUTING.md).

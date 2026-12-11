@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bootstrap  # noqa: F401,E402  (builds generated artifacts if absent)
 
 from openpyxl import load_workbook  # noqa: E402
 

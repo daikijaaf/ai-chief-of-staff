@@ -1,0 +1,77 @@
+{
+  "simulation": {
+    "label": "SIMULATION (synthetic company, not a real pilot)",
+    "days": 28,
+    "import_totals": {
+      "records": 28,
+      "added": 77,
+      "merged": 0,
+      "skipped": 28,
+      "status_updates": 5,
+      "needs_confirmation": 0
+    },
+    "weekly": [
+      {
+        "week": 1,
+        "open_items": 19,
+        "stale_7d": 0,
+        "decision_queue": 2
+      },
+      {
+        "week": 2,
+        "open_items": 37,
+        "stale_7d": 15,
+        "decision_queue": 4
+      },
+      {
+        "week": 3,
+        "open_items": 54,
+        "stale_7d": 34,
+        "decision_queue": 6
+      },
+      {
+        "week": 4,
+        "open_items": 72,
+        "stale_7d": 51,
+        "decision_queue": 7
+      }
+    ],
+    "metrics_at_day_28": {
+      "items_total": 77,
+      "by_status": {
+        "done": 5,
+        "open": 72
+      },
+      "by_kind": {
+        "action": 28,
+        "decision": 28,
+        "risk": 10,
+        "question": 7,
+        "watchlist": 4
+      },
+      "stale_7d": 53,
+      "blocked": 0,
+      "decision_queue": 7,
+      "decision_queue_avg_age_days": 16.0,
+      "conflicts_open": 0,
+      "needs_confirmation": 0,
+      "research_entries": 0,
+      "research_stale": 0,
+      "corrections_logged": 0,
+      "audit_entries": 167,
+      "hours_returned_estimate": {
+        "hours": 2.8,
+        "assumptions": "ESTIMATE ONLY: assumes 6 minutes of manual tracking/follow-up avoided per tracked action/commitment; validate against your own time log before quoting"
+      }
+    },
+    "board_report_generated": true,
+    "evolution_review_generated": true
+  },
+  "perf": {
+    "records": 10000,
+    "added": 10000,
+    "seconds": 5.38,
+    "records_per_second": 1860,
+    "caveat": "single run on the build machine; indicative only"
+  }
+}

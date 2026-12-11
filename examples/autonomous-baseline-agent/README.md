@@ -354,4 +354,4 @@ MIT. See `LICENSE`.
 
 ---
 
-Large generated artifacts omitted from this copy; regenerate with the project's run command (`python -m baseline_agent run --mode snapshot --deadline <unix-time>`); three oversized snapshot fixtures were also omitted, so snapshot runs cannot use those sources until they are re-fetched.
+Large generated artifacts omitted from this copy; regenerate with the project's run command (`python -m baseline_agent run --mode snapshot --deadline <unix-time>`); three oversized snapshot fixtures are included in trimmed form (first 25 items, long text truncated) so snapshot runs and idempotency tests work from a clean copy.

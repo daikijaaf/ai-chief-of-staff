@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>The Berkeley Artificial Intelligence Research Blog</title>
+    <description>The BAIR Blog</description>
+    <link>https://bair.berkeley.edu/blog/</link>
+    <ns0:link href="https://bair.berkeley.edu/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <language>en-us</language>
+    <lastBuildDate>Fri, 04 Dec 2026 23:28:10 -0800</lastBuildDate>
+    
+     
+      <item>
+        <title>Fantastic ML Discoveries and Where to Find Them</title>
+        <description>&lt;meta name="twitter:title" content="Fantastic ML Discoveries and Where to Find Them" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/fantasticml/social-card.jpg" /&gt;
+
+&lt;p&gt;Large language models now make superhuman</description>
+        <pubDate>Sat, 05 Dec 2026 01:00:00 -0800</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/12/05/fantasticml/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/12/05/fantasticml/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>BAIR at NeurIPS 2026</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="BAIR at NeurIPS 2026" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;!-- PRODUCTION: &lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/bair-at-neurips-2026/cover.jpg"&gt; --&gt;
+&lt;meta name="twitter:image" conten</description>
+        <pubDate>Fri, 04 Dec 2026 01:00:00 -0800</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>Delete the Paper, Beat the Authors: Introducing FrontierCS 2</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="Delete the Paper, Beat the Authors: Introducing FrontierCS 2" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/fcs2/fcs2-social.png" /&gt;
+
+&lt;meta name="keywords"</description>
+        <pubDate>Thu, 03 Dec 2026 01:00:00 -0800</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/12/03/fcs2/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/12/03/fcs2/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human Preference</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human Preference" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/peel/card.jpg" /&gt;
+
+&lt;meta </description>
+        <pubDate>Wed, 02 Dec 2026 01:00:00 -0800</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/12/02/peel/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/12/02/peel/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>BAIR at CoRL 2026</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="BAIR at CoRL 2026" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;!-- PRODUCTION: &lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/bair-at-corl-2026/cover.jpg"&gt; --&gt;
+&lt;meta name="twitter:image" content="htt</description>
+        <pubDate>Mon, 09 Nov 2026 01:00:00 -0800</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/11/09/bair-at-corl-2026/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/11/09/bair-at-corl-2026/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>From CUDA to MLX: How K-Search Brings Decades of Kernel Expertise to Apple Silicon</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="From CUDA to MLX: How K-Search Brings Decades of Kernel Expertise to Apple Silicon" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/cuda-to-mlx-k-search/cove</description>
+        <pubDate>Wed, 29 Jul 2026 02:00:00 -0700</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>Teaching LLMs to Update Beliefs for Efficient Long-Horizon Interaction</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="Teaching LLMs to Update Beliefs for Efficient Long-Horizon Interaction" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;!-- PRODUCTION: &lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/abbel/cover.png"&gt; --</description>
+        <pubDate>Sun, 26 Jul 2026 02:00:00 -0700</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/07/26/abbel/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/07/26/abbel/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>Intelligence is Free, Now What?  Data Systems for, of, and by Agents</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="Intelligence is Free, Now What? Data Systems for, of, and by Agents" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/intelligence-is-free-now-what/image6.png</description>
+        <pubDate>Tue, 07 Jul 2026 02:00:00 -0700</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/07/07/intelligence-is-free-now-what/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/07/07/intelligence-is-free-now-what/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>2026 BAIR Graduate Showcase</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="2026 BAIR Graduate Showcase" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;meta name="keywords" content="graduates, celebration, showcase" /&gt;
+
+&lt;meta name="description" content="The BAIR Blog" /&gt;
+
+&lt;meta name="author" content="Ber</description>
+        <pubDate>Wed, 01 Jul 2026 02:00:00 -0700</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/07/01/grads-2026/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/07/01/grads-2026/</guid>
+      </item>
+     
+    
+     
+      <item>
+        <title>Adaptive Parallel Reasoning: The Next Paradigm in Efficient Inference Scaling</title>
+        <description>&lt;!-- twitter --&gt;
+&lt;meta name="twitter:title" content="Adaptive Parallel Reasoning: The Next Paradigm in Efficient Inference Scaling" /&gt;
+
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+
+&lt;meta name="twitter:image" content="https://bair.berkeley.edu/static/blog/adaptive-parallel-reasoning/co</description>
+        <pubDate>Fri, 08 May 2026 02:00:00 -0700</pubDate>
+        <link>https://bair.berkeley.edu/blog/2026/05/08/adaptive-parallel-reasoning/</link>
+        <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/05/08/adaptive-parallel-reasoning/</guid>
+      </item>
+     
+    
+  </channel>
+</rss>

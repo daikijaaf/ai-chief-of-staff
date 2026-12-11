@@ -189,3 +189,17 @@ decoration; the load-shedding arithmetic in
 - **Evolution can drift toward the measurable.** Hours and rates
   are tracked because they are countable; relationship quality and
   judgment are not, and the metrics must not crowd them out.
+
+## Nightly one-bottleneck improvement
+
+Each night the system names the single largest bottleneck it observed
+that day — a manual step repeated, a queue aging, a correction needed
+twice — logs it as a capability gap with evidence, and prepares the
+smallest fix for the weekly review. One per night, every night; the
+backlog stays honest because it grows from observed friction, not
+brainstorming. Adapted mechanism: see
+[../RELATED-WORK.md](../RELATED-WORK.md).
+
+Runnable core: the [starter](../starter/README.md) implements the gap
+log with leverage/frequency/risk/effort scoring, the correction log,
+and the evolution-review generator described here.

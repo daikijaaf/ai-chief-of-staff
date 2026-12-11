@@ -1,0 +1,52 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  starter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Starter tests (stdlib only)
+        working-directory: starter
+        run: python3 -m unittest discover -s tests -v
+      - name: Starter demo smoke
+        working-directory: starter
+        run: python3 -m chief demo > /dev/null && python3 -m chief --db /tmp/ci.db doctor
+      - name: Extraction evaluation smoke
+        working-directory: starter
+        run: python3 eval/extraction_eval.py > /dev/null
+  examples-stdlib:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        lab: [agent-ready-jp-lab, rag-eval-lab, trading-research-agents-lab]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Example tests (stdlib only, verified locally)
+        working-directory: examples/${{ matrix.lab }}
+        run: python3 -m unittest discover -s tests
+  examples-openpyxl:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        lab: [autonomous-baseline-agent, user-spend-model-lab]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install openpyxl (only dependency of these two labs)
+        run: pip install openpyxl
+      - name: Example tests (verified locally from a clean copy)
+        working-directory: examples/${{ matrix.lab }}
+        run: python3 -m unittest discover -s tests
+  # Excluded from CI, with reasons:
+  # - multi-agent-langgraph-lab: needs LangGraph + checkpoint packages.
+  # - browser-agent-lab: needs Playwright + a Chromium download.
+  # Both run locally per their READMEs; CI exclusion is stated in
+  # docs/13-evidence-and-limits.md, not hidden.

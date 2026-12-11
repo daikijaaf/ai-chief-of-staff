@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" version="2.0">
+ <channel>
+  <ns0:link href="https://huggingface.co/blog/feed.xml" rel="self" type="application/rss+xml" />
+  <title>Hugging Face - Blog</title>
+  <link>https://huggingface.co/blog</link>
+  <description>The Hugging Face blog</description>
+  <language>en-US</language>
+  <item>
+   <title>Ash: a leading Physical AI model built for the edge</title>
+   <pubDate>Fri, 04 Dec 2026 15:30:06 GMT</pubDate>
+   <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</guid>
+  </item>
+  <item>
+   <title>Welcome Qwen 4: Cutting-edge intelligence on-device</title>
+   <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/qwen4</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/qwen4</guid>
+  </item>
+  <item>
+   <title>Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</title>
+   <pubDate>Thu, 03 Dec 2026 15:55:32 GMT</pubDate>
+   <link>https://huggingface.co/blog/allenai/molmo3</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/allenai/molmo3</guid>
+  </item>
+  <item>
+   <title>VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</title>
+   <pubDate>Thu, 03 Dec 2026 05:01:31 GMT</pubDate>
+   <link>https://huggingface.co/blog/qvac/visionpsy2-blog</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/qvac/visionpsy2-blog</guid>
+  </item>
+  <item>
+   <title>EVA-Bench Goes Multilingual: What English Scores Don't Tell You</title>
+   <pubDate>Wed, 02 Dec 2026 15:06:47 GMT</pubDate>
+   <link>https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</guid>
+  </item>
+  <item>
+   <title>Voice Code Bench joins the Open ASR Leaderboard</title>
+   <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/voice-code-bench</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/voice-code-bench</guid>
+  </item>
+  <item>
+   <title>Harness Engineering Through Configuration: What VAKRA Taught CUGA</title>
+   <pubDate>Tue, 01 Dec 2026 15:50:26 GMT</pubDate>
+   <link>https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</guid>
+  </item>
+  <item>
+   <title>State of Open Source on Hugging Face: Fall 2026</title>
+   <pubDate>Mon, 30 Nov 2026 22:15:02 GMT</pubDate>
+   <link>https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</guid>
+  </item>
+  <item>
+   <title>Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</title>
+   <pubDate>Mon, 30 Nov 2026 15:10:01 GMT</pubDate>
+   <link>https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</guid>
+  </item>
+  <item>
+   <title>AutoFA: Towards Targeted AI Improvement</title>
+   <pubDate>Mon, 30 Nov 2026 13:56:10 GMT</pubDate>
+   <link>https://huggingface.co/blog/nvidia/autofa</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/nvidia/autofa</guid>
+  </item>
+  <item>
+   <title>Edge AI in wonderland</title>
+   <pubDate>Mon, 30 Nov 2026 11:16:32 GMT</pubDate>
+   <link>https://huggingface.co/blog/Arm/edge-ai-in-wonderland</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/Arm/edge-ai-in-wonderland</guid>
+  </item>
+  <item>
+   <title>Evaluating agents entirely on the Hub</title>
+   <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/agent-evals-on-the-hub</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/agent-evals-on-the-hub</guid>
+  </item>
+  <item>
+   <title>Taking Trainium3 to the Track: Generating Videos with LTX-2.5</title>
+   <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/video-trainium3</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/video-trainium3</guid>
+  </item>
+  <item>
+   <title>Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon</title>
+   <pubDate>Thu, 26 Nov 2026 11:37:17 GMT</pubDate>
+   <link>https://huggingface.co/blog/ggml-org/llamacpp-amd-bench</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/ggml-org/llamacpp-amd-bench</guid>
+  </item>
+  <item>
+   <title>Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems</title>
+   <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/training-swarms</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/training-swarms</guid>
+  </item>
+  <item>
+   <title>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000</title>
+   <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/inkling-2-mini-inference-hillclimb</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/inkling-2-mini-inference-hillclimb</guid>
+  </item>
+  <item>
+   <title>How to build and maintain an agentic evaluation</title>
+   <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/agentic-evals</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/agentic-evals</guid>
+  </item>
+  <item>
+   <title>Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup</title>
+   <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/inkling2mini</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/inkling2mini</guid>
+  </item>
+  <item>
+   <title>Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</title>
+   <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/harness-adapters-at-scale</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/harness-adapters-at-scale</guid>
+  </item>
+  <item>
+   <title>DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency</title>
+   <pubDate>Wed, 18 Nov 2026 19:54:56 GMT</pubDate>
+   <link>https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin</guid>
+  </item>
+  <item>
+   <title>Why your fine-tuning job takes longer than the FLOPs say</title>
+   <pubDate>Wed, 18 Nov 2026 18:53:43 GMT</pubDate>
+   <link>https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time</guid>
+  </item>
+  <item>
+   <title>180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers</title>
+   <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/moe-expert-streaming</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/moe-expert-streaming</guid>
+  </item>
+  <item>
+   <title>Rumble-2-Flash: an open 0.5B speech model for 40+ languages</title>
+   <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/rumble-2-flash</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/rumble-2-flash</guid>
+  </item>
+  <item>
+   <title>Hugging Face and OpenRouter join forces to make open-weight models easy to run</title>
+   <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+   <link>https://huggingface.co/blog/openrouter</link>
+   <guid isPermaLink="true">https://huggingface.co/blog/openrouter</guid>
+  </item>
+  <item>
+   <title>LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B</title>
+   <pubDate>Thu, 12 Nov 2026 19:07:35 GMT</pubDate>
+   <link>https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite</link>
+   <guid isPermaLink="false">https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite</guid>
+  </item>
+  </channel>
+</rss>

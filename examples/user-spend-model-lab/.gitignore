@@ -1,0 +1,7 @@
+# Generated deterministically by build_taxonomy.py / spend_lab.model;
+# tests/bootstrap.py rebuilds them on a clean checkout.
+data/hierarchy.json
+output/
+site/explorer.html
+__pycache__/
+*.pyc

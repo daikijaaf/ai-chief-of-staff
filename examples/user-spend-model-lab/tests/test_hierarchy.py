@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bootstrap  # noqa: F401,E402  (builds generated artifacts if absent)
 
 ROOT = Path(__file__).resolve().parent.parent
 HIERARCHY = json.loads((ROOT / "data" / "hierarchy.json").read_text(encoding="utf-8"))

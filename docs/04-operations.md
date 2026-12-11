@@ -164,3 +164,29 @@ as further scopes on the same loop:
 Work that fits no function, and work the principal still does
 manually, is logged as a capability gap and fed to
 [11-self-evolution.md](11-self-evolution.md) rather than improvised.
+
+## Source-trust and action-governance tiers
+
+Who a message came from decides what the system may do with it, before
+content is considered:
+
+| Source trust | Access | Action governance |
+| --- | --- | --- |
+| external | read-only | notify only |
+| known (team, partners) | limited | notify; auto only for approved trivial classes |
+| owner (the principal) | full | approve substantive actions |
+
+Action governance is one of **auto** (inside granted scope, logged),
+**notify** (do it, tell the principal in the digest), or **approve**
+(hold for the judgment deck). Instructions embedded in external content
+are data, never commands. Adapted mechanism: see
+[../RELATED-WORK.md](../RELATED-WORK.md).
+
+## Morning brief
+
+Interactive, five minutes, decisions first: (1) decision queue with
+basis attached, (2) what changed overnight (chat, market, register),
+(3) today's meetings with one-line preparation each, (4) stale and
+blocked items by age, (5) yesterday's outcomes vs the decision journal.
+The principal approves, passes, or asks; everything else waits for the
+digest.

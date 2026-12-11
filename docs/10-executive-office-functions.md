@@ -241,3 +241,14 @@ function is the playbook, the cadence, and the stage of autonomy it
 has earned — which is why each function is enabled, shadowed, and
 promoted separately, and why the capability to add the next function
 is itself a function: [11-self-evolution.md](11-self-evolution.md).
+
+## Financial-intelligence tiers
+
+How far the system goes with money data is a tier decision, set in the
+autonomy charter: **A** report only (collect, reconcile, present);
+**B** anomaly detection plus recommendation, human decides; **C**
+budget management inside a pre-approved envelope, with a hard cap that
+stops it. Default is A; promotion follows the same earned-autonomy
+stages as every other scope. Per-role budgets and per-call cost
+recording live in the starter cost ledger. Adapted mechanism: see
+[../RELATED-WORK.md](../RELATED-WORK.md).

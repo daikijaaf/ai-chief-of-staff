@@ -1,0 +1,64 @@
+{
+  "dataset": "synthetic template-labeled lines (not real chat)",
+  "lines": 185,
+  "per_kind": {
+    "action": {
+      "tp": 60,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.938,
+      "f1": 0.968
+    },
+    "decision": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.87,
+      "f1": 0.93
+    },
+    "question": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.833,
+      "f1": 0.909
+    },
+    "risk": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.882,
+      "f1": 0.938
+    },
+    "commitment": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.938,
+      "f1": 0.968
+    },
+    "watchlist": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.909,
+      "f1": 0.952
+    }
+  },
+  "overall": {
+    "tp": 135,
+    "fp": 0,
+    "fn": 14,
+    "precision": 1.0,
+    "recall": 0.906
+  },
+  "owner_accuracy": "60/60",
+  "due_accuracy": "60/60",
+  "note": "Unmarked Japanese lines are true negatives; Japanese marker lines in the hard set count as misses, because the English rule set does not cover them. An adopter working in Japanese must extend the patterns and re-measure. Precision 1.000 with recall 0.906 is the design point: never invent, miss visibly, and let the LLM extractor or marker discipline close the gap."
+}

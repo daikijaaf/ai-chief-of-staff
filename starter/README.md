@@ -1,0 +1,143 @@
+# Starter — the runnable minimal core
+
+The design chapters describe the operating system. This directory is the
+smallest working piece of it: a local register, file ingestion with
+exactly-once watermarks, rule-based extraction, deduplication, a cadence
+scheduler with a watchdog, a market-brief generator, a self-evolution gap
+log, and a metrics scorecard. Python standard library only. The core
+makes no network calls and holds no keys; optional adapters
+(`chief/adapters/`) add webhook ingestion, a file watcher, a read-only
+Microsoft Graph (Teams) fetch interface, and an LLM extractor, all
+configured by environment variables and tested with mock transports.
+
+## 10-minute quickstart
+
+```bash
+cd starter
+python3 -m chief demo          # synthetic end-to-end run, measured counts
+python3 -m chief doctor        # environment check with plain-language fixes
+python3 -m chief --db chief.db init
+python3 -m chief --db chief.db import demo/meeting.md
+python3 -m chief --db chief.db import demo/chat.json
+python3 -m chief --db chief.db priorities
+python3 -m chief --db chief.db decisions
+python3 -m chief --db chief.db metrics
+```
+
+Import your first real file the same way: a meeting transcript or chat
+export as `.txt`/`.md` (timestamped lines), a generic JSON list
+(`[{timestamp, author, text}]`), or a Teams-export-like JSON shape
+(`{messages:[{createdDateTime, from:{displayName}, body:{content}}]}`).
+Marked lines are extracted: `Decision:`, `Action: @Owner by YYYY-MM-DD:`,
+`TODO: ... (@Owner, due YYYY-MM-DD)`, `Question:`, `Risk:`,
+`Commitment: @Owner will ... by YYYY-MM-DD`, `Watch:`, `Done:`,
+`Reopen:`. Anything without an owner or date is flagged
+needs-confirmation and tagged `confidence: guessing`; explicitly marked
+items are tagged `confidence: observed`. The system never guesses an
+owner or a date.
+
+Drop directive files into `inbox/`; the next `run-due` imports them and
+moves them to `inbox/processed/`.
+
+Schedule the loop with your OS scheduler (cron, Task Scheduler, launchd):
+
+```bash
+python3 -m chief --db chief.db run-due --schedule config/schedule.json --out out/
+python3 -m chief --db chief.db status   # watchdog: last runs, failures, overdue
+python3 -m chief --db chief.db audit    # audit log as JSONL event stream
+```
+
+## Architecture in one diagram
+
+```text
+chat/meeting files ─┐
+directive inbox ────┤  import (exactly-once, watermarks)
+research notes ─────┘        │
+                             v
+                    extraction (rules; LLM adapter
+                    plugs in behind Extractor)
+                             │
+                             v
+              SQLite register ── dedup / conflicts / stale
+              (actions, decisions, questions, risks,
+               commitments, watchlist, gaps, audit)
+                    │            │             │
+              priorities   decision queue   metrics
+                    │            │             │
+              scheduler (run-due) + watchdog + audit JSONL
+```
+
+## Commands
+
+`init`, `add`, `list`, `update`, `close`, `import`, `inbox`, `stale`,
+`decisions`, `conflicts`, `priorities`, `decision-add` (records the WHY),
+`decision-outcome`, `run-due`, `status`, `import-research`, `brief`,
+`gap-add`, `gaps`, `correction-add`, `review`, `metrics`, `doctor`,
+`screen` (partner/target scoring), `cost-add`, `costs` (per-role cost
+ledger vs budgets), `audit`, `demo`, `vision-set`, `vision`, `diagnose-add`,
+`diagnose`, `board-report` (autonomous-company core: vision record,
+evidence-bound diagnosis scorecard, one-page board report).
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests   # 31 tests, stdlib only
+```
+
+## What it deliberately does not do
+
+- No live Teams/Slack/email connection. Adapters are yours; the import
+  shapes and the `Extractor` interface are the seams. An LLM extractor
+  implements `extract(text) -> list[Extracted]` behind your own adapter;
+  the starter ships a rule extractor and a fake for tests, and makes no
+  API calls.
+- No sending of any kind. Follow-ups are prepared in the full system
+  ([../docs/07-project-management-pmo.md](../docs/07-project-management-pmo.md))
+  and held for approval; the starter only tracks.
+- No daemon. `run-due` executes what is due and exits; your OS scheduler
+  provides the clock, the watchdog report provides the honesty.
+- No multi-user permissions. One register, one principal, local file.
+  See [../SECURITY.md](../SECURITY.md).
+
+## Demo output (captured, synthetic data)
+
+```text
+$ python3 -m chief demo
+SYNTHETIC DEMO (invented company and people)
+  import: 7 records, 13 extracted, 9 added, 3 merged,
+          1 status update, 1 needs-confirmation
+  reimport_skipped: 2 (exactly-once)
+  conflicts: 1 (surfaced, not overwritten)
+  decision_queue: 2
+  ... market brief, evolution review, board report follow
+```
+
+## Adapters and deployment
+
+```bash
+CHIEF_WEBHOOK_TOKEN=... python3 -m chief serve --port 8791   # POST /ingest
+python3 -m chief watch --dir inbox --interval 30             # file watcher
+CHIEF_GRAPH_TOKEN=... python3 -m chief graph-import --team <id> --channel <id>
+```
+
+Graph setup (least-privilege read-only scopes) is documented in
+`chief/adapters/graph.py`; the LLM extractor
+(`CHIEF_LLM_BASE_URL/API_KEY/MODEL`, OpenAI-compatible) validates
+strict JSON and falls back to rules, counted, in
+`chief/adapters/llm.py`. Always-on deployment units (systemd,
+launchd, cron, Docker) are in [deploy/](deploy/README.md).
+
+## Measured evaluation
+
+```bash
+python3 eval/extraction_eval.py   # 185 labeled synthetic lines
+python3 eval/pilot_simulation.py  # 4-week SIMULATION + import timing
+```
+
+Rule extraction on the labeled set: precision 1.000, recall 0.906
+(hard unmarked and Japanese-marker lines are the misses; owner and
+due accuracy 60/60 where stated). The simulation is labeled as a
+simulation everywhere; it is not a pilot. Import timing on the build
+machine: 10,000 records in about 5.4 seconds. Results JSON sits next
+to each script. Real-chat accuracy and field usefulness remain
+unmeasured until an adopter labels their own data.

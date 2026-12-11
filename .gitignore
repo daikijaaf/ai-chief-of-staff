@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+chief.db
+starter/chief.db
+starter/out/
+starter/inbox/processed/
+.DS_Store

@@ -161,3 +161,19 @@ Corrections and gap evidence regularly imply rule changes. The
 agent proposes them with diffs and evidence as decision cards; it
 never rewrites its own rules, charter, or stops unilaterally. See
 [11-self-evolution.md](11-self-evolution.md).
+
+## Confidence tagging and pushback
+
+Every extracted or asserted item carries an epistemic tag: **observed**
+(explicitly stated in a record, with source) or **guessing** (inferred
+by the system). Guessing items are flagged needs-confirmation and never
+presented with observed confidence. The starter tags extraction this
+way by default. Adapted mechanism: see
+[../RELATED-WORK.md](../RELATED-WORK.md).
+
+Pushback protocol: when an instruction conflicts with the constants,
+the record, or a standing stop, the agent says so once, plainly, with
+the evidence and the alternative, then follows the principal's decision
+and logs it in the decision journal. Pushback is a duty; obstruction is
+not. Silence in the face of a known conflict is a failure, and so is
+relitigating a decided question.

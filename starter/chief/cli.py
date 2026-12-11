@@ -1,0 +1,282 @@
+"""Command line interface. Run: python3 -m chief <command> (from starter/)."""
+from __future__ import annotations
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+
+from . import core
+from .core import Register, parse_dt
+
+DEMO_DIR = Path(__file__).resolve().parent.parent / "demo"
+
+
+def _print_items(items):
+    for i in items:
+        flag = " [needs-confirmation]" if i["needs_confirmation"] else ""
+        print(f"#{i['id']} [{i['kind']}/{i['status']}] {i['title']} "
+              f"(owner {i['owner'] or '?'}, due {i['due'] or '?'}){flag} "
+              f"<- {i['source_ref'] or 'manual'}")
+    if not items:
+        print("(none)")
+
+
+def run_demo(db_path=None, now=None):
+    """End-to-end demo on synthetic data. Returns measured counts."""
+    now = now or parse_dt("2026-02-01")
+    own_tmp = db_path is None
+    if own_tmp:
+        db_path = str(Path(tempfile.mkdtemp()) / "demo.db")
+    reg = Register(db_path)
+    totals = {"records": 0, "skipped": 0, "extracted": 0, "added": 0,
+              "merged": 0, "status_updates": 0, "needs_confirmation": 0}
+    for name in ("meeting.md", "chat.json"):
+        stats = core.import_records(
+            reg, core.load_records(DEMO_DIR / name), now=parse_dt("2026-01-20"))
+        for key in totals:
+            totals[key] += stats[key]
+    # Re-import proves exactly-once: everything is skipped.
+    again = core.import_records(
+        reg, core.load_records(DEMO_DIR / "meeting.md"), now=parse_dt("2026-01-21"))
+    research = core.import_research_notes(reg, DEMO_DIR / "research.md",
+                                          now=parse_dt("2026-01-20"))
+    core.add_gap(reg, "No live chat adapter; imports are file-based",
+                 leverage=5, frequency=5, risk=3, effort=4, now=now)
+    core.add_gap(reg, "No calendar adapter for pre-meeting briefs",
+                 leverage=4, frequency=4, risk=2, effort=3, now=now)
+    core.add_correction(reg, "Demo correction: owner names must match the "
+                             "register exactly", applied=True, now=now)
+    core.set_vision(reg, "Become the trusted pilot partner in two regions",
+                    constants="user, revenue, transaction",
+                    non_goals="no direct sales force in year one",
+                    capital_envelope="pilot budget as approved",
+                    horizon="12 months", now=now)
+    core.add_diagnosis_entry(reg, "product", score=3,
+                             evidence="synthetic demo: pilot scope decided",
+                             now=now)
+    core.add_diagnosis_entry(reg, "revenue_cash", score=None,
+                             evidence=None, now=now)
+    expected = json.loads((DEMO_DIR / "expected.json").read_text())["titles"]
+    result = {
+        "synthetic": True,
+        "import": totals,
+        "reimport_skipped": again["skipped"],
+        "research_imported": research,
+        "conflicts": len(reg.conflicts()),
+        "stale_7d_at_2026-02-01": len(reg.stale_items(now=now)),
+        "decision_queue": len(reg.decision_queue(now=now)),
+        "metrics": core.metrics(reg, now=now, expected_titles=expected),
+        "market_brief": core.market_brief(reg, now=now),
+        "evolution_review": core.evolution_review(reg, now=now),
+        "diagnosis": core.diagnosis_scorecard(reg),
+        "board_report": core.board_report(reg, now=now),
+    }
+    reg.close()
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="chief")
+    parser.add_argument("--db", default="chief.db")
+    parser.add_argument("--now", help="ISO date/datetime override (testing)")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init")
+    p = sub.add_parser("add"); p.add_argument("kind"); p.add_argument("title")
+    p.add_argument("--owner"); p.add_argument("--due"); p.add_argument("--blocker")
+    p = sub.add_parser("list"); p.add_argument("--kind"); p.add_argument("--status")
+    p.add_argument("--owner")
+    p = sub.add_parser("update"); p.add_argument("id", type=int)
+    p.add_argument("--status"); p.add_argument("--owner"); p.add_argument("--due")
+    p.add_argument("--blocker")
+    p = sub.add_parser("close"); p.add_argument("id", type=int)
+    p = sub.add_parser("import"); p.add_argument("path"); p.add_argument("--source")
+    p = sub.add_parser("stale"); p.add_argument("--days", type=int, default=7)
+    sub.add_parser("decisions")
+    sub.add_parser("conflicts")
+    p = sub.add_parser("run-due"); p.add_argument("--schedule"); p.add_argument("--out")
+    p = sub.add_parser("status"); p.add_argument("--schedule")
+    p = sub.add_parser("import-research"); p.add_argument("path")
+    sub.add_parser("brief")
+    p = sub.add_parser("gap-add"); p.add_argument("title")
+    for name in ("leverage", "frequency", "risk", "effort"):
+        p.add_argument(f"--{name}", type=float, required=True)
+    sub.add_parser("gaps")
+    p = sub.add_parser("correction-add"); p.add_argument("detail")
+    sub.add_parser("review")
+    sub.add_parser("metrics")
+    p = sub.add_parser("doctor"); p.add_argument("--schedule")
+    p = sub.add_parser("screen"); p.add_argument("scores", help="JSON object 0-5")
+    sub.add_parser("demo")
+    p = sub.add_parser("inbox"); p.add_argument("--dir", default="inbox")
+    sub.add_parser("audit")
+    sub.add_parser("priorities")
+    p = sub.add_parser("decision-add"); p.add_argument("title")
+    p.add_argument("--why", default=""); p.add_argument("--options", default="")
+    p.add_argument("--premises", default=""); p.add_argument("--review-date")
+    p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
+    p.add_argument("outcome")
+    p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
+    p.add_argument("--detail", default="")
+    sub.add_parser("costs")
+    p = sub.add_parser("vision-set"); p.add_argument("statement")
+    p.add_argument("--constants", default=""); p.add_argument("--non-goals", default="")
+    p.add_argument("--values", default=""); p.add_argument("--risk", default="")
+    p.add_argument("--capital", default=""); p.add_argument("--horizon", default="")
+    p.add_argument("--success", default=""); p.add_argument("--failure", default="")
+    sub.add_parser("vision")
+    p = sub.add_parser("diagnose-add"); p.add_argument("area")
+    p.add_argument("--score", type=float); p.add_argument("--evidence")
+    sub.add_parser("diagnose")
+    sub.add_parser("board-report")
+    p = sub.add_parser("serve"); p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8791)
+    p = sub.add_parser("watch"); p.add_argument("--dir", default="inbox")
+    p.add_argument("--interval", type=int, default=30)
+    p.add_argument("--passes", type=int)
+    p = sub.add_parser("graph-import")
+    p.add_argument("--team"); p.add_argument("--channel"); p.add_argument("--chat")
+    p.add_argument("--top", type=int, default=50)
+    args = parser.parse_args(argv)
+    now = parse_dt(args.now) if args.now else None
+
+    if args.cmd == "demo":
+        result = run_demo(now=now)
+        print("SYNTHETIC DEMO (invented company and people)")
+        print(json.dumps({k: v for k, v in result.items()
+                          if k not in ("market_brief", "evolution_review", "board_report")},
+                         indent=2))
+        print("\n--- market brief ---\n" + result["market_brief"])
+        print("\n--- evolution review ---\n" + result["evolution_review"])
+        print("\n--- board report ---\n" + result["board_report"])
+        return 0
+    if args.cmd == "doctor":
+        ok = True
+        for name, passed, detail in core.doctor(args.db, args.schedule):
+            print(f"{'PASS' if passed else 'FAIL'} {name}: {detail}")
+            ok = ok and passed
+        return 0 if ok else 1
+
+    reg = Register(args.db)
+    try:
+        if args.cmd == "init":
+            print(f"register ready at {args.db}")
+        elif args.cmd == "add":
+            item_id, merged = reg.add_item(args.kind, args.title, owner=args.owner,
+                                           due=args.due, blocker=args.blocker,
+                                           needs_confirmation=not (args.owner and args.due),
+                                           now=now)
+            print(f"{'merged into' if merged else 'added'} #{item_id}")
+        elif args.cmd == "list":
+            _print_items(reg.list_items(args.kind, args.status, args.owner))
+        elif args.cmd == "update":
+            item = reg.update_item(args.id, now=now, status=args.status,
+                                   owner=args.owner, due=args.due,
+                                   blocker=args.blocker)
+            _print_items([item])
+        elif args.cmd == "close":
+            _print_items([reg.close_item(args.id, now=now)])
+        elif args.cmd == "import":
+            stats = core.import_records(
+                reg, core.load_records(args.path, source=args.source), now=now)
+            print(json.dumps(stats, indent=2))
+        elif args.cmd == "stale":
+            _print_items(reg.stale_items(args.days, now=now))
+        elif args.cmd == "decisions":
+            _print_items(reg.decision_queue(now=now))
+        elif args.cmd == "conflicts":
+            for c in reg.conflicts():
+                print(f"conflict on item {c['item_id']}: {c['detail']} <- {c['source_ref']}")
+            if not reg.conflicts():
+                print("(none)")
+        elif args.cmd == "run-due":
+            results = core.run_due(reg, core.load_schedule(args.schedule),
+                                   out_dir=args.out, now=now, inbox_dir="inbox")
+            for r in results:
+                print(f"{r['job']}: {r['status']} {r['detail']}")
+            if not results:
+                print("no jobs due")
+        elif args.cmd == "status":
+            print(core.watchdog_report(reg, core.load_schedule(args.schedule), now=now))
+        elif args.cmd == "import-research":
+            print(f"imported {core.import_research_notes(reg, args.path, now=now)} notes")
+        elif args.cmd == "brief":
+            print(core.market_brief(reg, now=now))
+        elif args.cmd == "gap-add":
+            item_id, score = core.add_gap(reg, args.title, args.leverage,
+                                          args.frequency, args.risk, args.effort, now=now)
+            print(f"gap #{item_id} score {score}")
+        elif args.cmd == "gaps":
+            for g in core.ranked_gaps(reg):
+                print(f"({g['score']}) #{g['id']} {g['title']}")
+        elif args.cmd == "correction-add":
+            core.add_correction(reg, args.detail, now=now)
+            print("correction logged")
+        elif args.cmd == "review":
+            print(core.evolution_review(reg, now=now))
+        elif args.cmd == "metrics":
+            print(json.dumps(core.metrics(reg, now=now), indent=2))
+        elif args.cmd == "inbox":
+            print(json.dumps(core.process_inbox(reg, args.dir, now=now), indent=2))
+        elif args.cmd == "audit":
+            print(core.audit_jsonl(reg))
+        elif args.cmd == "priorities":
+            _print_items(core.priorities(reg, now=now))
+        elif args.cmd == "decision-add":
+            item_id = core.add_decision(reg, args.title, why=args.why,
+                                        options=args.options, premises=args.premises,
+                                        review_date=args.review_date, now=now)
+            print(f"decision #{item_id} recorded with its why")
+        elif args.cmd == "decision-outcome":
+            item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
+            print(f"decision #{item['id']} outcome recorded")
+        elif args.cmd == "cost-add":
+            core.record_cost(reg, args.role, args.amount, args.detail, now=now)
+            print("cost recorded")
+        elif args.cmd == "costs":
+            print(json.dumps(core.cost_report(reg), indent=2))
+        elif args.cmd == "vision-set":
+            core.set_vision(reg, args.statement, constants=args.constants,
+                            non_goals=args.non_goals, values_lines=args.values,
+                            risk_appetite=args.risk, capital_envelope=args.capital,
+                            horizon=args.horizon, success=args.success,
+                            failure=args.failure, now=now)
+            print("vision recorded")
+        elif args.cmd == "vision":
+            print(json.dumps(core.get_vision(reg), indent=2))
+        elif args.cmd == "diagnose-add":
+            core.add_diagnosis_entry(reg, args.area, score=args.score,
+                                     evidence=args.evidence, now=now)
+            print("diagnosis entry recorded")
+        elif args.cmd == "diagnose":
+            print(json.dumps(core.diagnosis_scorecard(reg), indent=2))
+        elif args.cmd == "board-report":
+            print(core.board_report(reg, now=now))
+        elif args.cmd == "serve":
+            from .adapters.webhook import serve
+            return serve(reg, host=args.host, port=args.port)
+        elif args.cmd == "watch":
+            from .adapters.watch import watch
+            watch(reg, inbox_dir=args.dir, interval_seconds=args.interval,
+                  passes=args.passes)
+            print("watch stopped")
+        elif args.cmd == "graph-import":
+            from .adapters.graph import GraphClient
+            client = GraphClient()
+            if args.chat:
+                stats = client.import_chat(reg, args.chat, top=args.top, now=now)
+            elif args.team and args.channel:
+                stats = client.import_channel(reg, args.team, args.channel,
+                                              top=args.top, now=now)
+            else:
+                raise SystemExit("graph-import needs --chat or --team + --channel")
+            print(json.dumps(stats, indent=2))
+        elif args.cmd == "screen":
+            print(json.dumps(core.screen_score(json.loads(args.scores)), indent=2))
+    finally:
+        reg.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

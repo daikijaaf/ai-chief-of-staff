@@ -4,6 +4,35 @@ Ordered steps. Each step ends in a state you can verify before moving
 on. Total principal time: a few hours spread over the first week, most
 of it deciding scope and rules, not configuring software.
 
+## Fast path (10 minutes, before the full ramp)
+
+Run the runnable core first; it is the register the ramp below refers
+to, and the demo proves the mechanics on synthetic data:
+
+```bash
+cd starter
+python3 -m chief demo
+python3 -m chief doctor
+python3 -m chief --db chief.db import demo/meeting.md
+python3 -m chief --db chief.db priorities
+```
+
+Then continue with step 0. Boot sequence and decision checklist:
+[START-HERE.md](START-HERE.md).
+
+## Company deployment: vision intake and diagnosis first
+
+If this is a company deployment (not only a personal chief of staff),
+start here before step 0: record the vision
+([templates/vision-intake.md](templates/vision-intake.md);
+`python3 -m chief vision-set`), then diagnose before acting
+([templates/situation-diagnosis.md](templates/situation-diagnosis.md);
+`diagnose-add` with evidence per score, unknowns unscored), then the
+blueprint ([templates/company-blueprint.md](templates/company-blueprint.md)).
+Design: [docs/12-autonomous-company.md](docs/12-autonomous-company.md).
+The owner remains legally responsible; reserved matters and the
+autonomy ramp below still govern everything.
+
 ## 0. Decide the fences first (30 minutes, before any tool)
 
 Write down, in your own words:
@@ -316,3 +345,25 @@ Autonomy is earned per scope, on evidence. Widen where the record is
 clean; keep read-only where it is not. Every widening is your decision,
 recorded with its date and scope, so it can be narrowed again just as
 explicitly.
+
+## Running on an agent platform
+
+If you already run an agent platform or harness (triggers, webhooks,
+connectors, sandboxed execution), this package is the operating
+design to run on it, not a competitor to it. The harness must
+provide, generically:
+
+- **Triggers with code-level filtering** before any model call
+  (schedule, webhook, file arrival), so cost and noise stay bounded.
+- **Outcome definitions with a separate verifier**: the agent that
+  produces work is not the agent that certifies it.
+- **A durable register** (the starter SQLite file, or the platform's
+  equivalent) with exactly-once ingestion and an audit log.
+- **Approval gates** for spending, substantive sending, and
+  irreversible actions; the platform must be able to stop and wait.
+- **Per-role budgets and a cost ledger**, with hard caps.
+- **Credential isolation**: tokens in the platform vault or
+  environment, never in prompts, files, or this repository.
+
+Without a platform, the starter plus `starter/deploy/` (systemd,
+launchd, cron, or Docker) covers the same loop at personal scale.

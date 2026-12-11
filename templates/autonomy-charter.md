@@ -62,3 +62,17 @@ explicit. See
   evidence/trigger, charter scope, reversible or not.
 - Charter review cadence: [monthly], plus after any repeated error
   class (scope narrows until the record is clean).
+
+## Per-role budgets and outbound limits
+
+| Role | Daily budget cap | Per-call cap | Outbound messages/day | On hitting cap |
+| --- | --- | --- | --- | --- |
+| [researcher] | [amount] | [amount] | 0 | [stop role, notify] |
+| [drafter] | [amount] | [amount] | 0 | [stop role, notify] |
+| [core agent] | [amount] | [amount] | [limit] | [stop sending, notify] |
+
+- Cost is recorded per call in the ledger (starter: `cost-add`,
+  `costs`); caps are hard stops, not alerts.
+- Outbound limits count every message sent on the principal's behalf,
+  including approved classes. Substantive sending still needs approval
+  regardless of remaining limit.

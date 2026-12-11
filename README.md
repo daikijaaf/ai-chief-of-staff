@@ -1,28 +1,37 @@
-# AI Chief of Staff
+# AI Chief of Staff — the autonomous company
 
-A fully autonomous, proactive operation that runs your work around
-the clock — not a tool you drive. One core personal agent knows you,
-remembers everything, reads your business chat and meeting records
-continuously, runs your project management and market research
-without being asked, and orchestrates specialist AIs and agents on
-your behalf. It brings you only decisions and results, under an
-autonomy charter you set and can pause with one message. Your
-decisions stay yours; everything else keeps moving while you sleep.
+The owner conveys the vision. The agent does everything else: it
+diagnoses the situation, builds the business, operates it, and manages
+the company itself — self-driving, 24 hours a day, bringing the owner
+only reserved matters as a board would receive them. Underneath that
+capstone sits the full operating system for one executive: a core
+agent that knows you, remembers everything, reads your business chat
+and meeting records continuously, runs project management and market
+research without being asked, and orchestrates specialist AIs on your
+behalf.
 
-This repository is the complete package: the architecture, the memory
-system, the rules and methods, the daily operations, the document
-standards, the evaluation discipline, the PMO and market-research
-functions, the wider executive-office functions, a self-evolution
-loop that finds what is missing, the 24-hour autonomous loop over
-all of it, fill-in
-templates, reusable skills, and seven working example projects with
-their measured results. It is written so that a senior executive can
-replicate the setup in about a week of part-time attention, most of
-it spent deciding what the system may and may not do. Honest limit,
-up front: autonomy is per-scope and earned, so day one is supervised,
-not unattended, and the standing stops (spending, substantive
-sending, your own decisions) always wait for you. See
-[docs/09-autonomous-operations.md](docs/09-autonomous-operations.md).
+Honest boundary, up front: the owner remains legally responsible for
+the company; employment, tax, contracts, and regulated activity
+require human officers and qualified professionals. "Vision only" is
+the operating ideal inside a mandate the owner sets and can revoke,
+with autonomy earned per scope — day one is supervised, not
+unattended, and the standing stops (spending, substantive sending,
+your own decisions) always wait for you. The autonomous company is a
+design with a runnable diagnosis/reporting core, not a proven claim;
+see [docs/12-autonomous-company.md](docs/12-autonomous-company.md) and
+[docs/13-evidence-and-limits.md](docs/13-evidence-and-limits.md).
+
+**New here? [START-HERE.md](START-HERE.md)** — three reading paths
+(10 minutes / 1 hour / first week), boot sequence, decision checklist.
+**Want it running? [starter/](starter/README.md)** — a tested,
+standard-library-only core (register, ingestion, PMO tracking,
+scheduler, watchdog, market brief, gap log, vision/diagnosis/board
+report) with a synthetic demo: `cd starter && python3 -m chief demo`.
+**How good is this, honestly? [SCORECARD.md](SCORECARD.md)** — scored
+with remaining gaps named. Positioning vs AI-CEO projects:
+[RELATED-WORK.md](RELATED-WORK.md).
+
+![Architecture](docs/architecture.svg)
 
 ## The operating model on one page
 

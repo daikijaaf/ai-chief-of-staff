@@ -1,0 +1,1110 @@
+"""Runnable minimal core for the AI Chief of Staff package.
+
+Standard library only. No network, no sending, no API calls.
+Local SQLite register + file ingestion + rule-based extraction +
+dedup/reconciliation + cadence/watchdog + market brief + self-evolution
+gap log + metrics. LLM extraction plugs in behind the Extractor interface.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sqlite3
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+KINDS = ("action", "decision", "question", "risk", "commitment", "watchlist", "gap")
+STATUSES = ("open", "in_progress", "blocked", "done", "closed", "reopened")
+OPEN_STATUSES = ("open", "in_progress", "blocked", "reopened")
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def parse_dt(value):
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value
+    text = str(value).strip().replace("Z", "")
+    for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(text[:19] if "T" in text else text, fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def fmt_dt(value):
+    return value.strftime("%Y-%m-%dT%H:%M:%S") if isinstance(value, datetime) else value
+
+
+def normalize_title(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS items(
+  id INTEGER PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL,
+  normalized TEXT NOT NULL, owner TEXT, due TEXT, deliverable TEXT,
+  definition_of_done TEXT, status TEXT NOT NULL DEFAULT 'open',
+  blocker TEXT, source_ref TEXT, source_ts TEXT,
+  needs_confirmation INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL, updated_at TEXT NOT NULL, closed_at TEXT,
+  meta TEXT NOT NULL DEFAULT '{}');
+CREATE TABLE IF NOT EXISTS processed(
+  source TEXT NOT NULL, record_hash TEXT NOT NULL,
+  PRIMARY KEY(source, record_hash));
+CREATE TABLE IF NOT EXISTS watermarks(
+  source TEXT PRIMARY KEY, watermark TEXT, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS audit(
+  id INTEGER PRIMARY KEY, ts TEXT NOT NULL, action TEXT NOT NULL, detail TEXT);
+CREATE TABLE IF NOT EXISTS conflicts(
+  id INTEGER PRIMARY KEY, item_id INTEGER, detail TEXT NOT NULL,
+  source_ref TEXT, created_at TEXT NOT NULL, resolved INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS research(
+  id INTEGER PRIMARY KEY, title TEXT NOT NULL, body TEXT, source TEXT,
+  observed_at TEXT, expires_at TEXT, tags TEXT);
+CREATE TABLE IF NOT EXISTS corrections(
+  id INTEGER PRIMARY KEY, ts TEXT NOT NULL, detail TEXT NOT NULL,
+  applied INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS job_runs(
+  id INTEGER PRIMARY KEY, job TEXT NOT NULL, ran_at TEXT NOT NULL,
+  status TEXT NOT NULL, detail TEXT);
+"""
+
+
+class Register:
+    def __init__(self, db_path):
+        self.db_path = str(db_path)
+        # check_same_thread=False: the webhook adapter serves from
+        # worker threads and serializes register access with its lock.
+        self.conn = sqlite3.connect(self.db_path, check_same_thread=False)
+        self.conn.row_factory = sqlite3.Row
+        self.conn.executescript(SCHEMA)
+        self.conn.commit()
+        self._batch_depth = 0
+
+    def _commit(self):
+        if not self._batch_depth:
+            self.conn.commit()
+
+    def batch(self):
+        """Context manager: defer commits to the end of a bulk import.
+        Exactly-once semantics are unchanged; a crash mid-batch rolls
+        back the whole batch, and re-import is safe by record hash."""
+        register = self
+
+        class _Batch:
+            def __enter__(self):
+                register._batch_depth += 1
+                return register
+
+            def __exit__(self, *exc):
+                register._batch_depth -= 1
+                if not register._batch_depth:
+                    register._commit()
+                return False
+
+        return _Batch()
+
+    def close(self):
+        self.conn.close()
+
+    def audit(self, action, detail="", now=None):
+        self.conn.execute(
+            "INSERT INTO audit(ts,action,detail) VALUES(?,?,?)",
+            (fmt_dt(now or utcnow()), action, detail))
+        self._commit()
+
+    def add_item(self, kind, title, owner=None, due=None, deliverable=None,
+                 definition_of_done=None, status="open", blocker=None,
+                 source_ref=None, source_ts=None, needs_confirmation=False,
+                 meta=None, now=None, dedup=True):
+        """Add an item. With dedup, a matching open item (same kind,
+        normalized title, compatible owner) is merged instead of duplicated.
+        Returns (item_id, merged_bool). Contradictory owner/due on a match
+        records a conflict and does not overwrite."""
+        if kind not in KINDS:
+            raise ValueError(f"unknown kind: {kind}")
+        if status not in STATUSES:
+            raise ValueError(f"unknown status: {status}")
+        now = now or utcnow()
+        normalized = normalize_title(title)
+        if dedup:
+            rows = self.conn.execute(
+                "SELECT * FROM items WHERE kind=? AND normalized=? AND status IN (%s)"
+                % ",".join("?" * len(OPEN_STATUSES)),
+                (kind, normalized, *OPEN_STATUSES)).fetchall()
+            conflicted = None
+            for row in rows:
+                if row["owner"] and owner and row["owner"] != owner:
+                    self._conflict(row["id"],
+                                   f"owner conflict: register has {row['owner']}, "
+                                   f"new source says {owner} for '{title}'",
+                                   source_ref, now)
+                    conflicted = row
+                    continue
+                if row["due"] and due and row["due"] != str(due):
+                    self._conflict(row["id"],
+                                   f"due conflict: register has {row['due']}, "
+                                   f"new source says {due} for '{title}'",
+                                   source_ref, now)
+                    conflicted = row
+                    continue
+                updates = {"updated_at": fmt_dt(now)}
+                for col, val in (("owner", owner), ("due", str(due) if due else None),
+                                 ("deliverable", deliverable),
+                                 ("definition_of_done", definition_of_done),
+                                 ("blocker", blocker)):
+                    if val and not row[col]:
+                        updates[col] = val
+                if source_ref and source_ref not in (row["source_ref"] or ""):
+                    updates["source_ref"] = ((row["source_ref"] + "; ") if row["source_ref"] else "") + source_ref
+                if owner and due:
+                    updates["needs_confirmation"] = 0
+                sets = ", ".join(f"{k}=?" for k in updates)
+                self.conn.execute(f"UPDATE items SET {sets} WHERE id=?",
+                                  (*updates.values(), row["id"]))
+                self._commit()
+                self.audit("merge", f"item {row['id']} merged from {source_ref}", now)
+                return row["id"], True
+            if conflicted is not None:
+                # Contradiction surfaced above; do not create a duplicate and
+                # do not silently overwrite. A human resolves the conflict.
+                return conflicted["id"], True
+        cur = self.conn.execute(
+            """INSERT INTO items(kind,title,normalized,owner,due,deliverable,
+               definition_of_done,status,blocker,source_ref,source_ts,
+               needs_confirmation,created_at,updated_at,meta)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (kind, title, normalized, owner, str(due) if due else None,
+             deliverable, definition_of_done, status, blocker, source_ref,
+             fmt_dt(source_ts) if isinstance(source_ts, datetime) else source_ts,
+             1 if needs_confirmation else 0, fmt_dt(now), fmt_dt(now),
+             json.dumps(meta or {})))
+        self._commit()
+        self.audit("add", f"{kind} {cur.lastrowid}: {title}", now)
+        return cur.lastrowid, False
+
+    def _conflict(self, item_id, detail, source_ref, now):
+        self.conn.execute(
+            "INSERT INTO conflicts(item_id,detail,source_ref,created_at) VALUES(?,?,?,?)",
+            (item_id, detail, source_ref, fmt_dt(now)))
+        self._commit()
+        self.audit("conflict", detail, now)
+
+    def get(self, item_id):
+        row = self.conn.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
+        return dict(row) if row else None
+
+    def list_items(self, kind=None, status=None, owner=None):
+        sql, args = "SELECT * FROM items WHERE 1=1", []
+        for col, val in (("kind", kind), ("status", status), ("owner", owner)):
+            if val:
+                sql += f" AND {col}=?"
+                args.append(val)
+        sql += " ORDER BY COALESCE(due,'9999'), id"
+        return [dict(r) for r in self.conn.execute(sql, args)]
+
+    def update_item(self, item_id, now=None, **fields):
+        allowed = {"owner", "due", "deliverable", "definition_of_done",
+                   "status", "blocker", "title", "needs_confirmation"}
+        fields = {k: v for k, v in fields.items() if k in allowed and v is not None}
+        if "status" in fields and fields["status"] not in STATUSES:
+            raise ValueError(f"unknown status: {fields['status']}")
+        now = now or utcnow()
+        fields["updated_at"] = fmt_dt(now)
+        if fields.get("status") in ("done", "closed"):
+            fields["closed_at"] = fmt_dt(now)
+        if "title" in fields:
+            fields["normalized"] = normalize_title(fields["title"])
+        sets = ", ".join(f"{k}=?" for k in fields)
+        self.conn.execute(f"UPDATE items SET {sets} WHERE id=?",
+                          (*fields.values(), item_id))
+        self._commit()
+        self.audit("update", f"item {item_id}: {fields}", now)
+        return self.get(item_id)
+
+    def close_item(self, item_id, now=None):
+        return self.update_item(item_id, now=now, status="done")
+
+    def find_by_title(self, title, kind=None):
+        sql = "SELECT * FROM items WHERE normalized=?"
+        args = [normalize_title(title)]
+        if kind:
+            sql += " AND kind=?"
+            args.append(kind)
+        row = self.conn.execute(sql + " ORDER BY id DESC", args).fetchone()
+        return dict(row) if row else None
+
+    def stale_items(self, threshold_days=7, now=None):
+        now = now or utcnow()
+        cutoff = fmt_dt(now - timedelta(days=threshold_days))
+        rows = self.conn.execute(
+            "SELECT * FROM items WHERE status IN (%s) AND updated_at<? ORDER BY updated_at"
+            % ",".join("?" * len(OPEN_STATUSES)),
+            (*OPEN_STATUSES, cutoff)).fetchall()
+        return [dict(r) for r in rows]
+
+    def aging_blockers(self, now=None):
+        now = now or utcnow()
+        out = []
+        for item in self.list_items(status="blocked"):
+            updated = parse_dt(item["updated_at"])
+            item = dict(item)
+            item["blocked_days"] = (now - updated).days if updated else None
+            out.append(item)
+        return sorted(out, key=lambda x: -(x["blocked_days"] or 0))
+
+    def decision_queue(self, now=None):
+        """Items only the principal can decide: open questions, items flagged
+        needs-confirmation, and blocked items."""
+        now = now or utcnow()
+        queue = []
+        for item in self.list_items():
+            if item["status"] not in OPEN_STATUSES:
+                continue
+            if item["kind"] == "question" or item["needs_confirmation"] or item["status"] == "blocked":
+                created = parse_dt(item["created_at"])
+                item = dict(item)
+                item["age_days"] = (now - created).days if created else None
+                queue.append(item)
+        return sorted(queue, key=lambda x: -(x["age_days"] or 0))
+
+    def conflicts(self, unresolved_only=True):
+        sql = "SELECT * FROM conflicts"
+        if unresolved_only:
+            sql += " WHERE resolved=0"
+        return [dict(r) for r in self.conn.execute(sql + " ORDER BY id")]
+
+    # -- ingestion bookkeeping -------------------------------------------------
+    def seen_record(self, source, record_hash):
+        return self.conn.execute(
+            "SELECT 1 FROM processed WHERE source=? AND record_hash=?",
+            (source, record_hash)).fetchone() is not None
+
+    def mark_record(self, source, record_hash, watermark=None, now=None):
+        now = now or utcnow()
+        self.conn.execute("INSERT OR IGNORE INTO processed VALUES(?,?)",
+                          (source, record_hash))
+        if watermark:
+            self.conn.execute(
+                "INSERT INTO watermarks VALUES(?,?,?) ON CONFLICT(source) "
+                "DO UPDATE SET watermark=excluded.watermark, updated_at=excluded.updated_at",
+                (source, watermark, fmt_dt(now)))
+        self._commit()
+
+    def watermark(self, source):
+        row = self.conn.execute(
+            "SELECT watermark FROM watermarks WHERE source=?", (source,)).fetchone()
+        return row[0] if row else None
+
+
+# ---------------------------------------------------------------- extraction
+@dataclass
+class Extracted:
+    kind: str
+    title: str
+    owner: str | None = None
+    due: str | None = None
+    needs_confirmation: bool = False
+    status_hint: str | None = None  # 'done' | 'reopened'
+    meta: dict = field(default_factory=dict)
+
+
+class Extractor:
+    """Interface: turn one record's text into extracted items.
+    The rule-based extractor below is the default. An LLM extractor can
+    implement the same method behind the adopter's own adapter; the starter
+    makes no API calls and holds no keys."""
+
+    def extract(self, text: str) -> list[Extracted]:
+        raise NotImplementedError
+
+
+class FakeExtractor(Extractor):
+    """Test double: returns preset items regardless of text."""
+
+    def __init__(self, items):
+        self.items = items
+
+    def extract(self, text):
+        return list(self.items)
+
+
+_OWNER = r"@?([A-Za-z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z]+)?)"
+_DATE = r"(\d{4}-\d{2}-\d{2})"
+_PATTERNS = [
+    ("decision", re.compile(r"^(?:decision|decided)\s*:\s*(.+)$", re.I)),
+    ("question", re.compile(r"^(?:open question|question)\s*:\s*(.+)$", re.I)),
+    ("risk", re.compile(r"^risk\s*:\s*(.+)$", re.I)),
+    ("watchlist", re.compile(r"^watch\s*:\s*(.+)$", re.I)),
+]
+
+
+class RuleExtractor(Extractor):
+    def extract(self, text):
+        items = []
+        for raw in text.splitlines():
+            line = raw.strip().lstrip("-*• ").strip()
+            if not line:
+                continue
+            m = re.match(r"^(?:done|closed|completed)\s*:\s*(.+)$", line, re.I)
+            if m:
+                items.append(Extracted("action", m.group(1).strip(), status_hint="done"))
+                continue
+            m = re.match(r"^(?:reopen|reopened)\s*:\s*(.+)$", line, re.I)
+            if m:
+                items.append(Extracted("action", m.group(1).strip(), status_hint="reopened"))
+                continue
+            m = re.match(rf"^(?:action|todo)\s*:\s*{_OWNER}\s+by\s+{_DATE}\s*[:\-]\s*(.+)$", line, re.I)
+            if m:
+                items.append(Extracted("action", m.group(3).strip(),
+                                       owner=m.group(1).strip(), due=m.group(2)))
+                continue
+            m = re.match(rf"^(?:action|todo)\s*:\s*(.+?)\s*\(@?([^,\)]+)(?:,\s*(?:due\s*)?{_DATE})?\)\s*$", line, re.I)
+            if m:
+                owner, due = m.group(2).strip(), m.group(3)
+                items.append(Extracted("action", m.group(1).strip(), owner=owner,
+                                       due=due, needs_confirmation=due is None))
+                continue
+            m = re.match(r"^(?:action|todo)\s*:\s*(.+)$", line, re.I)
+            if m:
+                # No owner/date in the record: flag, never guess.
+                items.append(Extracted("action", m.group(1).strip(),
+                                       needs_confirmation=True))
+                continue
+            m = re.match(rf"^commitment\s*:\s*{_OWNER}\s+will\s+(.+?)(?:\s+by\s+{_DATE})?\s*$", line, re.I)
+            if m:
+                items.append(Extracted("commitment", m.group(2).strip(),
+                                       owner=m.group(1).strip(), due=m.group(3),
+                                       needs_confirmation=m.group(3) is None))
+                continue
+            for kind, pattern in _PATTERNS:
+                m = pattern.match(line)
+                if m:
+                    items.append(Extracted(kind, m.group(1).strip()))
+                    break
+        return items
+
+
+# ------------------------------------------------------------------ ingestion
+@dataclass
+class Record:
+    source: str
+    timestamp: str | None
+    author: str | None
+    text: str
+
+    @property
+    def hash(self):
+        return hashlib.sha256(
+            f"{self.source}|{self.timestamp}|{self.author}|{self.text}".encode()).hexdigest()
+
+
+def load_records(path, source=None):
+    """Load records from .txt/.md (timestamped or plain lines), generic JSON
+    list, or a Teams-export-like JSON shape:
+    {"messages":[{"createdDateTime":..., "from":{"displayName":...},
+                  "body":{"content":...}}]}"""
+    path = Path(path)
+    source = source or path.name
+    raw = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".json":
+        data = json.loads(raw)
+        records = []
+        if isinstance(data, dict) and "messages" in data:
+            for msg in data["messages"]:
+                body = msg.get("body") or {}
+                records.append(Record(
+                    source=source,
+                    timestamp=msg.get("createdDateTime") or msg.get("timestamp"),
+                    author=((msg.get("from") or {}).get("displayName")
+                            or msg.get("author")),
+                    text=body.get("content") or msg.get("text") or ""))
+        elif isinstance(data, list):
+            for entry in data:
+                records.append(Record(
+                    source=entry.get("source", source),
+                    timestamp=entry.get("timestamp"),
+                    author=entry.get("author"),
+                    text=entry.get("text", "")))
+        else:
+            raise ValueError("unsupported JSON shape: expected a list or {messages:[...]}")
+        return records
+    records, current_ts, buffer = [], None, []
+    ts_re = re.compile(r"^\[?(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)\]?\s*(?:[-–]\s*)?(.*)$")
+
+    def flush():
+        if buffer:
+            records.append(Record(source, current_ts, None, "\n".join(buffer)))
+
+    for line in raw.splitlines():
+        m = ts_re.match(line.strip())
+        if m and (":" in m.group(2) or line.strip().startswith("[")):
+            flush()
+            buffer = []
+            current_ts = m.group(1)
+            if m.group(2):
+                buffer.append(m.group(2))
+        else:
+            buffer.append(line)
+    flush()
+    return [r for r in records if r.text.strip()]
+
+
+def import_records(register, records, extractor=None, now=None):
+    """Exactly-once import: already-processed records are skipped via
+    per-source hashes; the source watermark advances to the newest
+    timestamp seen. Returns measured counts."""
+    extractor = extractor or RuleExtractor()
+    now = now or utcnow()
+    stats = {"records": 0, "skipped": 0, "extracted": 0, "added": 0,
+             "merged": 0, "status_updates": 0, "needs_confirmation": 0,
+             "by_kind": {}}
+    with register.batch():
+        for record in records:
+            if register.seen_record(record.source, record.hash):
+                stats["skipped"] += 1
+                continue
+            stats["records"] += 1
+            source_ref = f"{record.source}@{record.timestamp or 'undated'}"
+            for item in extractor.extract(record.text):
+                stats["extracted"] += 1
+                stats["by_kind"][item.kind] = stats["by_kind"].get(item.kind, 0) + 1
+                if item.status_hint:
+                    existing = register.find_by_title(item.title, kind=item.kind)
+                    if existing:
+                        register.update_item(existing["id"], now=now,
+                                             status=item.status_hint)
+                        stats["status_updates"] += 1
+                        continue
+                meta = dict(item.meta)
+                # Epistemic tag: explicitly marked in the record = observed;
+                # anything the system had to infer = guessing, and flagged.
+                meta.setdefault("confidence",
+                                "guessing" if item.needs_confirmation else "observed")
+                _, merged = register.add_item(
+                    item.kind, item.title, owner=item.owner, due=item.due,
+                    source_ref=source_ref, source_ts=record.timestamp,
+                    needs_confirmation=item.needs_confirmation, meta=meta,
+                    now=now)
+                stats["merged" if merged else "added"] += 1
+                if item.needs_confirmation:
+                    stats["needs_confirmation"] += 1
+            register.mark_record(record.source, record.hash,
+                                 watermark=record.timestamp, now=now)
+    register.audit("import", json.dumps(stats), now)
+    return stats
+
+
+# ------------------------------------------------------------------ scheduler
+DEFAULT_SCHEDULE = {
+    "jobs": [
+        {"name": "chat-check", "cadence_hours": 0.25, "action": "stale-report", "max_checks_per_task": 3},
+        {"name": "directive-inbox", "cadence_hours": 0.25, "action": "directive-inbox"},
+        {"name": "daily-triage", "cadence_hours": 24, "action": "decision-queue"},
+        {"name": "weekly-pmo-review", "cadence_hours": 168, "action": "stale-report"},
+        {"name": "weekly-market-brief", "cadence_hours": 168, "action": "market-brief"},
+        {"name": "watchdog", "cadence_hours": 1, "action": "watchdog"},
+    ]
+}
+
+
+def load_schedule(path=None):
+    if path and Path(path).exists():
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(json.dumps(DEFAULT_SCHEDULE))
+
+
+def due_jobs(register, schedule, now=None):
+    now = now or utcnow()
+    due = []
+    for job in schedule.get("jobs", []):
+        row = register.conn.execute(
+            "SELECT MAX(ran_at) FROM job_runs WHERE job=? AND status='ok'",
+            (job["name"],)).fetchone()
+        last = parse_dt(row[0]) if row else None
+        if last is None or now - last >= timedelta(hours=job["cadence_hours"]):
+            due.append(job)
+    return due
+
+
+def run_job(register, job, out_dir=None, now=None, inbox_dir=None):
+    now = now or utcnow()
+    action = job.get("action", "")
+    try:
+        if action == "stale-report":
+            stale = register.stale_items(now=now)
+            detail = f"{len(stale)} stale items; {len(register.aging_blockers(now))} blocked"
+            body = "\n".join(f"- [{i['kind']}] {i['title']} (owner {i['owner'] or '?'}, "
+                             f"due {i['due'] or '?'}, updated {i['updated_at']})"
+                             for i in stale) or "No stale items."
+        elif action == "decision-queue":
+            queue = register.decision_queue(now=now)
+            detail = f"{len(queue)} decisions waiting"
+            body = "\n".join(f"- [{i['kind']}] {i['title']} (age {i['age_days']}d)"
+                             for i in queue) or "Decision queue empty."
+        elif action == "market-brief":
+            body = market_brief(register, now=now)
+            detail = "market brief generated"
+        elif action == "watchdog":
+            body = watchdog_report(register, load_schedule(), now=now)
+            detail = "watchdog checked"
+        elif action == "directive-inbox":
+            totals = process_inbox(register, inbox_dir or "inbox", now=now)
+            detail = f"inbox: {totals['files']} files, {totals['added']} added"
+            body = json.dumps(totals, indent=2)
+        elif action == "gap-review":
+            body = evolution_review(register, now=now)
+            detail = "evolution review generated"
+        else:
+            raise ValueError(f"unknown job action: {action}")
+        status = "ok"
+    except Exception as exc:  # failure is recorded, never hidden
+        status, detail, body = "failed", str(exc), ""
+    register.conn.execute(
+        "INSERT INTO job_runs(job,ran_at,status,detail) VALUES(?,?,?,?)",
+        (job["name"], fmt_dt(now), status, detail))
+    register._commit()
+    register.audit("job", f"{job['name']}: {status} {detail}", now)
+    if out_dir and body:
+        out = Path(out_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"{job['name']}-{now.strftime('%Y%m%d%H%M')}.md").write_text(
+            f"# {job['name']} ({fmt_dt(now)})\n\n{body}\n", encoding="utf-8")
+    return {"job": job["name"], "status": status, "detail": detail}
+
+
+def run_due(register, schedule, out_dir=None, now=None, inbox_dir=None):
+    return [run_job(register, job, out_dir=out_dir, now=now, inbox_dir=inbox_dir)
+            for job in due_jobs(register, schedule, now=now)]
+
+
+def watchdog_report(register, schedule, now=None):
+    now = now or utcnow()
+    lines = []
+    for job in schedule.get("jobs", []):
+        row = register.conn.execute(
+            "SELECT ran_at,status,detail FROM job_runs WHERE job=? ORDER BY id DESC",
+            (job["name"],)).fetchone()
+        if row is None:
+            lines.append(f"- {job['name']}: never run (due now)")
+            continue
+        last = parse_dt(row[0])
+        age_h = (now - last).total_seconds() / 3600 if last else None
+        overdue = age_h is not None and age_h > job["cadence_hours"] * 2
+        flag = " OVERDUE" if overdue else ""
+        lines.append(f"- {job['name']}: last run {row[0]} ({row[1]}), "
+                     f"{age_h:.1f}h ago{flag} — {row[2]}")
+    failed = register.conn.execute(
+        "SELECT COUNT(*) FROM job_runs WHERE status='failed'").fetchone()[0]
+    lines.append(f"- recorded job failures: {failed}")
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------- market
+def add_research(register, title, body="", source=None, observed_at=None,
+                 expires_at=None, tags=None, now=None):
+    cur = register.conn.execute(
+        "INSERT INTO research(title,body,source,observed_at,expires_at,tags) "
+        "VALUES(?,?,?,?,?,?)",
+        (title, body, source, observed_at, expires_at, tags))
+    register._commit()
+    register.audit("research", title, now or utcnow())
+    return cur.lastrowid
+
+
+def import_research_notes(register, path, now=None):
+    """Markdown notes: '## Title' sections with optional
+    'Observed: YYYY-MM-DD', 'Expires: YYYY-MM-DD', 'Source: ...' lines."""
+    text = Path(path).read_text(encoding="utf-8")
+    count = 0
+    for section in re.split(r"^##\s+", text, flags=re.M)[1:]:
+        lines = section.strip().splitlines()
+        title, meta, body = lines[0].strip(), {}, []
+        for line in lines[1:]:
+            m = re.match(r"^(Observed|Expires|Source|Tags)\s*:\s*(.+)$", line.strip(), re.I)
+            if m:
+                meta[m.group(1).lower()] = m.group(2).strip()
+            else:
+                body.append(line)
+        add_research(register, title, "\n".join(body).strip(),
+                     source=meta.get("source", Path(path).name),
+                     observed_at=meta.get("observed"), expires_at=meta.get("expires"),
+                     tags=meta.get("tags"), now=now)
+        count += 1
+    return count
+
+
+def stale_research(register, now=None):
+    now = now or utcnow()
+    rows = register.conn.execute("SELECT * FROM research").fetchall()
+    return [dict(r) for r in rows
+            if r["expires_at"] and parse_dt(r["expires_at"]) and parse_dt(r["expires_at"]) < now]
+
+
+def market_brief(register, now=None, recent_days=14):
+    now = now or utcnow()
+    rows = [dict(r) for r in register.conn.execute(
+        "SELECT * FROM research ORDER BY observed_at DESC")]
+    changed, so_what, decisions = [], [], []
+    for row in rows:
+        observed = parse_dt(row["observed_at"])
+        if observed and now - observed <= timedelta(days=recent_days):
+            changed.append(f"- {row['title']} (observed {row['observed_at']}, "
+                           f"source {row['source'] or '?'})")
+        for line in (row["body"] or "").splitlines():
+            if re.match(r"^\s*so what\s*:", line, re.I):
+                so_what.append(f"- {row['title']}: {line.split(':',1)[1].strip()}")
+            if re.match(r"^\s*decision needed\s*:", line, re.I):
+                decisions.append(f"- {row['title']}: {line.split(':',1)[1].strip()}")
+    stale = stale_research(register, now=now)
+    parts = ["## What changed", *(changed or ["- Nothing new in the window."]),
+             "", "## So what", *(so_what or ["- No implications recorded."]),
+             "", "## Decision needed", *(decisions or ["- None recorded."]),
+             "", "## Stale research",
+             *([f"- {r['title']} expired {r['expires_at']}" for r in stale]
+               or ["- None."])]
+    return "\n".join(parts)
+
+
+SCREEN_CRITERIA = {  # weights; scores are 0-5 per criterion
+    "strategic_fit": 3, "market_access": 2, "capability": 2,
+    "economics": 2, "risk": -2, "speed": 1,
+}
+
+
+def screen_score(scores, criteria=None):
+    criteria = criteria or SCREEN_CRITERIA
+    total, max_total = 0.0, 0.0
+    for name, weight in criteria.items():
+        score = float(scores.get(name, 0))
+        if not 0 <= score <= 5:
+            raise ValueError(f"score for {name} must be 0-5")
+        total += weight * score
+        if weight > 0:
+            max_total += weight * 5
+    return {"weighted": total, "max_positive": max_total,
+            "normalized": round(total / max_total, 3) if max_total else 0}
+
+
+# ----------------------------------------------------------------- evolution
+def add_gap(register, title, leverage, frequency, risk, effort, now=None):
+    for name, value in (("leverage", leverage), ("frequency", frequency),
+                        ("risk", risk), ("effort", effort)):
+        if not 1 <= float(value) <= 5:
+            raise ValueError(f"{name} must be 1-5")
+    score = leverage * frequency * risk / effort
+    item_id, _ = register.add_item(
+        "gap", title, now=now, dedup=False,
+        meta={"leverage": leverage, "frequency": frequency, "risk": risk,
+              "effort": effort, "score": round(score, 2)})
+    return item_id, round(score, 2)
+
+
+def ranked_gaps(register):
+    gaps = []
+    for item in register.list_items(kind="gap"):
+        if item["status"] in OPEN_STATUSES:
+            meta = json.loads(item["meta"] or "{}")
+            item = dict(item)
+            item["score"] = meta.get("score", 0)
+            gaps.append(item)
+    return sorted(gaps, key=lambda x: -x["score"])
+
+
+def add_correction(register, detail, applied=False, now=None):
+    register.conn.execute(
+        "INSERT INTO corrections(ts,detail,applied) VALUES(?,?,?)",
+        (fmt_dt(now or utcnow()), detail, 1 if applied else 0))
+    register._commit()
+
+
+def evolution_review(register, now=None):
+    now = now or utcnow()
+    gaps = ranked_gaps(register)
+    closed_gaps = [i for i in register.list_items(kind="gap")
+                   if i["status"] in ("done", "closed")]
+    corrections = register.conn.execute("SELECT COUNT(*) FROM corrections").fetchone()[0]
+    lines = [f"Open capability gaps: {len(gaps)}; closed: {len(closed_gaps)}; "
+             f"corrections logged: {corrections}",
+             f"Stale items: {len(register.stale_items(now=now))}; "
+             f"decision queue: {len(register.decision_queue(now=now))}",
+             "", "Top gaps by leverage x frequency x risk / effort:"]
+    lines += [f"- ({g['score']}) {g['title']}" for g in gaps[:10]] or ["- None."]
+    return "\n".join(lines)
+
+
+# -------------------------------------------------------------------- metrics
+def metrics(register, now=None, expected_titles=None):
+    now = now or utcnow()
+    items = register.list_items()
+    by_status, by_kind = {}, {}
+    for item in items:
+        by_status[item["status"]] = by_status.get(item["status"], 0) + 1
+        by_kind[item["kind"]] = by_kind.get(item["kind"], 0) + 1
+    queue = register.decision_queue(now=now)
+    result = {
+        "items_total": len(items), "by_status": by_status, "by_kind": by_kind,
+        "stale_7d": len(register.stale_items(now=now)),
+        "blocked": len(register.aging_blockers(now)),
+        "decision_queue": len(queue),
+        "decision_queue_avg_age_days": (
+            round(sum(q["age_days"] or 0 for q in queue) / len(queue), 1)
+            if queue else 0),
+        "conflicts_open": len(register.conflicts()),
+        "needs_confirmation": sum(1 for i in items if i["needs_confirmation"]
+                                  and i["status"] in OPEN_STATUSES),
+        "research_entries": register.conn.execute(
+            "SELECT COUNT(*) FROM research").fetchone()[0],
+        "research_stale": len(stale_research(register, now=now)),
+        "corrections_logged": register.conn.execute(
+            "SELECT COUNT(*) FROM corrections").fetchone()[0],
+        "audit_entries": register.conn.execute(
+            "SELECT COUNT(*) FROM audit").fetchone()[0],
+    }
+    if expected_titles is not None:
+        found = {normalize_title(i["title"]) for i in items}
+        expected = {normalize_title(t) for t in expected_titles}
+        matched = len(found & expected)
+        result["extraction"] = {
+            "expected": len(expected), "matched": matched,
+            "recall": round(matched / len(expected), 3) if expected else 0,
+            "note": "measured on the labeled set supplied; synthetic demo data "
+                    "does not prove field precision",
+        }
+    # Labeled estimate with stated assumptions; never a measured fact.
+    tracked = by_kind.get("action", 0) + by_kind.get("commitment", 0)
+    result["hours_returned_estimate"] = {
+        "hours": round(tracked * 6 / 60, 1),
+        "assumptions": "ESTIMATE ONLY: assumes 6 minutes of manual tracking/"
+                       "follow-up avoided per tracked action/commitment; "
+                       "validate against your own time log before quoting",
+    }
+    return result
+
+
+def doctor(db_path="chief.db", schedule_path=None):
+    checks = []
+    version = sys.version_info
+    checks.append(("python>=3.10", version >= (3, 10),
+                   f"Python {version.major}.{version.minor}.{version.micro}; "
+                   "fix: install Python 3.10+"))
+    parent = Path(db_path).expanduser().parent
+    writable = parent.exists() and _writable(parent)
+    checks.append(("register directory writable", writable,
+                   f"{parent}; fix: choose a writable --db path"))
+    try:
+        schedule = load_schedule(schedule_path)
+        valid = all("name" in j and "cadence_hours" in j for j in schedule["jobs"])
+        detail = f"{len(schedule['jobs'])} jobs configured"
+    except Exception as exc:
+        valid, detail = False, f"schedule invalid: {exc}; fix: repair the JSON"
+    checks.append(("schedule config valid", valid, detail))
+    try:
+        reg = Register(db_path)
+        integrity = reg.conn.execute("PRAGMA integrity_check").fetchone()[0]
+        reg.close()
+        checks.append(("register integrity", integrity == "ok",
+                       f"integrity_check={integrity}"))
+    except Exception as exc:
+        checks.append(("register integrity", False,
+                       f"{exc}; fix: move the db file aside and re-init"))
+    return checks
+
+
+def _writable(path):
+    try:
+        probe = Path(path) / ".chief-write-probe"
+        probe.write_text("ok")
+        probe.unlink()
+        return True
+    except OSError:
+        return False
+
+
+# ------------------------------------------------------- related-work fold-ins
+# Mechanisms adapted (original implementation) from public AI-CEO topic
+# projects; see RELATED-WORK.md at the repository root for credit and for
+# what was deliberately rejected.
+
+EXTRA_SCHEMA = """
+CREATE TABLE IF NOT EXISTS costs(
+  id INTEGER PRIMARY KEY, ts TEXT NOT NULL, role TEXT NOT NULL,
+  amount REAL NOT NULL, detail TEXT);
+CREATE TABLE IF NOT EXISTS polls(
+  key TEXT PRIMARY KEY, count INTEGER NOT NULL DEFAULT 0, updated_at TEXT);
+"""
+
+
+def _ensure_extra(register):
+    register.conn.executescript(EXTRA_SCHEMA)
+    register._commit()
+
+
+def audit_jsonl(register):
+    """Audit log as a streamable JSONL event feed (one event per line)."""
+    rows = register.conn.execute(
+        "SELECT ts,action,detail FROM audit ORDER BY id").fetchall()
+    return "\n".join(json.dumps({"ts": r[0], "action": r[1], "detail": r[2]})
+                     for r in rows)
+
+
+def process_inbox(register, inbox_dir, now=None):
+    """Directive inbox: files dropped in inbox/ are imported as records on
+    the next run, then moved to inbox/processed/. Exactly-once via the
+    same record hashes as normal ingestion."""
+    inbox = Path(inbox_dir)
+    inbox.mkdir(parents=True, exist_ok=True)
+    processed_dir = inbox / "processed"
+    totals = {"files": 0, "records": 0, "extracted": 0, "added": 0, "merged": 0}
+    for path in sorted(inbox.iterdir()):
+        if path.is_dir() or path.suffix.lower() not in (".md", ".txt", ".json"):
+            continue
+        stats = import_records(register, load_records(path, source=f"inbox/{path.name}"),
+                               now=now)
+        totals["files"] += 1
+        for key in ("records", "extracted", "added", "merged"):
+            totals[key] += stats[key]
+        processed_dir.mkdir(exist_ok=True)
+        path.rename(processed_dir / path.name)
+    register.audit("inbox", json.dumps(totals), now or utcnow())
+    return totals
+
+
+def poll_guard(register, key, max_checks=3, now=None):
+    """Anti-polling protection: a task may be checked at most max_checks
+    times with no change; after that the system must move on and report,
+    not keep polling. Returns True if another check is allowed."""
+    _ensure_extra(register)
+    row = register.conn.execute(
+        "SELECT count FROM polls WHERE key=?", (key,)).fetchone()
+    count = row[0] if row else 0
+    if count >= max_checks:
+        register.audit("poll-blocked", f"{key}: {count} checks, moving on",
+                       now or utcnow())
+        return False
+    register.conn.execute(
+        "INSERT INTO polls VALUES(?,?,?) ON CONFLICT(key) "
+        "DO UPDATE SET count=count+1, updated_at=excluded.updated_at",
+        (key, 1, fmt_dt(now or utcnow())))
+    register._commit()
+    return True
+
+
+def reset_poll(register, key):
+    _ensure_extra(register)
+    register.conn.execute("DELETE FROM polls WHERE key=?", (key,))
+    register._commit()
+
+
+def record_cost(register, role, amount, detail="", now=None):
+    """Per-role, per-call cost recording (budget controls need the ledger)."""
+    _ensure_extra(register)
+    register.conn.execute(
+        "INSERT INTO costs(ts,role,amount,detail) VALUES(?,?,?,?)",
+        (fmt_dt(now or utcnow()), role, float(amount), detail))
+    register._commit()
+
+
+def cost_report(register, budgets=None):
+    """Per-role and total recorded cost vs optional budget caps.
+    budgets: {"daily_total": x, "per_role": {role: cap},
+              "outbound_daily_limit": n}"""
+    _ensure_extra(register)
+    rows = register.conn.execute(
+        "SELECT role, SUM(amount), COUNT(*) FROM costs GROUP BY role").fetchall()
+    per_role = {r[0]: {"spent": round(r[1], 4), "calls": r[2]} for r in rows}
+    total = round(sum(v["spent"] for v in per_role.values()), 4)
+    report = {"total_recorded": total, "per_role": per_role}
+    if budgets:
+        report["budgets"] = budgets
+        report["over_budget_roles"] = [
+            role for role, cap in (budgets.get("per_role") or {}).items()
+            if per_role.get(role, {}).get("spent", 0) > cap]
+        report["over_daily_total"] = bool(
+            budgets.get("daily_total") is not None
+            and total > budgets["daily_total"])
+    return report
+
+
+def add_decision(register, title, why="", options="", premises="",
+                 review_date=None, now=None):
+    """Decision journal entry: the WHY is a first-class field, with options
+    considered, premises, and an outcome slot filled in later."""
+    item_id, _ = register.add_item(
+        "decision", title, due=review_date, now=now, dedup=False,
+        meta={"why": why, "options": options, "premises": premises,
+              "outcome": None, "confidence": "observed"})
+    return item_id
+
+
+def record_decision_outcome(register, item_id, outcome, now=None):
+    item = register.get(item_id)
+    if not item or item["kind"] != "decision":
+        raise ValueError(f"item {item_id} is not a decision")
+    meta = json.loads(item["meta"] or "{}")
+    meta["outcome"] = outcome
+    register.conn.execute("UPDATE items SET meta=?, updated_at=? WHERE id=?",
+                          (json.dumps(meta), fmt_dt(now or utcnow()), item_id))
+    register._commit()
+    register.audit("decision-outcome", f"#{item_id}: {outcome}", now or utcnow())
+    return register.get(item_id)
+
+
+def priorities(register, now=None, limit=20):
+    """Single work queue: open actions/commitments ranked by blocked first,
+    then due date, then age. One queue is the source of truth."""
+    now = now or utcnow()
+    items = [i for i in register.list_items()
+             if i["kind"] in ("action", "commitment")
+             and i["status"] in OPEN_STATUSES]
+    def key(item):
+        due = parse_dt(item["due"]) or parse_dt("9999-12-31")
+        return (0 if item["status"] == "blocked" else 1, due, item["created_at"])
+    return sorted(items, key=key)[:limit]
+
+
+# Source-trust x action-governance tiers: who a message came from decides
+# what the system may do with it, before content is even considered.
+TRUST_TIERS = {
+    "external": {"access": "read-only", "actions": "notify"},
+    "known": {"access": "limited", "actions": "notify"},
+    "owner": {"access": "full", "actions": "approve"},
+}
+ACTION_GOVERNANCE = ("auto", "notify", "approve")
+
+# Financial-intelligence tiers: how far the system goes with money data.
+FINANCIAL_TIERS = {
+    "A": "report only: collect, reconcile, present",
+    "B": "anomaly detection plus recommendation; human decides",
+    "C": "budget management inside a pre-approved envelope; hard cap stops it",
+}
+
+
+# ------------------------------------------------------- autonomous company
+COMPANY_SCHEMA = """
+CREATE TABLE IF NOT EXISTS vision(
+  id INTEGER PRIMARY KEY CHECK(id=1), statement TEXT, constants TEXT,
+  non_goals TEXT, values_lines TEXT, risk_appetite TEXT,
+  capital_envelope TEXT, horizon TEXT, success TEXT, failure TEXT,
+  updated_at TEXT);
+CREATE TABLE IF NOT EXISTS diagnosis(
+  id INTEGER PRIMARY KEY, area TEXT NOT NULL, score REAL,
+  evidence TEXT, observed_at TEXT);
+"""
+DIAGNOSIS_AREAS = ("people_org", "product", "customers", "revenue_cash",
+                   "operations", "data_quality", "commitments_risks",
+                   "market_position")
+
+
+def _ensure_company(register):
+    register.conn.executescript(COMPANY_SCHEMA)
+    register._commit()
+
+
+def set_vision(register, statement, constants="", non_goals="",
+               values_lines="", risk_appetite="", capital_envelope="",
+               horizon="", success="", failure="", now=None):
+    """The owner conveys vision only; this record makes it operational.
+    Ambiguities belong in decision cards, not in silent defaults."""
+    _ensure_company(register)
+    register.conn.execute(
+        "INSERT OR REPLACE INTO vision VALUES(1,?,?,?,?,?,?,?,?,?,?)",
+        (statement, constants, non_goals, values_lines, risk_appetite,
+         capital_envelope, horizon, success, failure, fmt_dt(now or utcnow())))
+    register._commit()
+    register.audit("vision", statement[:120], now or utcnow())
+    return get_vision(register)
+
+
+def get_vision(register):
+    _ensure_company(register)
+    row = register.conn.execute("SELECT * FROM vision WHERE id=1").fetchone()
+    return dict(row) if row else None
+
+
+def add_diagnosis_entry(register, area, score=None, evidence=None,
+                        observed_at=None, now=None):
+    """Health-scorecard entry. A score without evidence is rejected;
+    unknown areas stay unscored, never invented."""
+    _ensure_company(register)
+    if area not in DIAGNOSIS_AREAS:
+        raise ValueError(f"unknown diagnosis area: {area}")
+    if score is not None:
+        if not 0 <= float(score) <= 5:
+            raise ValueError("score must be 0-5")
+        if not evidence:
+            raise ValueError("a diagnosis score requires evidence; "
+                             "leave unknown areas unscored")
+    cur = register.conn.execute(
+        "INSERT INTO diagnosis(area,score,evidence,observed_at) VALUES(?,?,?,?)",
+        (area, score, evidence, observed_at or fmt_dt(now or utcnow())))
+    register._commit()
+    return cur.lastrowid
+
+
+def diagnosis_scorecard(register):
+    _ensure_company(register)
+    latest = {}
+    for row in register.conn.execute(
+            "SELECT * FROM diagnosis ORDER BY id"):
+        latest[row["area"]] = dict(row)
+    areas = []
+    for area in DIAGNOSIS_AREAS:
+        entry = latest.get(area)
+        areas.append({"area": area,
+                      "score": entry["score"] if entry else None,
+                      "evidence": entry["evidence"] if entry else None,
+                      "status": "scored" if entry and entry["score"] is not None
+                                else "unknown"})
+    scored = [a["score"] for a in areas if a["score"] is not None]
+    return {"areas": areas, "scored_areas": len(scored),
+            "unknown_areas": len(areas) - len(scored),
+            "mean_score": round(sum(scored) / len(scored), 2) if scored else None}
+
+
+def board_report(register, now=None):
+    """One-page board report to the owner: progress vs vision, cash
+    (unknown unless recorded — never invented), risks, decisions needed.
+    Reserved matters only; everything else is handled and reported."""
+    now = now or utcnow()
+    vision = get_vision(register)
+    scorecard = diagnosis_scorecard(register)
+    m = metrics(register, now=now)
+    risks = [i for i in register.list_items(kind="risk")
+             if i["status"] in OPEN_STATUSES]
+    queue = register.decision_queue(now=now)
+    watch = [i for i in register.list_items(kind="watchlist")
+             if i["status"] in OPEN_STATUSES]
+    lines = [f"# Board report ({now.strftime('%Y-%m-%d')})", "",
+             "## Vision",
+             vision["statement"] if vision else "Not recorded. Vision intake required.",
+             "", "## Diagnosis health",
+             f"Scored areas: {scorecard['scored_areas']}/{len(DIAGNOSIS_AREAS)}"
+             + (f", mean {scorecard['mean_score']}/5" if scorecard["mean_score"] is not None else "")
+             + f"; unknown areas: {scorecard['unknown_areas']} (unscored, not guessed)"]
+    lines += [f"- {a['area']}: {a['score'] if a['score'] is not None else 'unknown'}"
+              + (f" — {a['evidence']}" if a["evidence"] else "")
+              for a in scorecard["areas"]]
+    lines += ["", "## Progress",
+              f"Items tracked: {m['items_total']} ({m['by_status']}); "
+              f"stale: {m['stale_7d']}; blocked: {m['blocked']}; "
+              f"conflicts open: {m['conflicts_open']}",
+              "", "## Cash",
+              "Unknown in the register. Cash figures come from the finance "
+              "system of record, never estimated here.",
+              "", "## Risks",
+              *([f"- {r['title']}" for r in risks] or ["- None recorded."]),
+              "", "## Watchlist",
+              *([f"- {w['title']}" for w in watch] or ["- None recorded."]),
+              "", "## Decisions needed (reserved matters)",
+              *([f"- [{q['kind']}] {q['title']} (age {q['age_days']}d)"
+                 for q in queue] or ["- None. The company runs inside its mandate."])]
+    return "\n".join(lines)

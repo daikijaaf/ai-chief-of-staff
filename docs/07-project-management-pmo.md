@@ -204,3 +204,8 @@ presentations. And the whole PMO loop — extraction, stale detection,
 follow-up, status — runs autonomously on the cadence and charter in
 [09-autonomous-operations.md](09-autonomous-operations.md), bringing
 the principal only approval-gated items and the weekly status.
+
+Runnable core: the [starter](../starter/README.md) implements this
+chapter's register, extraction, deduplication, conflict surfacing,
+stale detection, and decision queue against file imports, with a
+synthetic demo measuring the mechanics.
