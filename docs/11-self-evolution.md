@@ -315,3 +315,39 @@ therefore stays: accumulate complete fields first (owner, due,
 source timestamp on every item), keep labels weighted and
 append-only, and only then learn weights from non-circular
 snapshots taken before outcomes are known.
+
+## Scaling labeled data: the 1,000,000x question
+
+Current labeled set: 666 lines. 1,000,000x is 666,000,000 lines.
+Measured unit economics from the v1.8.0 external-data run: about
+$0.31 for 481 API-generated/labeled lines, i.e. about $0.00064 per
+line. At that rate 666M lines via API cost roughly $430,000 and,
+more importantly, teach mostly the generating model's distribution.
+API labeling at 1e6x is neither affordable nor the bottleneck worth
+paying for. The tiers that make sense:
+
+| Tier | Lines | Method | Cost | Time | Quality |
+|---|---|---|---|---|---|
+| 10x | 6,660 | API generation + blind relabel | ~$4 | minutes | model-distribution, agreement-checked |
+| 100x | 66,600 | API + template mix | ~$40 | under an hour | same, wider slot coverage |
+| 1,000x | 666,000 | template generation + weak supervision | ~$0 | under a minute locally (measured below) | labels known by construction; teaches template distribution only |
+| 1,000,000x | 666,000,000 | template/weak/self-labeling with confidence filtering | ~$0 compute-local | ~8-9 hours single machine at measured rate; ~165 GB SQLite | volume without new information; value is regression/throughput, not accuracy |
+
+Prototype: `starter/eval/scale_pipeline.py` (EN/JA templates x slots,
+labels by construction, weak-label agreement vs the rule extractor,
+confidence discounted on disagreement, hash dedup, streaming batched
+SQLite writes, no API). Measured on the build machine:
+100,000 lines in 3.0s (33,828 lines/s, 24.8 MB); 1,000,000 lines in
+45.5s (21,957 lines/s, 248 MB, 248 bytes/line). Extrapolated 666M
+lines: about 8.4 hours and about 165 GB. Weak agreement was 1.000
+because the templates match documented marker conventions; that is
+a consistency check, not field accuracy.
+
+Quality gate at every tier: a small gold set (human or blind
+API-labeled, held out, never generated from the same templates)
+sampled for agreement before any scaled set is trusted. Self-labeling
+with confidence filtering sits between weak supervision and API
+labeling: the extractor labels unlabeled lines, only high-confidence
+assertions enter the ledger, and the gold sample measures drift.
+Volume is cheap; trustworthy labels are the scarce resource, so spend
+the API budget on gold and disagreement cases, not bulk.

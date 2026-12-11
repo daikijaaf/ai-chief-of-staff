@@ -3,6 +3,16 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.9.0
+
+- Data/labeling scale pipeline prototype (starter/eval/scale_pipeline.py):
+  EN/JA template generation, labels by construction, weak-label
+  agreement, confidence weighting, hash dedup, streaming SQLite.
+  Measured 100k lines in 3.0s and 1M lines in 45.5s locally, no API.
+  Scaling math and tiers (10x to 1,000,000x) in docs/11: API labeling
+  666M lines would cost roughly $430k at measured unit cost; template
+  volume is cheap but adds no new information; gold holdout gates quality.
+
 ## 1.8.0
 
 - External-data extraction evaluation (authorized API budget $50;

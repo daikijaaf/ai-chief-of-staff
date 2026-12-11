@@ -1,0 +1,14 @@
+{
+  "prototype": "starter/eval/scale_pipeline.py",
+  "api_unit_cost_usd_per_line": 0.00064,
+  "api_cost_666m_lines_usd_estimate": 430000,
+  "benchmarks": [
+    {"lines": 100000, "unique": 99996, "seconds": 2.956,
+     "lines_per_sec": 33828, "db_bytes": 24813568, "bytes_per_line": 248.1},
+    {"lines": 1000000, "unique": 999786, "seconds": 45.533,
+     "lines_per_sec": 21957, "db_bytes": 248086528, "bytes_per_line": 248.1}
+  ],
+  "extrapolated_666m": {"hours_single_machine": 8.4, "db_gb": 165},
+  "weak_agreement": 1.0,
+  "caveat": "Template labels known by construction; weak agreement is consistency, not field accuracy. Gold holdout gates quality."
+}
