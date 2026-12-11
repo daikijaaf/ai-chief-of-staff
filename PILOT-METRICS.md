@@ -156,3 +156,29 @@ dates, small movement is the designed behavior, not a failure.
 Limits unchanged: day-one pilot, small N, ground truth covers
 17.1% of items (due date present), extraction precision/recall on
 real chat NOT measured.
+
+## External-style capability benchmark (2026-12-12)
+
+Original synthetic tasks only (`starter/eval/external_benchmark.py`);
+no IQ/EQ test items reproduced. Scores are proxy percentages, NOT
+IQ or EQ: no normed population, no standardization, and the system
+under test is software components, not a person. API spend: $0
+(all deterministic, local).
+
+- Reasoning (premise deduction, 10 cases): 100%
+- Context/premise reading (3 cases): 100%
+- Extraction (500 held-out lines, rule extractor): precision
+  0.995, recall 0.458, F1 62.7%
+- Prediction (60 synthetic items scored before due dates):
+  ranking AUC 1.000. Caveat: outcomes were generated from the
+  same risk factors the predictor uses, so this verifies ranking
+  plumbing, not foresight.
+- Social routing (4 synthetic scenarios): 75%. One irreversible
+  decision did not land in the owner queue as expected; routing
+  discipline, not empathy, is what this measures.
+- Mean proxy: 87.5%
+
+Limits: tiny case counts except extraction; synthetic labels;
+same-model caveat on extraction data; prediction design circular.
+Real capability evidence still requires real-chat labels and
+weeks of pilot outcomes.
