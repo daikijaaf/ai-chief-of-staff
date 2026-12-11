@@ -925,7 +925,7 @@ def import_records(register, records, extractor=None, now=None,
                 meta.setdefault("confidence",
                                 "guessing" if item.needs_confirmation else "observed")
                 try:
-                    _, merged = register.add_item(
+                    item_id, merged = register.add_item(
                         item.kind, item.title, owner=item.owner, due=item.due,
                         source_ref=source_ref, source_ts=record.timestamp,
                         needs_confirmation=item.needs_confirmation or force_confirmation, meta=meta,
@@ -938,6 +938,25 @@ def import_records(register, records, extractor=None, now=None,
                 stats["merged" if merged else "added"] += 1
                 if item.needs_confirmation or force_confirmation:
                     stats["needs_confirmation"] += 1
+                if item.kind not in ("decision", "action", "commitment"):
+                    # The premise gate rejects work-creating kinds;
+                    # question/risk/watchlist items enter unchecked,
+                    # so flag conflicts at ingestion instead of
+                    # letting them sit unexamined (capability sprint).
+                    violations = register.check_premises(item.title)
+                    if violations:
+                        register.add_label(
+                            item_id, "premise-conflict", weight=0.9,
+                            source="premise-scan", source_trust=0.8,
+                            now=now)
+                        register.record_event(
+                            "premise-conflict", item_id,
+                            f"item #{item_id} ingested with premise "
+                            f"conflict: " + ", ".join(
+                                f"#{v['id']} ({v['subject']})"
+                                for v in violations), now=now)
+                        stats["premise_flagged"] = \
+                            stats.get("premise_flagged", 0) + 1
             register.mark_record(record.source, record.hash,
                                  watermark=record.timestamp, now=now)
     register.audit("import", json.dumps(stats), now)
@@ -1083,7 +1102,43 @@ def _feature_strengths(register, item, now):
             x[f"label:{label}"] = vector[label]
     if not event_count:
         x["no_events"] = 1.0
+    similar = similar_overdue_strength(register, item, vector, now)
+    if similar:
+        x["similar_overdue"] = similar
     return x, vector, event_count
+
+
+def similar_overdue_strength(register, item, vector, now):
+    """Max cosine similarity between this item's label vector and
+    past overdue items' label vectors (open past due, or completed
+    late), excluding itself. 0 when either side has no labels.
+    Case-based context, not a causal feature: it says 'items labeled
+    like this went late before', nothing stronger."""
+    if not vector:
+        return 0.0
+    best = 0.0
+    for other in register.list_items():
+        if other["id"] == item["id"]:
+            continue
+        due = parse_dt(other["due"])
+        if due is None:
+            continue
+        closed = parse_dt(other["closed_at"]) or parse_dt(
+            other["updated_at"])
+        overdue = (due < now and other["status"] in OPEN_STATUSES) or (
+            other["status"] in ("done", "closed")
+            and closed is not None and closed > due)
+        if not overdue:
+            continue
+        other_vector = register.label_vector(other["id"], now=now)
+        if not other_vector:
+            continue
+        dot = sum(vector[k] * other_vector.get(k, 0.0) for k in vector)
+        norm = (math.sqrt(sum(v * v for v in vector.values()))
+                * math.sqrt(sum(v * v for v in other_vector.values())))
+        if norm:
+            best = max(best, dot / norm)
+    return round(best, 4)
 
 
 _raw_score = raw_score  # kept for internal callers; see chief.prediction

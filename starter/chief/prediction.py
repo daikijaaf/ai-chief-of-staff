@@ -24,6 +24,12 @@ INITIAL_WEIGHTS = {
     "missing_owner": 0.10, "no_events": 0.05,
     "label:overdue-risk": 0.15, "label:stale-risk": 0.15,
     "label:decision-pending": 0.15, "label:premise-violation": 0.15,
+    # Context feature (2026-12-12): cosine similarity of the item's
+    # label vector to past overdue items' vectors. Case-based, not
+    # causal; overdue items are defined by their due dates, so this
+    # feature can echo label patterns that correlate with lateness
+    # without predicting it. Weight moves online like the rest.
+    "similar_overdue": 0.15,
 }
 # Online-update hyper-parameters, chosen for small N: a tiny learning
 # rate, shrinkage n/(n+50) so a handful of outcomes barely moves

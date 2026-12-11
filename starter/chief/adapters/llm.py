@@ -98,3 +98,56 @@ class LLMExtractor(Extractor):
         except Exception:
             self.fallbacks += 1
             return self.fallback.extract(text)
+
+
+def _ambiguous(items):
+    """Rule output that should not be trusted alone: nothing found,
+    or an action/commitment missing owner or due, or anything the
+    rules themselves flagged needs_confirmation."""
+    if not items:
+        return True
+    return any(i.needs_confirmation
+               or (i.kind in ("action", "commitment")
+                   and not (i.owner and i.due)) for i in items)
+
+
+class HybridExtractor(Extractor):
+    """Rules first, LLM for what rules miss or leave ambiguous.
+
+    Measured 2026-12-12 on the 209-line natural held-out set
+    (LLM-generated lines, not real chat): rules alone precision
+    1.000 / recall 0.682; LLM alone (chunked, shuffled) 0.961 /
+    0.972; rule-first hybrid 0.978 / 0.989. One unchunked
+    209-line batch call collapsed to 0.380/0.380 (alignment
+    failure), so batching must stay small; per-record calls here
+    avoid that failure mode at higher unit cost.
+
+    Merge rule: rule items are kept verbatim (their precision is
+    the asset); LLM items are added only when their (kind,
+    normalized title) is new. LLM failure falls back to the rule
+    result, counted. Cost control: the LLM is called only for
+    ambiguous records, never for clean rule hits.
+    """
+
+    def __init__(self, llm=None, rules=None):
+        self.llm = llm or LLMExtractor()
+        self.rules = rules or RuleExtractor()
+        self.llm_calls = 0
+        self.rule_only = 0
+
+    def extract(self, text):
+        rule_items = self.rules.extract(text)
+        if not _ambiguous(rule_items):
+            self.rule_only += 1
+            return rule_items
+        self.llm_calls += 1
+        llm_items = self.llm.extract(text)
+        seen = {(i.kind, " ".join(i.title.lower().split()))
+                for i in rule_items}
+        merged = list(rule_items)
+        for item in llm_items:
+            key = (item.kind, " ".join(item.title.lower().split()))
+            if key not in seen:
+                seen.add(key)
+                merged.append(item)
+        return merged

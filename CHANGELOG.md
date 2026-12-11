@@ -3,6 +3,31 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.13.0
+
+- Capability sprint aimed at the measured gaps (extraction recall
+  0.682 natural, 83% missing due dates, premise misses, unproven
+  prediction). HybridExtractor: rules first, LLM only for missed or
+  ambiguous records, rule items kept verbatim. Measured on the
+  209-line natural held-out set (LLM-generated, not real chat):
+  rules 1.000/0.682, LLM alone chunked+shuffled 0.961/0.972,
+  hybrid 0.978/0.989 (precision/recall). One unchunked 209-line
+  batch call collapsed to 0.380/0.380; batching must stay small.
+  API usage this sprint 7,529 input / 1,181 output tokens,
+  estimated about $0.07.
+- Missing-field proposals (`propose-fields`): due/owner/source_ts
+  inferred from context with confidence and basis, applied only to
+  empty fields above a confidence floor, provenance in meta,
+  needs_confirmation kept unless high-confidence. Accuracy of the
+  confidence numbers is unmeasured.
+- Premise conflicts flagged at ingestion for question/risk/
+  watchlist items (previously unchecked) plus `premise-scan` over
+  existing open items; weighted label + event, idempotent 24h.
+- Prediction gains a similar_overdue context feature (label-vector
+  cosine to past overdue items), weight online-updated like the
+  rest; case-based, not causal, quality still unmeasured.
+- Starter tests: 78.
+
 ## 1.12.3
 
 - External review (80/100, cloned and ran tests/demo) fixes:

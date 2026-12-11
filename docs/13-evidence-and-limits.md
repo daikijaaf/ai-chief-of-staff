@@ -70,7 +70,17 @@ from the held-out set), but the same model generated and
 labeled, so that is agreement, not field accuracy. Conclusion:
 rules alone miss most natural phrasing; the LLM extractor or
 marker discipline must close the gap. Real-chat accuracy remains
-unmeasured.
+unmeasured. Hybrid extraction measured 2026-12-12 on the same
+209-line held-out set: LLM alone (claude-opus-4-5, 25-line shuffled
+chunks) precision 0.961 / recall 0.972; rule-first hybrid (rules
+kept, LLM only where rules miss) 0.978 / 0.989, vs rules alone
+1.000 / 0.682. A single unchunked 209-line batch call collapsed to
+0.380 / 0.380 (alignment failure): batch size is a correctness
+parameter, not just a cost one. Caveats unchanged: lines are
+LLM-generated and the evaluating model family overlaps the
+generator, so this is agreement on synthetic natural phrasing, not
+field accuracy. Sprint API usage 7,529 input / 1,181 output
+tokens, estimated about $0.07.
 
 Multilingual coverage (2026-12-12): template sets for en/ar/zh/fr/es
 (84 tuning + 84 held-out lines per language, disjoint topics and

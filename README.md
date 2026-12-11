@@ -144,6 +144,9 @@ with remaining gaps named. Positioning vs AI-CEO projects:
 | Decision proxy tiers, audit reversible flag | Implemented as classification + journal; the agent taking proxy decisions is the adopter's harness |
 | Solomon's-paradox third-person framing | Design + prompt discipline; no measurement that it improves LLM judgment (see docs/13) |
 | Webhook / Graph / LLM adapters | Implemented, mock-tested; no live tenant exercised |
+| Hybrid extraction (rules first, LLM for missed/ambiguous) | Implemented, tested; measured precision 0.978 / recall 0.989 on the 209-line natural held-out set (LLM-generated, not real chat; docs/13) |
+| Missing-field proposals (due/owner/source with confidence + basis) | Implemented, tested (`propose-fields`); proposals never overwrite, weak ones are not auto-applied; confidence is judgment-calibrated, accuracy unmeasured |
+| Premise conflict flagging at ingestion + `premise-scan` | Implemented, tested; same keyword tripwire as the gate |
 | Autonomous company, market monitoring at scale | Design with runnable diagnosis/reporting core; not proof |
 | Live pilot | Day-one pilot running in the author's operation; findings folded back, outcome numbers not yet meaningful |
 

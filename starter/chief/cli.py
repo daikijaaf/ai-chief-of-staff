@@ -142,6 +142,12 @@ def main(argv=None):
     p.add_argument("--limit", type=int, default=20)
     sub.add_parser("weights-show")
     sub.add_parser("weights-update")
+    p = sub.add_parser("propose-fields"); p.add_argument("item_id", type=int)
+    p.add_argument("--context", default=""); p.add_argument("--author")
+    p.add_argument("--apply", action="store_true",
+                   help="apply proposals >= --min-confidence to empty fields")
+    p.add_argument("--min-confidence", type=float, default=0.6)
+    sub.add_parser("premise-scan")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
     p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
@@ -315,6 +321,21 @@ def main(argv=None):
             print(json.dumps(core.get_weights(reg), indent=2))
         elif args.cmd == "weights-update":
             print(json.dumps(core.update_weights(reg, now=now), indent=2))
+        elif args.cmd == "propose-fields":
+            from . import capability
+            proposals = capability.propose_missing_fields(
+                reg, args.item_id, context_text=args.context,
+                author=args.author, now=now)
+            result = {"proposals": proposals}
+            if args.apply:
+                result["applied"] = capability.apply_proposals(
+                    reg, args.item_id, proposals,
+                    min_confidence=args.min_confidence, now=now)
+            print(json.dumps(result, indent=2))
+        elif args.cmd == "premise-scan":
+            from . import capability
+            print(json.dumps(capability.premise_flag_scan(reg, now=now),
+                             indent=2))
         elif args.cmd == "decision-outcome":
             item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
             print(f"decision #{item['id']} outcome recorded")
