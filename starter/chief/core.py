@@ -75,7 +75,13 @@ def fmt_dt(value):
 
 
 def normalize_title(title: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+    # Unicode word characters, not ASCII only: an ASCII-only class
+    # strips Japanese titles to "" and every such item then looks
+    # like a duplicate of every other (pilot gaps #70/#82).
+    normalized = re.sub(r"[^\w]+", " ", title.lower(),
+                        flags=re.UNICODE).strip()
+    # Punctuation-only titles must not all collapse to "" and merge.
+    return normalized or title.strip().lower()
 
 
 def label_decay(age_days: float, half_life_days: float = 30.0) -> float:
@@ -136,6 +142,11 @@ CREATE INDEX IF NOT EXISTS events_type ON events(event_type, id);
 CREATE TABLE IF NOT EXISTS prediction_weights(
   feature TEXT PRIMARY KEY, weight REAL NOT NULL, initial REAL NOT NULL,
   updates INTEGER NOT NULL DEFAULT 0, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS predictions(
+  id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL,
+  predicted_at TEXT NOT NULL, score REAL NOT NULL, basis TEXT,
+  model TEXT);
+CREATE INDEX IF NOT EXISTS predictions_item ON predictions(item_id, id);
 """
 
 
@@ -155,7 +166,20 @@ class Register:
         cols = [r[1] for r in self.conn.execute("PRAGMA table_info(audit)")]
         if "reversible" not in cols:
             self.conn.execute("ALTER TABLE audit ADD COLUMN reversible INTEGER")
+        # Migration: registers created with the old ASCII-only
+        # normalize_title stored "" for Japanese titles, so distinct
+        # items dedup-merged into each other. Recompute every stored
+        # key with the Unicode rule on open; idempotent.
+        stale = [(row[0], normalize_title(row[1]))
+                 for row in self.conn.execute(
+                     "SELECT id,title,normalized FROM items")
+                 if row[2] != normalize_title(row[1])]
+        for item_id, normalized in stale:
+            self.conn.execute(
+                "UPDATE items SET normalized=? WHERE id=?",
+                (normalized, item_id))
         self.conn.commit()
+        self.migrated_normalized = len(stale)
         self._batch_depth = 0
 
     def _commit(self):
@@ -390,9 +414,15 @@ class Register:
             if item["status"] not in OPEN_STATUSES:
                 continue
             if item["kind"] == "question" or item["needs_confirmation"] or item["status"] == "blocked":
+                # Age from the source date when known; created_at is
+                # only registration time (seeded items share it), so
+                # flag that basis instead of presenting it as age.
+                source = parse_dt(item.get("source_ts"))
                 created = parse_dt(item["created_at"])
+                basis = source or created
                 item = dict(item)
-                item["age_days"] = (now - created).days if created else None
+                item["age_days"] = (now - basis).days if basis else None
+                item["age_basis"] = "source_ts" if source else "created_at_unmeasured"
                 queue.append(item)
         return sorted(queue, key=lambda x: -(x["age_days"] or 0))
 
@@ -428,18 +458,31 @@ class Register:
     # "pork" also triggers on ham/bacon; unknown synonyms still slip
     # through, and that limit is documented rather than hidden.
     PREMISE_SYNONYMS = {
-        "pork": ("ham", "bacon", "sausage", "prosciutto", "pepperoni"),
-        "meat": ("beef", "pork", "chicken", "lamb", "ham", "bacon", "steak"),
-        "fish": ("sashimi", "sushi", "tuna", "salmon", "shrimp", "seafood"),
         "seafood": ("fish", "shrimp", "sashimi", "sushi", "crab", "oyster"),
         "dairy": ("cheese", "milk", "butter", "cream", "yogurt"),
         "cheese": ("dairy",),
         "alcohol": ("beer", "wine", "sake", "whisky", "whiskey", "vodka"),
         "nuts": ("peanut", "almond", "walnut", "cashew"),
         "gluten": ("wheat", "bread", "pasta", "flour"),
+        # Japanese equivalents, so an English keyword premise also
+        # trips on Japanese text (and vice versa below).
+        "pork": ("ham", "bacon", "sausage", "prosciutto", "pepperoni",
+                 "豚肉", "ハム", "ベーコン"),
+        "fish": ("sashimi", "sushi", "tuna", "salmon", "shrimp",
+                 "seafood", "魚", "刺身", "寿司"),
+        "meat": ("beef", "pork", "chicken", "lamb", "ham", "bacon",
+                 "steak", "肉", "牛肉", "鶏肉", "豚肉"),
+        "豚肉": ("pork", "ham", "bacon"),
+        "魚": ("fish", "sashimi", "sushi"),
+        "肉": ("meat", "beef", "pork", "chicken"),
     }
     _NEGATORS = ("avoid", "no", "not", "never", "without", "exclude",
                  "excluding", "free of", "skip", "omit", "hold the")
+    # Japanese prohibition markers and the override that cancels them
+    # ("prohibited, but we decided to serve it" is a violation).
+    _JA_NEGATORS = ("禁止", "避け", "抜き", "なし", "無し", "出さない",
+                    "使わない", "入れない")
+    _JA_OVERRIDE = ("だが", "しかし", "でも", "けれど", "けど")
 
     def check_premises(self, text):
         """Return list of premise violations for text.
@@ -448,7 +491,7 @@ class Register:
         two refinements: common synonyms expand each keyword, and a
         match inside a negation window ("avoid pork", "no fish",
         "pork-free") does not count, so compliant text passes. Limits,
-        stated plainly: negation is a 4-word window heuristic, synonyms
+        stated plainly: negation is a 2-word window heuristic, synonyms
         are a small fixed table, and paraphrase still evades the gate.
         It is a tripwire, not proof of compliance."""
         violations = []
@@ -468,14 +511,35 @@ class Register:
                     matches = list(re.finditer(re.escape(keyword), lowered))
                 hit = False
                 for m in matches:
-                    before = lowered[max(0, m.start() - 40):m.start()]
+                    before = lowered[max(0, m.start() - 60):m.start()]
                     after = lowered[m.end():m.end() + 6]
                     segment = re.split(r"[.;!?\n]", before)[-1]
-                    window = " ".join(segment.split()[-4:])
+                    # Negation scope is the two words directly before
+                    # the keyword ("avoid pork", "free of pork",
+                    # "hold the pork"). A wider window let "avoid
+                    # chicken, serve pork" pass: the negator governed
+                    # chicken, not pork (competition review).
+                    window = " ".join(segment.split()[-2:])
+                    wider = " ".join(segment.split()[-4:])
                     if after.startswith("-free") or after.startswith(" free"):
                         continue
+                    # Double negation cancels the excuse: "do not
+                    # avoid pork" is an instruction to serve it.
+                    if re.search(r"\b(?:do not|don't|dont|never|not)\s+"
+                                 r"(?:avoid|exclude|skip|omit)\b", wider):
+                        hit = True
+                        break
                     if any(re.search(rf"\b{re.escape(n)}\b", window)
                            for n in self._NEGATORS):
+                        continue
+                    # Japanese prohibition near the keyword excuses it,
+                    # unless an override ("but...") cancels the
+                    # prohibition in the same text.
+                    ja_window = lowered[max(0, m.start() - 12):
+                                        m.end() + 12]
+                    if any(n in ja_window for n in self._JA_NEGATORS) \
+                            and not any(o in lowered
+                                        for o in self._JA_OVERRIDE):
                         continue
                     hit = True
                     break
@@ -544,19 +608,41 @@ class Register:
         past only for decay purposes; assertions after `now` are
         excluded, so a past evaluation set can be reconstructed."""
         now = now or utcnow()
-        scores: dict[str, float] = {}
+        # One source, one vote: only the latest assertion per
+        # (label, source) counts, so a chatty auto-labeler cannot
+        # outvote a human by repetition. Priority human > supervisor
+        # > auto: when a higher-priority source has asserted on a
+        # label, lower-priority assertions on that label are ignored
+        # (history still records them; state follows the priority).
+        def rank(source):
+            s = (source or "").lower()
+            if s in ("manual", "human", "owner"):
+                return 3
+            if s == "supervisor":
+                return 2
+            return 1  # auto, premise-scan, anything else
+        latest: dict[tuple, dict] = {}
         counts: dict[str, int] = {}
         for a in self.label_assertions(item_id):
             created = parse_dt(a["created_at"])
             if created is not None and created > now:
                 continue
+            counts[a["label"]] = counts.get(a["label"], 0) + 1
+            latest[(a["label"], a["source"])] = a  # later rows win
+        top_rank: dict[str, int] = {}
+        for (label, source) in latest:
+            top_rank[label] = max(top_rank.get(label, 0), rank(source))
+        scores: dict[str, float] = {}
+        for (label, source), a in latest.items():
+            if rank(source) < top_rank[label]:
+                continue
+            created = parse_dt(a["created_at"])
             age_days = ((now - created).total_seconds() / 86400.0
                         if created is not None else 0.0)
             effective = (a["weight"] * a["source_trust"]
                          * label_decay(age_days, half_life_days))
             sign = -1.0 if a["invalidates"] else 1.0
-            scores[a["label"]] = scores.get(a["label"], 0.0) + sign * effective
-            counts[a["label"]] = counts.get(a["label"], 0) + 1
+            scores[label] = scores.get(label, 0.0) + sign * effective
         scores = {k: v for k, v in scores.items() if v > 0}
         total = sum(scores.values())
         return {label: {"score": score,
@@ -798,6 +884,33 @@ _PATTERNS = [
 ]
 
 
+def _ja_owner_due(line):
+    """Japanese owner/due extraction. Owner from 担当：X / Xさんが /
+    Xさん、 forms; due from full dates (2026年12月20日, 2026/12/20,
+    2026-12-20). A month/day without a year is NOT guessed into a
+    year: it returns due=None and partial=True so the item is
+    flagged needs-confirmation instead of silently misdated."""
+    owner = None
+    m = re.search(r"担当\s*[：:]?\s*([^\s、,：:（）()]+?)(?:さん|氏)?"
+                  r"(?=[\s、,：:（）()]|$)", line)
+    if m:
+        owner = m.group(1)
+    if not owner:
+        m = re.search(r"([一-龥ぁ-んァ-ヶー]{2,})さん(?:が|は|、|,)", line)
+        if m:
+            owner = m.group(1)
+    due, partial = None, False
+    m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", line) or \
+        re.search(r"(\d{4})[/-](\d{1,2})[/-](\d{1,2})", line)
+    if m:
+        due = (f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-"
+               f"{int(m.group(3)):02d}")
+    elif re.search(r"(?:\d{1,2}月\d{1,2}日|\d{1,2}/\d{1,2})"
+                   r"(?:まで|締切|期限)", line):
+        partial = True
+    return owner, due, partial
+
+
 class RuleExtractor(Extractor):
     def extract(self, text):
         items = []
@@ -839,7 +952,12 @@ class RuleExtractor(Extractor):
             for kind, pattern in _PATTERNS:
                 m = pattern.match(line)
                 if m:
-                    items.append(Extracted(kind, m.group(1).strip()))
+                    title = m.group(1).strip()
+                    owner, due, partial = _ja_owner_due(line)
+                    meta = {"due_partial": True} if partial else {}
+                    items.append(Extracted(
+                        kind, title, owner=owner, due=due,
+                        needs_confirmation=partial, meta=meta))
                     break
         return items
 
@@ -910,7 +1028,7 @@ def load_records(path, source=None):
 
 
 def import_records(register, records, extractor=None, now=None,
-                   force_confirmation=False):
+                   force_confirmation=False, trust_tier="owner"):
     """Exactly-once import: already-processed records are skipped via
     per-source hashes; the source watermark advances to the newest
     timestamp seen. Returns measured counts.
@@ -942,6 +1060,19 @@ def import_records(register, records, extractor=None, now=None,
                 stats["by_kind"][item.kind] = stats["by_kind"].get(item.kind, 0) + 1
                 if item.status_hint:
                     existing = register.find_by_title(item.title, kind=item.kind)
+                    if existing and trust_tier != "owner":
+                        # Trust tier: an external/known source saying
+                        # "Done: X" must not complete an existing
+                        # item. Record a conflict for owner review;
+                        # the item stays open.
+                        register._conflict(
+                            existing["id"],
+                            f"{trust_tier} source claims "
+                            f"'{item.status_hint}' for '{item.title}'; "
+                            "not applied without owner confirmation",
+                            source_ref, now)
+                        stats["conflicts"] = stats.get("conflicts", 0) + 1
+                        continue
                     if existing:
                         register.update_item(existing["id"], now=now,
                                              status=item.status_hint)
@@ -1007,6 +1138,12 @@ AUTO_LABEL_TRUST = 0.5
 # unreachable on real register data (max score below it, zero
 # escalations) while >=0.5 captured all known overdue items.
 HIGH_RISK_THRESHOLD = 0.5
+# Attention is finite: at most this many escalations per triage run,
+# and only for deadline/block risk, never on score alone.
+ESCALATION_CAP_PER_RUN = 5
+# Weight auto-update gate: below this many known outcomes, or with
+# only one outcome class present, weights do not move at all.
+WEIGHT_UPDATE_MIN_OUTCOMES = 30
 
 
 def _recent_auto_label(register, item_id, label, now, hours=24):
@@ -1025,8 +1162,8 @@ def auto_label(register, now=None):
     decision-pending; premise-violation events naming the item ->
     premise-violation; no update in 7+ days -> stale-risk. Source is
     'auto' with trust AUTO_LABEL_TRUST, below human assertions, so a
-    human label outweighs a derived one. Idempotent within 24h per
-    (item,label) so hourly runs do not flood the ledger."""
+    human label outweighs a derived one. Re-asserted only when the derived weight changes or 7 days
+    pass, so hourly runs do not flood the ledger."""
     now = now or utcnow()
     added = []
     # Prefetch in two queries instead of per-item/per-label lookups:
@@ -1035,14 +1172,17 @@ def auto_label(register, now=None):
         "SELECT item_id, COUNT(*) FROM events "
         "WHERE event_type='premise-violation' AND item_id IS NOT NULL "
         "GROUP BY item_id"))
+    # Re-assert only on change or after 7 days: an unchanged derived
+    # label re-asserted hourly floods the ledger and (before the
+    # one-source-one-vote rule) outvoted humans by repetition.
     recent_auto = {}
-    for item_id, label, last in register.conn.execute(
-            "SELECT item_id, label, MAX(created_at) FROM labels "
+    for item_id, label, last, weight in register.conn.execute(
+            "SELECT item_id, label, MAX(created_at), weight FROM labels "
             "WHERE source='auto' AND invalidates=0 "
             "GROUP BY item_id, label"):
         parsed = parse_dt(last)
-        if parsed is not None and now - parsed < timedelta(hours=24):
-            recent_auto[(item_id, label)] = True
+        if parsed is not None and now - parsed < timedelta(days=7):
+            recent_auto[(item_id, label)] = weight
     # One commit for the whole run; add_label/audit defer inside batch.
     with register.batch():
         for item in register.list_items():
@@ -1063,8 +1203,10 @@ def auto_label(register, now=None):
             if violations_by_item.get(item["id"]):
                 derived.append(("premise-violation", 0.9))
             for label, weight in derived:
-                if recent_auto.get((item["id"], label)):
-                    continue
+                last_weight = recent_auto.get((item["id"], label))
+                if last_weight is not None and \
+                        abs(last_weight - weight) < 1e-9:
+                    continue  # unchanged within 7 days: no re-assert
                 register.add_label(item["id"], label, weight=weight,
                                    source="auto",
                                    source_trust=AUTO_LABEL_TRUST,
@@ -1222,6 +1364,20 @@ def update_weights(register, now=None,
     if not samples:
         return {"updated": False, "reason": "no known outcomes",
                 "outcomes": 0, "weights": weights}
+    positives = sum(y for _, y, _, _ in samples)
+    if len(samples) < WEIGHT_UPDATE_MIN_OUTCOMES or positives == 0 \
+            or positives == len(samples):
+        # Gate (competition review): tiny or one-class outcome sets
+        # teach noise. Weights stay at their current values until
+        # >=30 outcomes with both late and on-time present.
+        return {"updated": False,
+                "reason": (f"weight gate: {len(samples)} outcomes "
+                           f"({positives} late / "
+                           f"{len(samples) - positives} on-time); need "
+                           f">={WEIGHT_UPDATE_MIN_OUTCOMES} with both "
+                           "classes"),
+                "outcomes": len(samples), "positives": positives,
+                "weights": weights}
     n = len(samples)
     steps = compute_weight_steps(
         [(y, strengths) for _, y, _, strengths in samples], weights,
@@ -1305,6 +1461,80 @@ def predict_all(register, now=None, limit=20):
     return sorted(preds, key=lambda x: -x["risk_score"])[:limit]
 
 
+def log_predictions(register, preds, now=None):
+    """Append predictions to the prediction log. A prediction only
+    counts as foresight if it was recorded before the outcome; the
+    backtest below enforces that by timestamp."""
+    now = now or utcnow()
+    with register.batch():
+        for pred in preds:
+            register.conn.execute(
+                "INSERT INTO predictions(item_id,predicted_at,score,"
+                "basis,model) VALUES(?,?,?,?,?)",
+                (pred["item_id"], fmt_dt(now), pred["risk_score"],
+                 json.dumps(pred["basis"]), pred.get("model", "")))
+    return len(preds)
+
+
+def prediction_backtest(register, now=None,
+                        threshold=HIGH_RISK_THRESHOLD):
+    """Score logged predictions against outcomes known by `now`.
+
+    Only predictions recorded strictly before the outcome moment
+    (close time, or due date for still-open overdue items) count;
+    later predictions are hindsight and excluded, with the excluded
+    count reported. Per item the earliest qualifying prediction is
+    used, so repeated logging cannot inflate the sample."""
+    now = now or utcnow()
+    rows = [dict(r) for r in register.conn.execute(
+        "SELECT * FROM predictions ORDER BY id")]
+    earliest, excluded = {}, 0
+    for row in rows:
+        item = register.get(row["item_id"])
+        if item is None:
+            excluded += 1
+            continue
+        outcome = _item_outcome(item, now)
+        if outcome is None:
+            excluded += 1
+            continue
+        y, as_of = outcome
+        predicted_at = parse_dt(row["predicted_at"])
+        # For open-overdue items the outcome moment is the due date:
+        # predicting after it is not foresight.
+        due = parse_dt(item["due"])
+        outcome_moment = due if (item["status"] in OPEN_STATUSES
+                                 and due) else as_of
+        if predicted_at is None or predicted_at >= outcome_moment:
+            excluded += 1
+            continue
+        if row["item_id"] not in earliest:
+            earliest[row["item_id"]] = (row["score"], y)
+    tp = fp = fn = tn = 0
+    for score, y in earliest.values():
+        flagged = score >= threshold
+        if flagged and y:
+            tp += 1
+        elif flagged:
+            fp += 1
+        elif y:
+            fn += 1
+        else:
+            tn += 1
+    n = tp + fp + fn + tn
+    return {
+        "predictions_logged": len(rows),
+        "scored_items": n,
+        "excluded_hindsight_or_unknown": excluded,
+        "threshold": threshold,
+        "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+        "precision": round(tp / (tp + fp), 3) if tp + fp else None,
+        "recall": round(tp / (tp + fn), 3) if tp + fn else None,
+        "note": "earliest pre-outcome prediction per item only; "
+                "small samples are not proof of foresight",
+    }
+
+
 # ------------------------------------------------------------------ scheduler
 DEFAULT_SCHEDULE = {
     "jobs": [
@@ -1368,9 +1598,23 @@ def run_job(register, job, out_dir=None, now=None, inbox_dir=None):
             # current dynamic weights.
             update_weights(register, now=now)
             preds = predict_all(register, now=now)
+            # Record predictions BEFORE outcomes are known, so a
+            # later backtest measures foresight, not hindsight.
+            log_predictions(register, preds, now=now)
+            # Escalation cap: score alone does not escalate. Only
+            # deadline/block risk (overdue, due soon, blocked, or the
+            # overdue-risk label) escalates, at most
+            # ESCALATION_CAP_PER_RUN per run, highest risk first.
             escalated = []
             for pred in preds:
-                if pred["risk_score"] >= HIGH_RISK_THRESHOLD and not \
+                if len(escalated) >= ESCALATION_CAP_PER_RUN:
+                    break
+                deadline_block = any(
+                    k in pred["basis"] for k in
+                    ("overdue", "due_soon", "blocked",
+                     "label:overdue-risk"))
+                if pred["risk_score"] >= HIGH_RISK_THRESHOLD \
+                        and deadline_block and not \
                         _recent_auto_label(register, pred["item_id"],
                                            "predicted-high-risk", now):
                     register.add_label(
@@ -1603,8 +1847,14 @@ def metrics(register, now=None, expected_titles=None):
         "blocked": len(register.aging_blockers(now)),
         "decision_queue": len(queue),
         "decision_queue_avg_age_days": (
-            round(sum(q["age_days"] or 0 for q in queue) / len(queue), 1)
-            if queue else 0),
+            round(sum(q["age_days"] or 0 for q in queue
+                      if q.get("age_basis") == "source_ts")
+                  / max(1, sum(1 for q in queue
+                               if q.get("age_basis") == "source_ts")), 1)
+            if any(q.get("age_basis") == "source_ts" for q in queue)
+            else None),
+        "decision_queue_age_unmeasured": sum(
+            1 for q in queue if q.get("age_basis") != "source_ts"),
         "conflicts_open": len(register.conflicts()),
         "needs_confirmation": sum(1 for i in items if i["needs_confirmation"]
                                   and i["status"] in OPEN_STATUSES),
@@ -1803,10 +2053,10 @@ def add_decision(register, title, why="", options="", premises="",
     item_id, _ = register.add_item(
         "decision", title, due=review_date, now=now, dedup=False,
         # The decision item itself enters the owner queue when
-        # irreversible (benchmark regression: previously only the
-        # companion question was flagged, so the decision read as
-        # not needing confirmation).
-        needs_confirmation=(reversible is False),
+        # irreversible (benchmark regression) AND when reversibility
+        # is unknown: unclassified must not read as safe to proxy
+        # (competition review). Only reversible=True stays out.
+        needs_confirmation=(reversible is not True),
         check_premises=False,
         meta={"why": why, "options": options, "premises": premises,
               "outcome": None, "confidence": "observed",
@@ -1859,8 +2109,12 @@ def self_diagnosis_log(register, now=None):
         praise.append("every open item carries due/source_ts; stale "
                       "counts cover the whole register")
     if m["decision_queue"]:
-        fixes.append(f"decision queue holds {m['decision_queue']} item(s), "
-                     f"avg age {m['decision_queue_avg_age_days']}d")
+        avg = m["decision_queue_avg_age_days"]
+        fixes.append(
+            f"decision queue holds {m['decision_queue']} item(s), "
+            + (f"avg age {avg}d over source-dated items, "
+               if avg is not None else "avg age unmeasured, ")
+            + f"{m['decision_queue_age_unmeasured']} without source_ts")
     else:
         praise.append("decision queue is empty")
     if corrections[0] and corrections[1] < corrections[0]:

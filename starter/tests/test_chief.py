@@ -715,7 +715,9 @@ class EventLabelPredictTest(unittest.TestCase):
     def test_weights_bounded_and_small_n_moves_small(self):
         self._seed_outcomes(1, 0)
         result = core.update_weights(self.reg, now=T1)
-        self.assertTrue(result["updated"])
+        # Weight gate: <30 outcomes (and one class) moves nothing.
+        self.assertFalse(result["updated"])
+        self.assertIn("weight gate", result["reason"])
         for f, w in core.get_weights(self.reg).items():
             self.assertLess(abs(w["weight"] - w["initial"]), 0.001, f)
         # Even an absurd learning rate cannot break the bounds.

@@ -115,7 +115,8 @@ def make_handler(register, token, schedule=None):
             with lock:
                 stats = core.import_records(
                     register, records,
-                    force_confirmation=(tier != "owner"))
+                    force_confirmation=(tier != "owner"),
+                    trust_tier=tier)
             stats["trust_tier"] = tier
             self._json(200, stats)
 

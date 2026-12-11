@@ -142,6 +142,7 @@ def main(argv=None):
     p.add_argument("--limit", type=int, default=20)
     sub.add_parser("weights-show")
     sub.add_parser("weights-update")
+    sub.add_parser("prediction-backtest")
     p = sub.add_parser("propose-fields"); p.add_argument("item_id", type=int)
     p.add_argument("--context", default=""); p.add_argument("--author")
     p.add_argument("--apply", action="store_true",
@@ -321,6 +322,9 @@ def main(argv=None):
             print(json.dumps(core.get_weights(reg), indent=2))
         elif args.cmd == "weights-update":
             print(json.dumps(core.update_weights(reg, now=now), indent=2))
+        elif args.cmd == "prediction-backtest":
+            print(json.dumps(core.prediction_backtest(reg, now=now),
+                             indent=2))
         elif args.cmd == "propose-fields":
             from . import capability
             proposals = capability.propose_missing_fields(

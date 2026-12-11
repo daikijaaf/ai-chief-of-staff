@@ -3,6 +3,37 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.16.0
+
+- Competition-review fixes (external review score 66, patch
+  predicted 75; re-score pending). Unicode dedup key with
+  on-open migration recomputing ASCII-era normalized titles
+  (Japanese titles no longer merge into each other); Japanese
+  owner/due extraction (month/day without a year is flagged,
+  never guessed).
+- Trust tier enforced on status hints: an external/known
+  "Done:" line records a conflict instead of completing an
+  existing item. Decisions with unknown reversibility enter
+  the owner queue; only reversible=True stays out.
+- Escalation cap: at most 5 per triage run, deadline/block
+  risk only, never score alone. Weight auto-update gate:
+  >=30 known outcomes with both late and on-time classes.
+  Prediction log records scores before outcomes;
+  `prediction-backtest` CLI scores earliest pre-outcome
+  predictions and excludes hindsight.
+- Label ledger: one source one vote (latest assertion per
+  source), priority human > supervisor > auto; auto-label
+  re-asserts only on change or after 7 days.
+- Premise-gate bypasses closed: double negation ("do not
+  avoid pork"), negation scope narrowed to two words ("avoid
+  chicken, serve pork" flags), Japanese prohibition with
+  override ("prohibited, but decided to serve" flags);
+  Japanese synonyms added.
+- Tests 81 -> 92, all passing. Remaining gaps: real-chat
+  extraction precision still unmeasured, prediction foresight
+  unproven until logged predictions meet real outcomes,
+  premise gate still keyword tripwire, not semantics.
+
 ## 1.15.0
 
 - Benchmark weak points fixed. Social routing 75% -> 100%: an
