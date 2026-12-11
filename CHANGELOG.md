@@ -3,6 +3,14 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.7.0
+
+- Two-month backtest (2026-10-12 to 2026-12-12) on anonymized
+  aggregates; results and limits in PILOT-METRICS.md.
+- Learned change: HIGH_RISK_THRESHOLD 0.7 -> 0.5. At 0.7 no real
+  item ever escalated; at 0.5 all known overdue items were captured.
+  Other weights unchanged: 6 positive cases cannot justify more.
+
 ## 1.6.0
 
 - Accumulate -> label+weight -> predict -> act loop, end to end:

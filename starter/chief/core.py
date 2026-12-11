@@ -797,7 +797,10 @@ def import_records(register, records, extractor=None, now=None,
 # exists so the accumulation substrate is exercised end to end and a
 # learned model later has labeled history to train on.
 AUTO_LABEL_TRUST = 0.5
-HIGH_RISK_THRESHOLD = 0.7
+# 0.5, not 0.7: the 2-month backtest (PILOT-METRICS.md) found 0.7
+# unreachable on real register data (max score below it, zero
+# escalations) while >=0.5 captured all known overdue items.
+HIGH_RISK_THRESHOLD = 0.5
 
 
 def _recent_auto_label(register, item_id, label, now, hours=24):

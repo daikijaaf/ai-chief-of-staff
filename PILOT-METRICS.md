@@ -58,3 +58,47 @@ Limits, stated plainly:
 - The value of this backtest is that data now accumulates in a form
   (events, weighted labels, outcomes) where a non-circular backtest
   becomes possible as snapshots accrue.
+
+## Backtest over two months (2026-10-12 to 2026-12-12)
+
+Method: reconstructed an anonymized timeline from dated records in
+the owner's memory/scene files and goal files (202 dated mentions;
+mentions, not items: one item can be mentioned many times), plus the
+pilot register snapshot copied into synthetic items carrying only
+kind/status/due/needs-confirmation/owner-presence. Ran auto-label
+(55 assertions: 44 decision-pending, 11 overdue-risk) then predict.
+Aggregates only; no names or content.
+
+Timeline (dated mentions by week from 2026-10-12): week 3: 16,
+week 4: 77, week 5: 35, week 6: 8, week 7: 50, week 8: 15
+(202 total; weeks 0-2 nearly empty in the sources, a coverage gap,
+not evidence of inactivity).
+
+Register at snapshot: 82 items (44 questions, 28 actions, 6 gaps,
+2 risks, 2 decisions), 81 open, 1 done, 45 needing confirmation.
+Due dates filled 14/82 (17%); source timestamps 16/82 (20%).
+Missing-data rate is the dominant limit: most items cannot be
+labeled overdue or aged at all.
+
+Prediction vs known overdue (6 positives):
+- Score >= 0.5: 6 items, all 6 known overdue. Precision 1.000,
+  recall 1.000 against the known set.
+- Score >= 0.7 (the old escalation threshold): 0 items. The
+  threshold was unreachable on real data, so hourly triage would
+  never have escalated anything.
+- Ranking: top 5 contained 5/6 overdue; top 10 all 6.
+- Non-circular check (overdue feature and overdue-risk label
+  contribution removed): top 20 contained 0/6 overdue. Without
+  leakage the heuristic does not rank overdue items highly, partly
+  because items with a filled due date lose the missing-due weight
+  that unknown items gain.
+
+Learned change: HIGH_RISK_THRESHOLD 0.7 -> 0.5, the one change the
+data justifies. Other weights kept: 6 positives, 83% missing due
+dates, and circular features cannot support finer tuning; tuning
+to this set would be overfitting to leakage.
+
+Limits: mentions are not items; ground truth covers 17% of items;
+precision/recall are circular (overdue is an input feature) and
+verify plumbing/ranking only. Real predictive validation needs
+snapshots taken before due dates, accumulating from now.

@@ -306,3 +306,12 @@ constants a human chose, and prediction quality is unmeasured until
 outcomes accumulate against scores. What exists is the substrate
 where learning can compound: events, weighted labels, outcomes, and
 a loop that already closes.
+
+What the two-month backtest taught (PILOT-METRICS.md): the loop's
+weak point is not the model, it is field coverage. With due dates
+on 17% of items, most outcomes are unlabeled and any tuning beyond
+one threshold change would overfit leakage. Evolution order
+therefore stays: accumulate complete fields first (owner, due,
+source timestamp on every item), keep labels weighted and
+append-only, and only then learn weights from non-circular
+snapshots taken before outcomes are known.
