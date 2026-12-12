@@ -1,3 +1,12 @@
+## 1.65.0
+- E01 extractor experiment (docs/62): diagnosis marker-only matching
+  vs statement-style real lines (recall 0/48). Statement-rule
+  candidates tuned on dev40 only: unknown80 recall/false 0.552/0.318
+  and 0.483/0.182, frozen60 (scored once) 29/48 and 27/48 detection.
+  Pre-registered gate (recall >= 0.50 and false <= 0.25) not met by
+  either; both rejected, default extractor unchanged. E02-E05 plan
+  recorded. Proof 31 held.
+
 ## 1.64.0
 - External re-review application (docs/61): intervention classification
   (necessary/unnecessary/missed-necessary/voluntary; goal unnecessary
