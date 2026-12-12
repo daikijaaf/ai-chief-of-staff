@@ -3,6 +3,23 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.24.0
+
+- Handover readiness: HANDOVER.md with measured fresh-clone
+  simulation (clone to first register item under 3s machine time;
+  doctor/demo/premise seeding/schedule/dialectic/anonymized metrics
+  all verified on a clean clone), explicit transfer boundary
+  (code/design/templates/anonymized aggregates transfer; private
+  register, memory, sessions, keys, human labels, and earned
+  autonomy do not), operator-supply list, first-week ramp checklist,
+  and evolution-loop requirements.
+- Fix found by the simulation: built-in default schedule lacked
+  weekly-evolution-review (present in config/schedule.json), so
+  run-due without --schedule silently never ran the evolution
+  review. Default and config now pinned to the same job set by test.
+- Documented premise-keyword trap: keywords are violation phrases,
+  not topic words; topic keywords reject legitimate decisions.
+
 ## 1.23.0
 
 - Evaluation/optimization pass (2026-12-12): SCORECARD revised to

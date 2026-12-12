@@ -27,6 +27,8 @@ see [docs/12-autonomous-company.md](docs/12-autonomous-company.md) and
 standard-library-only core (register, ingestion, PMO tracking,
 scheduler, watchdog, market brief, gap log, vision/diagnosis/board
 report) with a synthetic demo: `cd starter && python3 -m chief demo`.
+**Handing this to someone? [HANDOVER.md](HANDOVER.md)** — fresh-clone
+simulation, what transfers vs what does not, first-week ramp.
 **How good is this, honestly? [SCORECARD.md](SCORECARD.md)** — scored
 with remaining gaps named. Positioning vs AI-CEO projects:
 [RELATED-WORK.md](RELATED-WORK.md).

@@ -403,6 +403,13 @@ class SupervisorTest(unittest.TestCase):
         self.assertEqual(jobs["supervisor-review"]["cadence_hours"], 6)
         self.assertEqual(jobs["supervisor-review"]["action"],
                          "supervisor-review")
+        # The shipped config template and the built-in default must name
+        # the same jobs; a fresh clone running without --schedule must
+        # not silently lose the weekly evolution review.
+        config = Path(__file__).resolve().parent.parent / "config" / "schedule.json"
+        configured = {j["name"] for j in
+                      core.load_schedule(str(config))["jobs"]}
+        self.assertEqual(set(jobs), configured)
 
     def test_supervisor_job_generates_diagnosis(self):
         self.reg.add_item("question", "Approve?", now=T0)

@@ -1693,6 +1693,7 @@ DEFAULT_SCHEDULE = {
         {"name": "daily-triage", "cadence_hours": 24, "action": "decision-queue"},
         {"name": "weekly-pmo-review", "cadence_hours": 168, "action": "stale-report"},
         {"name": "weekly-market-brief", "cadence_hours": 168, "action": "market-brief"},
+        {"name": "weekly-evolution-review", "cadence_hours": 168, "action": "gap-review"},
         {"name": "watchdog", "cadence_hours": 1, "action": "watchdog"},
     ]
 }
