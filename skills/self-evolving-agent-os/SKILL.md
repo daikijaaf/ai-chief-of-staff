@@ -85,3 +85,7 @@ fell; registry stays open.
 ## Muse accumulated skills
 
 72 Muse system+custom skills are registered in skills/muse-accumulated/ (business, operations, creation, life, verification). Use the matching entry's workflow/gates/stops; originals live in the Muse harness.
+
+
+## Multi-agent hierarchy
+Layers: owner -> supervisor -> coordinator -> executor (12 roles) -> workers/subagents -> judges (veto only). Delegate downward only, depth <=2, handoff contract required (task/outcome/context/constraints/deliverable/verification/budget/stop_conditions), child agents get no inherited context. Verify subagent claims with evidence + different-family judge; arbitrate branches safety-veto then evidence, ties preserved. Identical failure twice stops; retry only with one changed variable. Standing stops escalate to owner. Check with `hierarchy-show` / `delegate-check` / `escalate`; docs/17-multi-agent-hierarchy.md. Message bus, shared-memory versioning, per-layer budgets, tracer, live eval, deadlock/starvation detection in hierarchy.py (runnable primitives; live runtime is the harness).

@@ -50,6 +50,8 @@ what evidence exists, and its honest limit. Muse operating playbook:
 | 41 | Skills registry, open taxonomy | skills/README.md (76 new + 12 pre-existing) | add skill when proven necessary | completeness premise attacked and fell | taxonomy never complete |
 | 42 | Muse accumulated skills: 72 system+custom playbooks (business 7, operations 25, creation 9, life 19, verification 12) | skills/muse-accumulated/ | registry entries.json | inventory 2026-12-12 | originals in Muse harness; adapted summaries, no private data |
 
+| 43 | Multi-agent hierarchy: owner/supervisor/coordinator/executor-12-roles/worker/judge, delegation+depth+write permissions, handoff contracts, claim verification, branch arbitration, retry/stop, per-layer budgets, message bus, shared-memory consistency, tracer, live eval, deadlock/starvation | starter/chief/hierarchy.py, modules/hierarchy.py, docs/17 | `hierarchy-show`, `delegate-check`, `escalate` | hierarchy tests | policy primitives only; live runtime is operator harness, must enforce contracts |
+
 ## Standing stops (never evolve away)
 Spending, external sending, irreversible decisions, people/contract
 matters stay with the owner at every proxy tier. Private data never

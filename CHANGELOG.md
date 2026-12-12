@@ -1,3 +1,6 @@
+## 1.32.0
+- Multi-agent hierarchy explicit: owner/supervisor/coordinator/executor-12-roles/worker/judge layers, downward delegation, depth<=2, per-layer write permissions and budget shares, handoff contracts, subagent claim verification (evidence + different-family judge), branch competition arbitration (safety veto, tie preservation), failure/retry/stop rules, escalation paths. Remaining mechanisms: message bus/handoff queue with dead-letter, shared-memory optimistic concurrency, resource allocator, per-agent tracer, live evaluation harness, deadlock/starvation detection. CLI hierarchy-show/delegate-check/escalate; docs/17; CAPABILITIES row 43; Muse skill updated. Honest limit: runnable policy primitives, live multi-process runtime remains operator harness.
+
 ## 1.31.0
 - Muse accumulated skills integrated: 72 skills inventoried
   (57 system + 15 custom) into skills/muse-accumulated/ registry

@@ -21,3 +21,5 @@ Honest limits, measured: keyword gates miss paraphrase (0/10);
 rule extraction alone misses most natural phrasing; synthetic numbers
 are upper bounds until human gold on real chat exists. These modules
 are tripwires and bookkeeping, not understanding.
+
+- `hierarchy.py` — multi-agent hierarchy policy: layers, delegation/depth/write/budget checks, handoff contracts, claim verification, branch arbitration, message bus, shared memory, allocator, tracer, live eval, deadlock/starvation.

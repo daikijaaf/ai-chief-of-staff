@@ -251,6 +251,13 @@ def main(argv=None):
     p.add_argument("--round-cost", type=float, default=0.01,
                    help="EVI stopping: continue only if EVI > cost")
     sub.add_parser("roles")
+    sub.add_parser("hierarchy-show")
+    p = sub.add_parser("delegate-check"); p.add_argument("from_layer")
+    p.add_argument("to_layer"); p.add_argument("--depth", type=int, default=0)
+    p.add_argument("--budget", type=float); p.add_argument("--spent", type=float, default=0.0)
+    p.add_argument("--role"); p.add_argument("--write")
+    p = sub.add_parser("escalate"); p.add_argument("from_layer")
+    p.add_argument("trigger")
     p = sub.add_parser("belief-edge-add")
     p.add_argument("from_thought", type=int)
     p.add_argument("to_thought", type=int)
@@ -326,6 +333,22 @@ def main(argv=None):
     args = parser.parse_args(argv)
     now = parse_dt(args.now) if args.now else None
 
+    if args.cmd in ("hierarchy-show", "delegate-check", "escalate"):
+        from . import hierarchy as _h
+        if args.cmd == "hierarchy-show":
+            print(json.dumps(_h.hierarchy_show(), indent=2))
+        elif args.cmd == "delegate-check":
+            print(json.dumps(_h.delegate_check(
+                args.from_layer, args.to_layer, depth=args.depth,
+                budget=args.budget, spent=args.spent,
+                role=args.role, write=args.write), indent=2))
+        else:
+            try:
+                print(json.dumps(_h.escalate(args.from_layer,
+                                             args.trigger), indent=2))
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+        return 0
     if args.cmd in ("media-ingest", "media-stats"):
         from . import media as _media
         if args.cmd == "media-ingest":
