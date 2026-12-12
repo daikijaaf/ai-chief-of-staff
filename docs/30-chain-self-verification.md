@@ -45,7 +45,7 @@ Also aligned thresholds to the communicated mechanism (deepen below
   deepen, 234 min; mid 13 run, 130 min; high credibility
   (0.95/0.1/0.1) all 13 skip-light, 26 min. Cost ratio 9:1 between
   low- and high-credibility regimes.
-- Tests: chain suite 12 (5 new regression tests).
+- Tests: chain suite 19 (12 new regression/adversarial tests).
 
 ## Backtest (owner definition: all Muse logs/data, aggregates only)
 
@@ -75,3 +75,16 @@ dynamic reorder — survived after fix, conditional on per-step inputs;
 owner boundary — survived after fix; budget cap — survived after
 fix; hand-set priority weights — undecided; threshold cliffs —
 undecided.
+
+## Third-party evaluation attempt
+
+Free-router different-family judges, synthetic prompt only, no keys,
+signup, or spend: 0/3 succeeded in 20.52s (malformed response,
+timeout, empty content; one bounded retry rate-limited). No
+third-party score obtained; not claimed. Independent adversarial
+review instead found 2 high and 4 medium defects, all fixed and
+tested in this release: deferred dependencies unblocking dependents,
+owner-boundary bypass by kind casing, duplicate names collapsing,
+cycle/missing dependency without reasons, deepen with no base-cost
+fallback, default chain (130 min) exceeding default budget (now
+180 min), plus infinite-cost and negative-budget validation.

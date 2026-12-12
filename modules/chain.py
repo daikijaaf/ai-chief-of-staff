@@ -9,6 +9,7 @@ forces decision-boundary check; owner-only decisions never auto-run.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
+import math
 
 OWNER_ONLY = {"spending", "external_sending", "irreversible", "people_contract"}
 
@@ -28,8 +29,9 @@ class Step:
             v = getattr(self, f)
             if not 0.0 <= v <= 1.0:
                 raise ValueError(f"{f} must be in [0,1], got {v}")
-        if self.cost_minutes < 0:
-            raise ValueError("cost_minutes must be >= 0")
+        if not math.isfinite(self.cost_minutes) or self.cost_minutes < 0:
+            raise ValueError("cost_minutes must be finite and >= 0")
+        self.kind = str(self.kind).strip().lower()
 
     def priority(self):
         # Low credibility raises evidence value; risk raises urgency of
@@ -39,7 +41,12 @@ class Step:
                 * (0.7 + 0.6 * self.risk)
                 / max(1.0, self.cost_minutes) ** 0.5)
 
-def schedule(steps, time_budget_minutes=120.0):
+def schedule(steps, time_budget_minutes=180.0):
+    if not math.isfinite(time_budget_minutes) or time_budget_minutes < 0:
+        raise ValueError("time_budget_minutes must be finite and >= 0")
+    names = [s.name for s in steps]
+    if len(names) != len(set(names)):
+        raise ValueError("duplicate step names")
     by_name = {s.name: s for s in steps}
     done, order, skipped, deepened = set(), [], [], []
     blocked = set()  # dependents of owner decisions never auto-run
@@ -49,7 +56,12 @@ def schedule(steps, time_budget_minutes=120.0):
         ready = [s for s in remaining.values()
                  if all(d in done or d in skipped for d in s.depends_on)]
         if not ready:
-            skipped.extend(sorted(remaining))
+            for name in sorted(remaining):
+                skipped.append(name)
+                order.append({"step": name, "action": "blocked_dependency",
+                              "priority": round(remaining[name].priority(), 4),
+                              "cost_minutes": 0.0,
+                              "reason": "missing or cyclic dependency"})
             break
         ready.sort(key=lambda s: -s.priority())
         step = ready[0]
@@ -73,13 +85,16 @@ def schedule(steps, time_budget_minutes=120.0):
             action = "deepen"; cost *= 1.8; deepened.append(step.name)
         elif step.credibility > 0.8 and step.uncertainty < 0.25 and step.risk < 0.4:
             action = "skip_light"; cost *= 0.2
+        if action == "deepen" and cost > budget >= step.cost_minutes:
+            action, cost = "run", step.cost_minutes
+            deepened.remove(step.name)
         if cost > budget:
             skipped.append(step.name); del remaining[step.name]
             order.append({"step": step.name, "action": "defer_budget",
                           "priority": round(step.priority(), 4),
                           "cost_minutes": round(cost, 1),
                           "reason": "time budget exhausted"})
-            done.add(step.name); continue
+            done.add(step.name); blocked.add(step.name); continue
         budget -= cost
         order.append({"step": step.name, "action": action,
                       "priority": round(step.priority(), 4),

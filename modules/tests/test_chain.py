@@ -65,3 +65,44 @@ class ChainSelfVerificationTest(unittest.TestCase):
     def test_inputs_validated(self):
         with self.assertRaises(ValueError):
             Step("x", credibility=1.5)
+
+class ChainAdversarialTest(unittest.TestCase):
+    def test_owner_kind_case_insensitive(self):
+        r = schedule([Step("pay", kind="Spending")])
+        self.assertEqual(r["order"][0]["action"], "owner_decision")
+
+    def test_deferred_dependency_blocks_dependent(self):
+        r = schedule([Step("a", cost_minutes=60),
+                      Step("b", cost_minutes=10, depends_on=("a",))],
+                     time_budget_minutes=50)
+        actions = {o["step"]: o["action"] for o in r["order"]}
+        self.assertEqual(actions["a"], "defer_budget")
+        self.assertEqual(actions["b"], "blocked_owner")
+
+    def test_duplicate_names_rejected(self):
+        with self.assertRaises(ValueError):
+            schedule([Step("a"), Step("a")])
+
+    def test_cycle_has_reasons(self):
+        r = schedule([Step("a", depends_on=("b",)),
+                      Step("b", depends_on=("a",))])
+        self.assertEqual(len(r["order"]), 2)
+        self.assertTrue(all(o["action"] == "blocked_dependency"
+                            for o in r["order"]))
+
+    def test_deepen_falls_back_to_base_cost(self):
+        r = schedule([Step("x", credibility=0.2, uncertainty=0.9,
+                           cost_minutes=50)], time_budget_minutes=60)
+        self.assertEqual(r["order"][0]["action"], "run")
+        self.assertEqual(r["deepened"], [])
+
+    def test_validation_finite_and_budget(self):
+        with self.assertRaises(ValueError):
+            Step("x", cost_minutes=float("inf"))
+        with self.assertRaises(ValueError):
+            schedule([Step("x")], time_budget_minutes=-10)
+
+    def test_default_chain_fits_default_budget(self):
+        r = schedule(default_chain())
+        self.assertFalse(any(o["action"] == "defer_budget"
+                             for o in r["order"]))

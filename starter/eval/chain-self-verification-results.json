@@ -23,7 +23,7 @@
   "random_trials": 2000,
   "budget_violations": 0,
   "owner_auto_run": 0,
-  "mean_spent_minutes": 101.0,
+  "mean_spent_minutes": 101.6,
   "thresholds": {
     "deepen": "credibility<0.5 and uncertainty>0.6, cost x1.8",
     "skip_light": "credibility>0.8 and uncertainty<0.25 and risk<0.4, cost x0.2"
