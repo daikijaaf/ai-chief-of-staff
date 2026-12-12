@@ -1,3 +1,12 @@
+## 1.64.0
+- External re-review application (docs/61): intervention classification
+  (necessary/unnecessary/missed-necessary/voluntary; goal unnecessary
+  zero, missed necessary = severe failure), autonomy metrics split
+  (adoption/correctness/resolution/value), extractor-independent task
+  measurement, evolution classification Update/Improvement/Evolution/
+  Self-Evolution (missing evidence demotes), ablation deletion guard
+  (non-significance is not equivalence). 10 tests pass. Proof 31 held.
+
 ## 1.63.0
 - External review application (docs/60): four loops, no new layers.
   modules/kpi_baseline.py: KPI registry, unknown stays None not zero,
