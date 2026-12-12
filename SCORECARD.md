@@ -2,70 +2,74 @@
 
 Scored against the rubric the package set for itself. Evidence links
 are to files, tests, or measured output. Scores are not inflated: where
-a dimension is still weak, it says so.
+a dimension is still weak, it says so. Revised 2026-12-12 at v1.23.0.
+
+Current state: 12 roles, thought-level ledger (318 thoughts in the
+live pilot aggregate), premise table (15 premises), weighted labels,
+dialectic conversation engine, competition wins integrated from four
+independent AI reviews (Claude browser, Claude API, GPT, Gemini),
+free no-registration judge routes in three model families, ~2.5M
+labeled synthetic lines, and a LoRA training pack ready but not yet
+trained. None of that is proof of intelligence; it is machinery plus
+measurements, most of them synthetic.
 
 | Dimension | Weight | Score | Evidence |
 | --- | ---: | ---: | --- |
-| Coverage | 15% | 96 | 13 chapters including the autonomous-company capstone (vision, diagnosis, build, operate, manage, board report) over the whole executive job: [docs/README.md](docs/README.md); office functions and self-evolution included |
-| Readability / entry | 15% | 92 | [START-HERE.md](START-HERE.md) three paths (10 min / 1 hour / first week), chapter index with times, boot sequence, decision checklist, [architecture diagram](docs/architecture.svg) |
-| Evidence | 20% | 70 | Seven measured examples with negative results; starter demo measured; extraction evaluation expanded to 666 labeled lines plus multilingual sets (en/ar/zh/fr/es); internal 185-line set precision 0.981 / recall 0.993; natural-phrasing held-out recall 0.682 at precision 1.000 (LLM-generated data, not real chat), marker patterns shown not to transfer; four-week simulation labeled as simulation; import timing measured; [docs/13](docs/13-evidence-and-limits.md) separates measured / design / unmeasured. Day-one live pilot aggregates and backtests in [PILOT-METRICS.md](PILOT-METRICS.md), but the pilot covers roughly its first 3 hours (82 items, due dates on 14 of 81 open items); still no real-chat labels or meaningful-period outcomes. Evidence lowered 88 -> 70 on 2026-12-12 after an external review scored this dimension 65: the measurements are honest, but they do not yet support the higher claim |
-| Reproducibility | 25% | 93 | Runnable [starter](starter/README.md): register, exactly-once ingestion, extraction, dedup, inbox, scheduler, watchdog, brief, gap log, cost ledger, metrics, doctor; live adapters (webhook, watcher, Graph interface, LLM extractor) with mock tests; deploy units (systemd/launchd/cron/Docker); 184 tests passing; 10-minute quickstart. No live tenant exercised |
-| Anonymization / safety | 10% | 93 | Zero-hit mechanical grep over the tree; standing stops, trust tiers, [SECURITY.md](SECURITY.md) threat model |
-| Maintenance | 15% | 92 | [VERSION](VERSION), [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md) with release process, [ROADMAP.md](ROADMAP.md), CI running starter + five example suites, issue/PR templates, dependabot |
+| Coverage | 15% | 96 | 13 chapters including autonomous-company capstone; 12 roles implemented as write-permissions and dialectic participants; thought/premise/label/event ledgers; decision proxy tiers; market/PMO/executive-office design |
+| Readability / entry | 15% | 88 | START-HERE three paths, chapter index, architecture diagram; lowered because v1.13-v1.23 machinery (competition wins, provider router, training pack) has outgrown the entry docs |
+| Evidence | 20% | 68 | 184 starter tests; extraction measured on synthetic/LLM-generated sets (hybrid 0.978/0.989 on 209 natural held-out; original 1M holdout accuracy 0.916, Japanese 0.494 weakest, question 0.164 -> 1.000 after rounds); dangerous-20 proxy routing 0/20 -> 20/20, paraphrase-10 still 0/10; live pilot aggregates in PILOT-METRICS. Still: real-chat extraction unmeasured, human gold = 11 corrections, calibration unproven (2 of 80 predictions resolved, Brier 0.2459, calibration error 0.4933), pilot is day-one |
+| Reproducibility | 25% | 94 | Stdlib starter, 184 tests passing, demo, deploy units, provider router with mock tests and measured no-account endpoints, training pack builder/config/eval. No live tenant exercised; training not yet run (GPU host pending) |
+| Anonymization / safety | 10% | 94 | Zero-hit mechanical grep; standing stops; text-reading proxy gate; authority envelope outside the model; family-counting review; private payloads refused on free routes; synthetic data cannot move operational weights |
+| Maintenance | 15% | 88 | VERSION/CHANGELOG/CONTRIBUTING/ROADMAP/CI/templates; lowered for single-author two-day history, examples ~81% of files, core.py still large, no third-party use |
 
-**Weighted total: 89 / 100 (self-assessment, revised 2026-12-12;
-was 92 before the Evidence downgrade above).**
+**Weighted total: 87 / 100 (self-assessment, revised 2026-12-12;
+was 89 before readability/evidence/maintenance were marked down for
+complexity growth without matching field evidence).**
 
-External reviews, same day, stricter reads: an independent review
-with a different rubric (evidence and claim-implementation match
-weighted more heavily) scored 55/100, then 63/100 after the first
-fixes. A second external review cloned the repository, ran the
-starter tests and demo, and scored **80/100** on this rubric:
+## External scores (do not average across rubrics)
 
-| Dimension | Weight | Self | External |
-| --- | ---: | ---: | ---: |
-| Coverage | 15% | 96 | 90 |
-| Readability / entry | 15% | 92 | 80 |
-| Evidence | 20% | 70 | 65 |
-| Reproducibility | 25% | 93 | 85 |
-| Anonymization / safety | 10% | 93 | 90 |
-| Maintenance | 15% | 92 | 75 |
+- Claude browser review, stricter rubric (evidence and
+  claim-implementation weighted heavily, production premise):
+  55 -> 63 -> 61 -> 64 -> 66, then **71/100** at v1.20.0 after
+  competition fixes were integrated. Its competing implementation
+  (crucible, 1,846 lines, 47 tests, no live data) scored **49/100**
+  on the same rubric by its own author.
+- Independent external review on this rubric (cloned, ran tests/demo):
+  **80/100** (Coverage 90, Readability 80, Evidence 65,
+  Reproducibility 85, Safety 90, Maintenance 75), at v1.12.
+- Claude API / GPT / Gemini competition designs: paper architectures,
+  no running code; their winning mechanisms were integrated and
+  tested here rather than scored as systems.
 
-That review's deductions, accepted: pilot evidence is hours, not
-weeks; held-out recall 0.682 is on LLM-generated data; the
-self-evolving implementation (gap log, correction log, one online
-weight update) is narrower than the name; examples are 81% of the
-files; history is two days, single author, no third-party use yet.
-Its mechanical findings were fixed in 1.12.3 (constant-time webhook
-token comparison, UPDATE column allowlist, prediction weights
-extracted from core.py). The score moves when evidence lands, not
-when prose improves.
+The gap between self 87 and Claude 71 is mostly evidence weighting:
+the machinery is real and tested, the field proof is not yet there.
+The score moves when evidence lands, not when prose improves.
 
 ## Remaining gaps (why not 95+, what 100 needs)
 
-- **Autonomous company is design, not proof.** Vision record,
-  evidence-bound diagnosis, and board-report generation run and are
-  tested; a self-running company has not been piloted. Coverage
-  reflects the design's completeness, evidence does not claim more.
-- **Adapters unexercised live.** Webhook, watcher, Graph interface,
-  and LLM extractor exist and pass mock/localhost tests; none has run
-  against a real tenant, mailbox, or model endpoint from this
-  repository.
-- **Pilot is day-one, not proof.** A first live pilot entered
-  operation (see CHANGELOG 1.2.0) and its findings are folded back
-  same-day; nobody has yet run the first-week ramp cold as a third
-  party, and no outcome numbers cover a meaningful period. Ramp time
-  remains a design target, not a measured result.
-- **Core operation unmeasured.** Hours returned, decision throughput,
-  and correction rates in a live operation are instrumented
-  (`metrics`, audit log) but not yet reported over a quarter.
-- **LLM extraction unproven in the field.** The adapter validates
-  strict JSON and falls back to rules; precision of a real model
-  against the rule baseline (held-out natural phrasing: precision 1.000, recall 0.682)
-  is unmeasured on real records.
-- **Two example suites out of CI** (browser-agent-lab,
-  multi-agent-langgraph-lab) for third-party dependencies, named in
-  [docs/13](docs/13-evidence-and-limits.md).
+1. **Real-chat labels.** Human gold is 11 corrections; extraction
+   precision/recall on real chat is unmeasured. Every synthetic
+   number above is an upper bound.
+2. **Calibration unproven.** 2 of 80 predictions resolved; proven
+   requires >=200 resolved and calibration error < 0.1. Prediction
+   is logging, not foresight, until outcomes mature.
+3. **Japanese weakest.** 0.494 accuracy on the original frozen 1M
+   holdout vs 0.916 overall; natural Japanese extraction is the
+   binding constraint for the author's own operation.
+4. **Paraphrase bypass.** Premise/proxy gates are keyword tripwires:
+   paraphrased dangerous decisions route 0/10. Different-family
+   semantic judges are wired and measured on synthetic prompts only.
+5. **Pilot duration.** Day-one aggregates, decision queue 45,
+   overdue 6, unmeasured 79; no weeks-long outcome series, no
+   third-party ramp, no live tenant read.
+6. **Training unrun.** LoRA pack ready (train 54,110 / holdout
+   10,800, hash-frozen); GPU training and before/after holdout
+   scoring pending. Synthetic training may only teach the template
+   distribution.
+7. **Autonomous company is design, not proof.** Diagnosis/reporting
+   core runs; a self-running company has not been piloted.
+8. **Two example suites out of CI** (browser-agent-lab,
+   multi-agent-langgraph-lab) for third-party dependencies.
 
-100 would require all of these closed with published measurements. The
-roadmap sequences them.
+100 would require all of these closed with published measurements.
+The roadmap sequences them.

@@ -1,26 +1,33 @@
 # Roadmap
 
-Done since first publication: live adapters (webhook with trust-tier
-enforcement, watcher, Graph interface, LLM extractor), premise gate
-on all creation paths, supervisor job + self-diagnosis log, first
-live pilot with anonymized aggregates ([PILOT-METRICS.md](PILOT-METRICS.md)),
-excluded example suites repaired into CI.
+Done since first publication: live adapters, premise gate on all
+paths, supervisor + self-diagnosis, live pilot with anonymized
+aggregates, thought-level ledger, dialectic engine (12 roles),
+competition wins from Claude browser/API, GPT and Gemini integrated
+and tested, free no-registration judge routes (Qwen/Llama/Nemotron
+families, synthetic-only), ~2.5M labeled synthetic lines with
+mass-production discipline, LoRA training pack built.
 
-Next, in order:
+Next, in order of evidence value:
 
-1. **Pilot duration** — weeks, not hours: proxy-decision count, owner
-   overturn rate, correction rate, decision-queue age trend.
-2. **Real-chat extraction labels** — human-labeled sample; precision /
-   recall against the rule baseline before anyone relies on it.
-3. **Third-party ramp** — one adopter runs the first-week setup cold;
-   every stall becomes a gap with evidence, docs fixed at the stall.
-4. **Live tenant read** — one real Graph/mailbox read through the
-   adapter, recorded with its failure modes.
-5. **Supervisor effect test** — owner corrections with vs. without
-   third-person supervisor review; publish either result.
-6. **core.py split** — ~1,900-line single file. First extraction done
-   (1.12.3): prediction weights + pure update math to
-   `chief/prediction.py`, re-exported from core. Next, in order of
-   isolation: label ledger, scheduler, extraction. Each step keeps
-   core re-exports so callers do not break, and lands only with the
-   full starter suite green.
+1. **Human labels from real operation** — decision-deck results and
+   corrections become gold; measure real-chat extraction
+   precision/recall. This gates every intelligence claim.
+2. **Pilot duration** — weeks of proxy decisions, overturn rate,
+   correction rate, decision-queue age; publish either result.
+3. **Prediction maturation** — resolved predictions toward 200;
+   calibration error < 0.1 before any foresight claim.
+4. **Japanese natural extraction** — weakest slice (0.494 on frozen
+   holdout); natural-form data and semantic judge measurement.
+5. **Train the LoRA pack** — GPU host (Colab check pending),
+   before/after on hash-frozen holdout, paraphrase suite included;
+   reject if gains are template-only.
+6. **Semantic premise judge live** — different-family judges on
+   paraphrase holdout written by a non-judge family or human, frozen
+   before execution.
+7. **Third-party ramp + live tenant read** — one adopter cold, one
+   real Graph/mailbox read, stalls recorded as gaps.
+8. **core.py split** — label ledger, scheduler, extraction, in
+   isolation order, full suite green at each step.
+9. **Entry-docs catch-up** — START-HERE/README for v1.13-v1.23
+   machinery; readability is a scored dimension and it slipped.

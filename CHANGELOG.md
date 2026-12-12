@@ -5,6 +5,12 @@ measured, and what remains design. Version in [VERSION](VERSION).
 
 ## 1.23.0
 
+- Evaluation/optimization pass (2026-12-12): SCORECARD revised to
+  current state (self 87, external Claude 71 on stricter rubric,
+  crucible competitor 49, external 80 on this rubric), ROADMAP
+  re-sequenced by evidence gaps, README status table completed,
+  duplicate 1.23.0 heading merged, starter test count unified at 184.
+
 - No-account judge routes expanded, measured live 2026-12-12 with
   synthetic prompts only, no signups:
   - OVH AI Endpoints (Qwen3.8-27B, exact model, correct JSON,
@@ -20,8 +26,6 @@ measured, and what remains design. Version in [VERSION](VERSION).
   - No-signup judge pool: Qwen, Llama, Nemotron families.
   - Router: static anonymous key + attribution headers, per-provider
     chat path, failover unchanged, private payloads still refused.
-
-## 1.23.0
 
 - Unsloth GGUF LoRA training pack (`starter/training/`): balanced
   multilingual dataset builder (extraction + thought-type +
