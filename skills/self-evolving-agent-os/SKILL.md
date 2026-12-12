@@ -193,3 +193,5 @@ measured elapsed/yield/accuracy. Measure unmeasured first.
 Evolution cycle perfection (v1.50.0): minimum time/cost to close one named proof hole and update soul/vessel/proof. Minimum time = shortest measured time-to-evidence; fastest = smallest measured time among gate-passing cycles; gate-skipping is invalid, not speed. Every report: elapsed + estimate (estimate labeled).
 
 Mind rebuild (v1.51.0, docs/45, modules/mind_rebuild.py): vertical14 corpus-fed (vault/memory/logs/Drive md aggregates), horizontal10 corpus-sourced hypothesis-only, 20 dimensions, self-communication gated dialogue metacognition (seeing eye) x ego (deciding subject) before claim, pseudo organs register data, proof31 caps claim 0.31. Degrees soul81 vessel92 proof31 set64 unchanged.
+
+Parallel 50x (v1.52.0, docs/46): modules/parallel50.py, inflight50 async scheduler, backpressure, in-flight dedupe, batching, local/free/api routing, $10 hard-cap ledger ($0 spent building). Measured 46.9x throughput on simulated I/O, peak inflight 50. CPU-bound caps near cores; never claim 50x CPU.

@@ -1,3 +1,14 @@
+## 1.52.0
+- Parallel 50x capacity (docs/46, modules/parallel50.py):
+  async scheduler max_inflight=50, priority, bounded queue
+  backpressure/deferred, timeout/retry, in-flight dedupe
+  cache, batching, local/free/api routing with $10 hard-cap
+  budget ledger ($0 spent), thread/process pools, empty-spin
+  guard. Measured 100x20ms I/O tasks: serial 49.1/s ->
+  2304.9/s (46.9x), peak inflight 50; 50% duplicates deduped
+  50 -> 4585/s. CPU 50x premise fallen (4 cores cap, GIL
+  thread test slower). Degrees unchanged 81/92/31/64.
+
 ## 1.51.0
 - Mind rebuild (docs/45, modules/mind_rebuild.py): thinking/
   cognition/mind vertical14 + horizontal10 + 20 dimensions
