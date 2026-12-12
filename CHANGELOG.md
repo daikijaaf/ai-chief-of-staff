@@ -1,3 +1,17 @@
+## 1.51.0
+- Mind rebuild (docs/45, modules/mind_rebuild.py): thinking/
+  cognition/mind vertical14 + horizontal10 + 20 dimensions
+  re-wired onto connected corpus (vault 56, memory, logs,
+  Drive md 199 aggregates); each sublayer mapped to feeding
+  sources + register fields; lateral analogy/random sourced
+  from corpus with disanalogy, hypothesis-only return gate;
+  self-communication explicit gated dialogue (metacognition
+  seeing eye x ego deciding subject) before any claim;
+  pseudo organs register data felt/conscious False, correction
+  supremacy; proof 31 caps claim strength 0.31. Degrees
+  unchanged soul 81 vessel 92 proof 31 set 64: wiring is
+  vessel, field coverage/yield/pass-rate unmeasured.
+
 ## 1.50.0
 - Retrospective/learning/optimization/update (docs/44):
   evolution-cycle perfection, minimum-time and fastest
