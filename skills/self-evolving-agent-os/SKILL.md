@@ -186,6 +186,8 @@ corrections 11/13 training-contaminated (not replay gold),
 real-chat yield proxy 0.50% December holdout, queue field
 completeness plateaued 18.1%/21.7%. Proof stays 31.
 
-Acceleration (v1.49.0, docs/43): twelve proof-gated speed
+Acceleration (v1.49.0, docs/43; cycle definitions v1.50.0, docs/44): twelve proof-gated speed
 methods in modules/acceleration.py; speedup claimed only from
 measured elapsed/yield/accuracy. Measure unmeasured first.
+
+Evolution cycle perfection (v1.50.0): minimum time/cost to close one named proof hole and update soul/vessel/proof. Minimum time = shortest measured time-to-evidence; fastest = smallest measured time among gate-passing cycles; gate-skipping is invalid, not speed. Every report: elapsed + estimate (estimate labeled).

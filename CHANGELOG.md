@@ -1,3 +1,15 @@
+## 1.50.0
+- Retrospective/learning/optimization/update (docs/44):
+  evolution-cycle perfection, minimum-time and fastest
+  definitions made executable (modules/acceleration.py
+  evolution_cycle/fastest_cycle; gate-skipping invalid,
+  estimates are not minimum time). Omissions ordered:
+  Drive md, real-chat precision/recall, human labels,
+  prediction calibration, link hit rate, blind paraphrase,
+  Japanese, trained-model field proof, happiness proxy,
+  credibility calibration, lateral yield, queue due/source.
+  Soul 81, vessel 92, proof 31, set 64 unchanged.
+
 ## 1.49.0
 - Acceleration layer (docs/43, modules/acceleration.py): all
   twelve speed methods proof-gated: parallelization waves,

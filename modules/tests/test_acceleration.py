@@ -65,5 +65,16 @@ class TestAcceleration(unittest.TestCase):
         self.assertEqual(len(A.METHODS), 12)
 
 
+    def test_evolution_cycle_fastest_minimum(self):
+        ok = {"id": "a", "evidence": 1, "premise_fates": 1,
+              "counterargument": 1, "proof_holes_closed": 1,
+              "measured_minutes": 10}
+        skip = dict(ok, id="b", evidence=0, measured_minutes=1)
+        self.assertTrue(A.evolution_cycle(ok)["evolution"])
+        self.assertFalse(A.evolution_cycle(skip)["evolution"])
+        self.assertEqual(A.fastest_cycle([ok, skip])["fastest"], "a")
+        self.assertIsNone(A.fastest_cycle([skip])["fastest"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -392,3 +392,34 @@ different-family LLM participants are pluggable but unexercised.
   6 religion rows; 43 discipline/domain eval questions). Dataset not
   published; counts only.
 - Non-inference: dimensions apply to individuals only as self-declared.
+
+## Media ingest aggregate (2026-12-12 12:31 JST)
+
+- Second media collection run: 18 items collected, 16 added after
+  URL/hash/text deduplication (2 exact-text duplicates skipped);
+  36 items stored privately in total. Item text and URLs are not
+  published; counts only.
+- Added by source: Yahoo! News Japan 6, TikTok 10, X 0
+  (X returned HTTP 403 access denied; no bypass attempted).
+- Cumulative by source: Yahoo! News Japan 20, TikTok 16, X 0.
+- Cumulative by kind: watchlist 21, risk 7, action 5, none 3.
+- Topics span 29 categories (largest: obituary-entertainment 3,
+  commerce-shopping 3).
+- Labels are single-pass machine labels, unmeasured against
+  human gold; counts are accumulation evidence, not accuracy.
+
+## Hourly cycle aggregate (2026-12-12 12:29 JST)
+
+- Items 83 (82 open, 1 done); decision queue 45;
+  needs-confirmation 45; corrections 13.
+- Ledger: events 554, labels 143, audit 741, job runs 50,
+  predictions 100, premises 15, thoughts 322,
+  thought labels 1219, thought outcomes 11.
+- This cycle: source check found no new actionable items
+  (1 promotional message filtered, 0 registered),
+  auto-labels added 2 by hourly triage and 0 by the
+  standalone auto-label pass, high-risk escalations 0,
+  top predicted risk 0.7002, high-risk items (>= 0.5) 7,
+  unmeasured items (missing due/source timestamp) 79.
+  Stale/blocked counts of 0 exclude those unmeasured items
+  and are not evidence of health.

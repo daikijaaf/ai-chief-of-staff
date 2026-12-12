@@ -168,3 +168,47 @@ METHODS = [
     "parallel_third_party", "immediate_correction_learning",
     "measure_unmeasured_first",
 ]
+
+
+def evolution_cycle(cycle):
+    """Perfection of one evolution cycle, fastest/minimum defined.
+
+    Minimum time: shortest MEASURED time to close one named proof
+    hole with evidence. Fastest: smallest measured time-to-evidence
+    among gate-passing cycles; skipping gates is not speed, it is
+    invalid. A cycle counts as evolution only if it closes >=1
+    named proof hole, passes evidence/premise-fate/counterargument
+    gates, and updates soul/vessel/proof versions.
+    """
+    gates = {g: bool(cycle.get(g)) for g in
+             ("evidence", "premise_fates", "counterargument")}
+    holes = cycle.get("proof_holes_closed", 0)
+    minutes = cycle.get("measured_minutes")
+    valid = all(gates.values()) and holes >= 1 and bool(minutes)
+    return {
+        "evolution": valid,
+        "gates": gates,
+        "proof_holes_closed": holes,
+        "measured_minutes": minutes,
+        "evidence_per_minute": round(holes / minutes, 4)
+        if valid else None,
+        "minimum_time_definition": "shortest measured time to "
+        "close one named proof hole with evidence",
+        "fastest_definition": "smallest measured time-to-evidence "
+        "among gate-passing cycles; gate-skipping is invalid",
+        "updates_required": ["soul", "vessel", "proof"],
+        "claim": "evolution" if valid else None,
+    }
+
+
+def fastest_cycle(cycles):
+    """Fastest = min measured minutes among valid cycles only."""
+    scored = [(c["id"], evolution_cycle(c)) for c in cycles]
+    valid = [(i, r) for i, r in scored if r["evolution"]]
+    if not valid:
+        return {"fastest": None, "valid": 0,
+                "note": "no gate-passing cycle; speed unclaimed"}
+    best = min(valid, key=lambda x: x[1]["measured_minutes"])
+    return {"fastest": best[0], "valid": len(valid),
+            "measured_minutes": best[1]["measured_minutes"],
+            "evidence_per_minute": best[1]["evidence_per_minute"]}
