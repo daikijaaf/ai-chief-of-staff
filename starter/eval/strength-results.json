@@ -1,0 +1,51 @@
+{
+  "measured": "2026-12-12",
+  "api_spend_usd": 0,
+  "labels_before": {
+    "decision-pending": 45,
+    "overdue-risk": 13,
+    "predicted-high-risk": 7,
+    "execution": 0,
+    "verification": 0,
+    "premise-check": 0
+  },
+  "labels_after": {
+    "decision-pending": 45,
+    "execution": 34,
+    "verification": 25,
+    "premise-check": 19,
+    "overdue-risk": 13,
+    "predicted-high-risk": 7
+  },
+  "derive_idempotent_second_run_added": 0,
+  "premise_ledger_empty": true,
+  "queue_rank": {
+    "queue_total": 45,
+    "tiers": {
+      "now": 7,
+      "soon": 2,
+      "backlog": 36
+    },
+    "overdue_in_top10": 7,
+    "due_unmeasured_in_queue": 35
+  },
+  "correction_gold": {
+    "gold_corrections": 11,
+    "applied": 11,
+    "category_counts": {
+      "missing-fields": 10,
+      "evidence-claim": 6,
+      "ungrounded-claim": 4,
+      "weights-learning": 4,
+      "record-vs-applied": 3,
+      "repeat-after-correction": 3
+    },
+    "repeat_corrections": 10,
+    "repeat_rate": 0.909,
+    "repeat_note": "multi-category overlap inflates repeat rate; missing-fields appears in 10/11 corrections",
+    "extractor_actionable_lines": 3,
+    "premise_gate_flags": 0,
+    "premise_ledger_size": 0
+  },
+  "limits": "anonymized aggregates only; corrections are supervisor-labeled failures, not owner labels; real-chat extraction still unmeasured; semantic judge interface tested with fake judge, no live judge exercised"
+}

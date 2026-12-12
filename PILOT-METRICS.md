@@ -189,3 +189,30 @@ Limits: tiny case counts except extraction; synthetic labels;
 same-model caveat on extraction data; prediction design circular.
 Real capability evidence still requires real-chat labels and
 weeks of pilot outcomes.
+
+## Strengthening pass (2026-12-12, v1.17.0, $0 API)
+
+Label distribution was the visible weakness: execution,
+verification, and premise-check labels were all 0 of 65. Derived
+from register evidence (open owned work; items named by
+corrections/supervisor audit), idempotently: execution 34,
+verification 25, premise-check 19 added; totals decision-pending
+45, execution 34, verification 25, premise-check 19, overdue-risk
+13, predicted-high-risk 7. Second derivation run added 0.
+Premise ledger is still empty in the pilot, so premise-scan
+labeling was skipped rather than counting a vacuous check.
+
+Decision queue 45 now ranked with per-item basis (private list;
+aggregate here): tiers now 7, soon 2, backlog 36; all 7 overdue
+items sit in the top 10; due date unmeasured on 35 of 45, which
+is the binding limit on ranking quality.
+
+Correction gold: 11 supervisor-labeled failures, 11 applied.
+Missing-fields appears in 10 of 11; repeat rate 10/11. That is
+the honest headline: corrections were recorded and applied, yet
+the same failure class kept recurring. Rule extractor treats
+only 3 of 11 correction texts as actionable; premise gate flags
+0 of 11 because the ledger it checks against is empty. Semantic
+premise judge interface shipped (tighten-only, different-family
+required, fail-closed), tested with a fake judge; no live judge
+has run, so semantic premise coverage is still unproven.

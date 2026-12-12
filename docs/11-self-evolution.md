@@ -398,3 +398,18 @@ its model family, so errors correlate; the label distribution is
 only as honest as the labeling. Its value is that premise misses
 and verification thinness become recorded, weighted, and trendable
 instead of anecdotal.
+
+## Semantic premise judge (tighten-only)
+
+The keyword premise gate is a tripwire: paraphrase evades it. The
+semantic judge (`starter/chief/strength.py`) sits behind it with
+one-way authority. It may flag a possible semantic conflict and
+force human confirmation; it can never clear a rule violation
+(it is not consulted on rule hits), its silence certifies nothing,
+and its failure fails closed into confirmation rather than waving
+text through. The judge must run on a different model family than
+the executor: same-family judging shares the executor's blind
+spots, so same-family configuration is rejected in code, not just
+discouraged in prose. Until a live judge is exercised against a
+frozen, independently written premise holdout, semantic coverage
+is an interface with tests, not a measured capability.

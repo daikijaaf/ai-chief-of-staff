@@ -3,6 +3,45 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.17.0
+
+- Semantic premise judge interface (`chief/strength.py`): pluggable
+  judge that can only tighten. It may add a confirmation requirement
+  for semantic conflicts the keyword gate cannot see; it can never
+  clear a rule violation (not even consulted on rule hits), its
+  silence is not compliance proof, and judge failure fails closed
+  into confirmation. Judge model family must differ from the
+  executor family; same-family configuration is rejected because
+  errors correlate. Wired into `premise_gate(judge=...)`; tested
+  with a fake judge. No live judge exercised yet, $0 API spend.
+- Derived work labels: execution/verification/premise-check labels
+  derived from register evidence (open owned work, correction- and
+  supervisor-referenced items), idempotent, source names the
+  derivation. Pilot distribution before: execution/verification/
+  premise-check all 0 of 65 labels. After: execution 34,
+  verification 25, premise-check 19, decision-pending 45,
+  overdue-risk 13, predicted-high-risk 7 (143 total). Premise-scan
+  labeling is skipped while the premise ledger is empty, so a
+  vacuous check is not counted as premise-checking.
+- Decision-queue ranking (`queue-rank`): overdue, due proximity,
+  risk labels, kind, and measured age, every score with its basis;
+  unmeasured due/age stated, never zero-risk by default.
+  `--aggregate` prints anonymized counts only. Pilot queue 45:
+  tiers now 7 / soon 2 / backlog 36; top 10 contains all 7 overdue;
+  due unmeasured on 35 of 45, which caps ranking quality.
+- Correction gold (`correction-gold`): recorded corrections treated
+  as gold labels of real failures. Pilot: 11 corrections, 11
+  applied; categories missing-fields 10, evidence-claim 6,
+  ungrounded-claim 4, weights-learning 4, record-vs-applied 3,
+  repeat-after-correction 3 (multi-category, counts overlap).
+  Repeat rate 10/11 (0.909), inflated by category overlap and by
+  missing-fields appearing in 10 of 11: the system kept failing
+  the same way. Rule extractor sees only 3 of 11 correction texts
+  as actionable lines; premise gate flags 0 because the pilot
+  premise ledger is empty. Aggregates in
+  `starter/eval/strength-results.json`; detail pack stays private.
+- Tests 92 -> 101, all passing.
+
 ## 1.16.0
 
 - Competition-review fixes (external review score 66, patch

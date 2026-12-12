@@ -149,6 +149,13 @@ def main(argv=None):
                    help="apply proposals >= --min-confidence to empty fields")
     p.add_argument("--min-confidence", type=float, default=0.6)
     sub.add_parser("premise-scan")
+    sub.add_parser("derive-labels")
+    p = sub.add_parser("queue-rank"); p.add_argument("--top", type=int, default=10)
+    p.add_argument("--out", help="private ranked list file (titles included)")
+    p.add_argument("--aggregate", action="store_true",
+                   help="anonymized counts only, no titles")
+    p = sub.add_parser("correction-gold")
+    p.add_argument("--out", help="private labeling pack file (detail text)")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
     p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
@@ -340,6 +347,36 @@ def main(argv=None):
             from . import capability
             print(json.dumps(capability.premise_flag_scan(reg, now=now),
                              indent=2))
+        elif args.cmd == "derive-labels":
+            from . import strength
+            print(json.dumps(strength.derive_work_labels(reg, now=now),
+                             indent=2))
+        elif args.cmd == "queue-rank":
+            from . import strength
+            ranked = strength.rank_decision_queue(reg, now=now)
+            if args.aggregate:
+                print(json.dumps(
+                    strength.queue_rank_aggregate(ranked, top=args.top),
+                    indent=2))
+            else:
+                lines = [f"{i['rank']}. [{i['tier']} {i['rank_score']}] "
+                         f"#{i['id']} {i['title']} "
+                         f"(basis: {'; '.join(i['rank_basis'])})"
+                         for i in ranked]
+                if args.out:
+                    Path(args.out).write_text(
+                        "# Decision queue, ranked\n\n"
+                        + "\n".join(lines) + "\n")
+                    print(f"ranked {len(ranked)} items -> {args.out}")
+                else:
+                    print("\n".join(lines[:args.top]))
+        elif args.cmd == "correction-gold":
+            from . import strength
+            pack, aggregate = strength.correction_gold(reg)
+            if args.out:
+                Path(args.out).write_text(json.dumps(
+                    pack, indent=2, ensure_ascii=False))
+            print(json.dumps(aggregate, indent=2))
         elif args.cmd == "decision-outcome":
             item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
             print(f"decision #{item['id']} outcome recorded")

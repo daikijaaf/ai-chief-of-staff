@@ -548,8 +548,21 @@ class Register:
                     break
         return violations
 
-    def premise_gate(self, text, context, now=None):
-        """Raise PremiseViolation (audited) if text violates the ledger."""
+    def premise_gate(self, text, context, now=None, judge=None,
+                     executor_family=None):
+        """Raise PremiseViolation (audited) if text violates the ledger.
+
+        Optional semantic judge (chief.strength.judge_premises) may
+        only tighten: it adds a confirmation requirement on semantic
+        conflicts the keyword gate cannot see, and can never clear a
+        rule violation. Judge family must differ from executor family.
+        """
+        if judge is not None:
+            from .strength import judge_premises
+            return judge_premises(self, text, judge=judge,
+                                  executor_family=executor_family,
+                                  context=context, now=now)[
+                                      "rule_violations"]
         violations = self.check_premises(text)
         if violations:
             detail = "; ".join(
