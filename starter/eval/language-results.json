@@ -1,0 +1,98 @@
+{
+ "multilingual-heldout": {
+  "note": "template heldout, en/ar/zh/fr/es",
+  "by_lang": {
+   "ar": {
+    "lines": 84,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   },
+   "en": {
+    "lines": 84,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   },
+   "es": {
+    "lines": 84,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   },
+   "fr": {
+    "lines": 84,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   },
+   "zh": {
+    "lines": 84,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   }
+  }
+ },
+ "multilingual-natural-probe": {
+  "note": "TUNED ON: not held out",
+  "by_lang": {
+   "ar": {
+    "lines": 28,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   },
+   "en": {
+    "lines": 28,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   },
+   "es": {
+    "lines": 28,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   },
+   "fr": {
+    "lines": 28,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   },
+   "zh": {
+    "lines": 28,
+    "accuracy": 0.9643,
+    "recall_positive": 0.9583
+   }
+  }
+ },
+ "japanese-supplement": {
+  "note": "template ja",
+  "by_lang": {
+   "ja": {
+    "lines": 70,
+    "accuracy": 1.0,
+    "recall_positive": 1.0
+   }
+  }
+ },
+ "external-heldout": {
+  "note": "external generated, mostly en + some ja",
+  "by_lang": {
+   "en": {
+    "lines": 1849,
+    "accuracy": 0.6641,
+    "recall_positive": 0.61
+   },
+   "ja": {
+    "lines": 1250,
+    "accuracy": 0.2976,
+    "recall_positive": 0.2496
+   }
+  }
+ },
+ "original-1m-frozen-holdout-rescore": {
+  "note": "template 20k sample, forms not tuned on; ja weakest",
+  "accuracy_by_lang": {
+   "ar": 1.0,
+   "en": 1.0,
+   "es": 1.0,
+   "fr": 1.0,
+   "ja": 0.4941,
+   "zh": 1.0
+  }
+ }
+}

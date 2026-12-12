@@ -52,6 +52,8 @@ what evidence exists, and its honest limit. Muse operating playbook:
 
 | 43 | Multi-agent hierarchy: owner/supervisor/coordinator/executor-12-roles/worker/judge, delegation+depth+write permissions, handoff contracts, claim verification, branch arbitration, retry/stop, per-layer budgets, message bus, shared-memory consistency, tracer, live eval, deadlock/starvation | starter/chief/hierarchy.py, modules/hierarchy.py, docs/17 | `hierarchy-show`, `delegate-check`, `escalate` | hierarchy tests | policy primitives only; live runtime is operator harness, must enforce contracts |
 
+| 44 | Language skills ja/en/ar(+Tunisian awareness)/zh/fr/es, translation/localization, register/tone, negation | skills/language-*/SKILL.md, skills/translation-localization, modules/language.py, docs/LANGUAGE-EVAL.md | `python3 starter/eval/language_eval.py` | external heldout ja acc 0.298/recall 0.250, en 0.664/0.610; template sets 1.000 | ja weakest; ar/zh/fr/es natural unmeasured; real-chat per-language unmeasured; register tripwire only |
+
 ## Standing stops (never evolve away)
 Spending, external sending, irreversible decisions, people/contract
 matters stay with the owner at every proxy tier. Private data never

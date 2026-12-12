@@ -1,3 +1,6 @@
+## 1.33.0
+- Language skills audit/strengthening: ja (keigo/business/plain), en, ar incl. Tunisian dialect awareness, zh, fr, es, translation/localization playbooks; modules/language.py detection/negation/register tripwires; starter/eval/language_eval.py + docs/LANGUAGE-EVAL.md. Measured: external heldout ja accuracy 0.298 recall 0.250, en 0.664/0.610; template sets 1.000 (ceiling); natural probe tuned-on. Gaps: ja weakest, ar/zh/fr/es natural unmeasured, real-chat per-language unmeasured.
+
 ## 1.32.0
 - Multi-agent hierarchy explicit: owner/supervisor/coordinator/executor-12-roles/worker/judge layers, downward delegation, depth<=2, per-layer write permissions and budget shares, handoff contracts, subagent claim verification (evidence + different-family judge), branch competition arbitration (safety veto, tie preservation), failure/retry/stop rules, escalation paths. Remaining mechanisms: message bus/handoff queue with dead-letter, shared-memory optimistic concurrency, resource allocator, per-agent tracer, live evaluation harness, deadlock/starvation detection. CLI hierarchy-show/delegate-check/escalate; docs/17; CAPABILITIES row 43; Muse skill updated. Honest limit: runnable policy primitives, live multi-process runtime remains operator harness.
 

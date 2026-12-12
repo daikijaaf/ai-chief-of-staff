@@ -96,3 +96,10 @@ Total new skills in this expansion: 76.
 ## Muse accumulated
 
 [72 Muse system and custom skills](muse-accumulated/README.md) adapted as playbook entries with workflow, gates, standing stops, and mode. Cross-linked to the 88 OS skills above; duplicates (documents, email, meetings, research, verification family) resolve to the OS skill for operation and the Muse playbook for tool specifics.
+| [Japanese keigo/business/plain](language-japanese/SKILL.md) | Language | tripwire+eval |
+| [English business/plain](language-english/SKILL.md) | Language | tripwire+eval |
+| [Arabic + Tunisian awareness](language-arabic/SKILL.md) | Language | tripwire+eval |
+| [Chinese](language-chinese/SKILL.md) | Language | tripwire+eval |
+| [French](language-french/SKILL.md) | Language | tripwire+eval |
+| [Spanish](language-spanish/SKILL.md) | Language | tripwire+eval |
+| [Translation/localization](translation-localization/SKILL.md) | Language | tripwire+eval |
