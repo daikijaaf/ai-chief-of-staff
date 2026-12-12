@@ -1,0 +1,60 @@
+{
+ "lines": 1000000,
+ "bytes_compressed": 10116644,
+ "sha256_gz": "dd17a4929574a197c1671524614aadf61df0b460accde41ea1f02f6159327ebe",
+ "seed": 20261212,
+ "api_spend_usd": 0,
+ "duplicate_rate": 0.000657,
+ "generation_seconds": 15.44,
+ "by_lang": {
+  "ar": 166670,
+  "en": 166670,
+  "es": 166663,
+  "fr": 166663,
+  "ja": 166670,
+  "zh": 166664
+ },
+ "by_type": {
+  "action": 142858,
+  "commitment": 142857,
+  "decision": 142857,
+  "negative": 142857,
+  "question": 142857,
+  "risk": 142857,
+  "watch": 142857
+ },
+ "by_split": {
+  "holdout": 200004,
+  "tuning": 799996
+ },
+ "holdout_eval_sample": {
+  "sample": 5000,
+  "holdout_total": 200004,
+  "precision": 1.0,
+  "recall": 0.7458,
+  "accuracy": 0.7816,
+  "tp": 3204,
+  "fp": 0,
+  "fn": 1092,
+  "accuracy_by_lang": {
+   "ar": 0.8552,
+   "en": 1.0,
+   "es": 0.8552,
+   "fr": 0.873,
+   "ja": 0.3525,
+   "zh": 0.7665
+  },
+  "accuracy_by_type": {
+   "action": 0.7507,
+   "commitment": 0.9272,
+   "decision": 0.9096,
+   "negative": 1.0,
+   "question": 0.1639,
+   "risk": 0.9111,
+   "watch": 0.8213
+  },
+  "caveat": "Template-generated holdout (disjoint forms/topics, but template-easy): upper bound, not field accuracy. Real-chat extraction remains unmeasured."
+ },
+ "generator": "starter/eval/thought_scale_1m.py",
+ "storage": "private local only; not published to GitHub"
+}

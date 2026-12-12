@@ -241,3 +241,25 @@ passed. One word-order miss and one negation-heuristic excuse were
 found and fixed in the keyword sets during verification. The gate
 remains a keyword tripwire, not semantic understanding; paraphrase
 still evades it.
+
+## 1,000,000 labeled lines generated locally (2026-12-12)
+
+Template generation, $0 API spend, stored private/local only
+(compressed JSONL, 10,116,644 bytes, sha256 in
+starter/eval/thought-scale-1m-results.json); only the generator
+(starter/eval/thought_scale_1m.py) and aggregates are published.
+Exactly 1,000,000 unique lines, duplicate rate 0.000657 rejected
+during generation. Six languages near-equal (166,663-166,670 each:
+EN/JA/AR/ZH/FR/ES), seven types near-equal (142,857-142,858 each:
+action/decision/question/risk/commitment/watch/negative), split
+799,996 tuning / 200,004 holdout with disjoint template forms and
+topics. Each line carries label, confidence weight (0.80-0.95),
+source=template.
+
+Rule extractor on a 5,000-line holdout sample: precision 1.000,
+recall 0.746, accuracy 0.782. By language accuracy: EN 1.000,
+FR 0.873, AR 0.855, ES 0.855, ZH 0.767, JA 0.353. Weakest type:
+question 0.164. Caveat: template-generated holdout is template-easy
+even with disjoint forms; this is an upper-bound regression layer,
+not field accuracy. Real-chat extraction remains unmeasured, and
+volume does not substitute for human-labeled gold data.
