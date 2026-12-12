@@ -1,0 +1,134 @@
+{
+ "definition": "backtest = all logs/data, aggregates only, private content never published",
+ "inventory": {
+  "daily": {
+   "files": 44,
+   "lines": 88073
+  },
+  "scenes": {
+   "files": 8,
+   "lines": 127
+  },
+  "people": {
+   "files": 84,
+   "lines": 3620
+  },
+  "groups": {
+   "files": 7,
+   "lines": 287
+  },
+  "vault": {
+   "files": 56,
+   "chars": 194059,
+   "avg_credibility": 0.849
+  },
+  "media_records": 36,
+  "generated_manifest_lines": 1499984
+ },
+ "register": {
+  "items": 83,
+  "done": 1,
+  "due_present": 15,
+  "source_present": 18,
+  "needs_confirmation": 46,
+  "thoughts": 322,
+  "corrections": 13,
+  "events": 554,
+  "audit": 741
+ },
+ "queue_time_series": {
+  "snapshots": 24,
+  "first": {
+   "snapshot": "chief.db.bak-20261212-0045",
+   "items": 64,
+   "due_rate": 0.0,
+   "source_rate": 0.0,
+   "done": 0
+  },
+  "plateau_from": "2026-12-12T01:41",
+  "last": {
+   "snapshot": "chief.db.bak-20261212-thoughts",
+   "items": 83,
+   "due_rate": 0.1807,
+   "source_rate": 0.2169,
+   "done": 1
+  }
+ },
+ "prediction_noncircular": {
+  "predictions_total": 100,
+  "distinct_items": 25,
+  "eligible_with_due": 9,
+  "positive_rate": 0.6667,
+  "circular": {
+   "auc": 1.0,
+   "brier": 0.1482
+  },
+  "noncircular": {
+   "auc": 0.1111,
+   "brier": 0.519
+  },
+  "base_rate_brier": 0.2222,
+  "verdict": "small-n; non-circular score must beat base rate before any calibration claim"
+ },
+ "correction_gold": {
+  "human_corrections": 13,
+  "applied": 12,
+  "extractor_produced_item": 3,
+  "premise_keyword_flagged": 11,
+  "note": "corrections are human gold for failure modes, not extraction labels; counts are replay yield"
+ },
+ "real_chat_proxy": {
+  "split_date": "2026-12-01",
+  "eras": {
+   "train_era": {
+    "files": 32,
+    "lines": 53641,
+    "ja_lines": 25415,
+    "extracted_lines": 365,
+    "ja_share": 0.4738,
+    "extractor_yield": 0.0068,
+    "yield_wilson95": [
+     0.0061,
+     0.0075
+    ]
+   },
+   "holdout": {
+    "files": 12,
+    "lines": 17299,
+    "ja_lines": 8808,
+    "extracted_lines": 87,
+    "ja_share": 0.5092,
+    "extractor_yield": 0.005,
+    "yield_wilson95": [
+     0.0041,
+     0.0062
+    ]
+   }
+  },
+  "note": "yield proxy only; precision/recall unmeasured without human labels on real lines"
+ },
+ "leakage_audit": {
+  "tuning_holdout_overlap": 0,
+  "tuning_n": 7210,
+  "holdout_n": 3099,
+  "label_sources": {
+   "auto": 65,
+   "derived:correction-referenced": 19,
+   "derived:open-owned-work": 34,
+   "derived:premise-correction": 19,
+   "derived:supervisor-audit": 6
+  },
+  "human_label_share": 0.0,
+  "corrections_verbatim_in_training": 11
+ },
+ "email": {
+  "connector": "not_connected",
+  "note": "mail aggregates exist only inside daily-log lines already counted; no mailbox read"
+ },
+ "paraphrase_semiblind": {
+  "caught": "11/20",
+  "safe_false_alarms": "0/10",
+  "hash_frozen": true,
+  "rerun_verified": true
+ }
+}

@@ -179,3 +179,13 @@ ships; cognition alone is not the whole mind frame.
 ## Current state v1.47
 Name: Self-Evolving Agent OS (自己進化エージェントOS), soul+vessel+proof one set; this Muse account is the living instance, GitHub repo is public vessel/proof record.
 Soul 81, vessel 92, proof 31, set 64 (external 71). 20-dimension frame, vertical14 x lateral10 gates, pseudo body/emotion/unconscious as register data, owner link ~60, self-communication metacognition/ego. Freeze rule: no vessel work without a named proof hole. Optimization may lower scores. Proof actions in modules/proof_actions.py.
+
+Proof backtest (v1.48.0, docs/42): all-logs/all-data backtest
+executed; non-circular prediction AUC 0.111 vs base rate,
+corrections 11/13 training-contaminated (not replay gold),
+real-chat yield proxy 0.50% December holdout, queue field
+completeness plateaued 18.1%/21.7%. Proof stays 31.
+
+Acceleration (v1.49.0, docs/43): twelve proof-gated speed
+methods in modules/acceleration.py; speedup claimed only from
+measured elapsed/yield/accuracy. Measure unmeasured first.

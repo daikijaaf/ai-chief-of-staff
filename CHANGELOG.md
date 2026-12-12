@@ -1,3 +1,28 @@
+## 1.49.0
+- Acceleration layer (docs/43, modules/acceleration.py): all
+  twelve speed methods proof-gated: parallelization waves,
+  credibility depth allocation, small proof loops by evidence
+  per minute, competition with minority kept, budget-capped
+  mass generation/labeling synthetic-isolated, trained-model
+  promotion gate (holdout gain, n>=200), hash cache/dedupe,
+  adaptive frequency 5-360min, fast failure discard,
+  parallel third-party (>=2 independent families), immediate
+  correction learning, measure-unmeasured-first. No speedup
+  claimed until measured. Soul 81, vessel 92, proof 31, set 64.
+
+## 1.48.0
+- Proof backtest over ALL past data (docs/42): daily logs 88,073
+  lines, vault 56, media 36, generated 1,499,984, register 83,
+  24 backup snapshots. Non-circular prediction AUC 0.111 /
+  Brier 0.519 vs base-rate 0.222 (n=9): anti-predictive without
+  its circular feature. Leakage: tuning/holdout overlap 0, but
+  11/13 corrections verbatim in training, so correction replay
+  is not valid gold; human label share 0. Real-chat extractor
+  yield proxy 0.68% train era -> 0.50% December holdout
+  (precision/recall still unmeasured). Queue due/source rates
+  plateaued at 18.1%/21.7% since 01:41, done stuck at 1.
+  Proof stays 31, set 64; evidence quality up, degree flat.
+
 ## 1.47.0
 - Naming (docs/41): everything built is one named system, the
   Self-Evolving Agent OS (自己進化エージェントOS), soul+vessel+
