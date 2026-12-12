@@ -453,3 +453,13 @@ different-family LLM participants are pluggable but unexercised.
   unmeasured items (missing due/source timestamp) 79.
   Stale/blocked counts of 0 exclude those unmeasured items
   and are not evidence of health.
+
+## Owner-proxy labels aggregate (2026-12-12)
+
+- Owner delegated labeling to the agent; labels recorded as proxy,
+  not human gold (docs/55, modules/proxy_labels.py gate).
+- Mixed pack 237 proxy labels, Japanese pack 231, disagreement
+  cards 10 (prelabel 7, alternative 2, neither 1).
+- Machine prediction non-null 3/237 and 0/231; recall vs proxy
+  0.000 in both packs. Extractor abstains on real lines.
+- Human gold for these packs remains 0; proof unchanged.

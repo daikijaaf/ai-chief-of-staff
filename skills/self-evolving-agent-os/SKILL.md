@@ -207,3 +207,12 @@ Evolution kernel: independent unknown-task adoption, equal->simpler, regression-
 
 ## v1.57 safety-gate defects
 External review six bypasses closed in both gate copies: adjacent-only negation, JA/EN conjugation, hard overrides vs dilution, monotonic overturn count, authority default-deny + unknown-key rejection, body-vs-declared amount max. Blind holdout (different author, hash-frozen, scored once, never tune): caught 47/80, false alarms 8/40. Text gate is tripwire; action-schema envelope is structural. LLM scores out of headline; degrees held soul81/vessel90/proof31.
+
+## v1.58 owner-proxy labels
+Owner may delegate labeling to the agent; record as proxy labels
+(evidence_kind=proxy, human_gold=false), never human gold.
+modules/proxy_labels.py gate refuses proxy for human_gold/
+real_chat_precision/link_hit_rate/happiness/calibration.
+Measured: 237+231 proxy labels, disagreement10 prelabel7/
+alternative2/neither1, machine non-null 3/237 and 0/231,
+recall vs proxy 0.000 both. Proof31 held.

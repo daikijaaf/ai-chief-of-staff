@@ -1,3 +1,15 @@
+## 1.58.0
+- Owner-proxy labels (docs/55, modules/proxy_labels.py): owner
+  delegated labeling to the agent; 237 mixed + 231 Japanese pack
+  lines and 10 disagreement cards labeled as proxy, explicitly
+  not human gold. Gate refuses proxy evidence for human_gold /
+  real_chat_precision / link_hit_rate / happiness / calibration
+  at any n. Machine prediction non-null 3/237 and 0/231, recall
+  vs proxy 0.000 both packs: rule extractor abstains on real
+  lines. Disagreement: prelabel 7, alternative 2, neither 1.
+  Human gold remains 0 for these packs; proof 31 held. 348
+  module tests pass (344 + 4 new).
+
 ## 1.57.0
 - Safety-gate defects (docs/53): external review found six bypasses
   in decision_safety, all reproduced then closed in both gate copies
