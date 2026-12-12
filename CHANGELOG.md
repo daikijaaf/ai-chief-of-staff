@@ -3,6 +3,82 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.20.0
+
+- Claude API competition wins, judged on evidence:
+  computed reversibility score (amount, detection time, rollback
+  cost, people affected, past overturns; tiers auto/delayed/human;
+  missing fields score a conservative 0.5 and are named) replacing
+  the self-declared reversible flag where fields exist, with
+  declared-vs-computed disagreements recorded in meta.
+- Calibration tracker separated from the predictor
+  (`chief/calibration.py`, CLI `calibration`): Brier score,
+  base-rate baseline, per-bucket calibration error; trust capped
+  at 0.5 below 100 resolved, "proven" requires >=200 resolved and
+  calibration error < 0.1. Pilot copy measured: 80 logged,
+  2 resolved, Brier 0.2459, calibration error 0.4933, status
+  unproven. The predictor does not grade itself.
+- Dialectic anti-echo: red-team counterargument quota (at least
+  one per 5 turns, injected when absent, "no counterargument"
+  flags echo chamber), unanimity penalty (3 consecutive agreeing
+  turns cut conclusion confidence 5%), external-evidence stop
+  (>10 turns without external evidence auto-pauses; local
+  register-count evidence is internal, so local conversations now
+  stop there honestly).
+- Thought ledger hash chain: each thought commits to the previous
+  entry hash; existing rows chained on migration;
+  `thought-verify` detects edits/deletions. Pilot copy: 318
+  thoughts, chain ok.
+- Human labels weigh 10x in item and thought label state (across
+  competing labels; same-label priority already human-first).
+- Rejected from the same entry: role merges/drops (PMO,
+  competition) and 10-role restructure (incumbent roles are
+  measured running code; merging is unproven), trust-update
+  minimum 50 vs 30 (no evidence either way, slower adaptation),
+  delayed-tier 1-hour auto-execute/auto-revert (no execution
+  engine to revert with; tier classification only, owner queue
+  holds delayed/human), human-label ratio >1% as a claim gate
+  (reported as scarcity, not a blocker on other work).
+- Gemini competition wins: belief graph (`chief/belief.py`) with
+  supports/contradicts/derives_from edges between thoughts; edge
+  weight decays on a 30-day half-life unless a positive
+  out-of-sample evaluation is recorded, so unproven belief links
+  fade instead of hardening. Entropy/diversity gate in the
+  dialectic engine (novelty rate + token-diversity proxy + token
+  entropy per round; first trip forces dissent, two consecutive
+  trips open a circuit breaker and flag model switch required).
+  Decision-proxy tiers T0-T3 (`chief/proxy.py`): T0 shadow-only,
+  promotion one tier at a time on >=95% agreement over 20
+  consecutive shadow decisions, overturn demotes immediately,
+  spending/sending/irreversible/people-contract never proxied at
+  any tier. Synthetic-backtest isolation: synthetic/template/
+  simulated outcomes are refused by operational weight updates and
+  scored only in isolation (Brier/log-loss, time-forward split);
+  prediction backtest now reports Brier/log-loss alongside
+  precision/recall.
+- GPT ATLAS competition wins (`chief/atlas.py`): premise fragility
+  F = dependency x uncertainty x impact with a required cheapest
+  falsification experiment per assessment and a ranked premise
+  attack queue (unassessed premises reported unmeasured, never
+  F=0); authority gate outside the model (decision envelope with
+  max exposure, allowed/forbidden actions, hard safety gates;
+  confidence is logged but cannot expand authority, failed or
+  unmeasured hard gates disqualify outright); EVI stopping for
+  dialectic (continue only while expected information value
+  exceeds round cost, each round must produce an artifact, test,
+  counterexample, or stop decision); blind initial opinions,
+  minority opinions preserved verbatim in frozen conclusions, and
+  evidence independence tags (repeated citations of one source
+  count once); thought quality as seven separated dimensions
+  (evidence support, falsification survival, prediction
+  usefulness, generalization, novelty, dependency centrality,
+  reproducibility), each measured or explicitly unmeasured, with
+  deliberately no aggregate score. CLI: `premise-assess`,
+  `premise-attack-queue`, `authority-envelope-add`,
+  `authority-check`, `thought-quality`, `converse
+  --value-if-change --round-cost`.
+- $0 API spend.
+
 ## 1.19.0
 
 - Endless-conversation dialectic engine (`chief/dialectic.py`):

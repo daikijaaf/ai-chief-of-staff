@@ -41,7 +41,8 @@ import json
 import re
 from collections import Counter
 
-from .core import fmt_dt, label_decay, normalize_title, parse_dt, utcnow
+from .core import (HUMAN_LABEL_MULTIPLIER, HUMAN_SOURCES, fmt_dt,
+                   label_decay, normalize_title, parse_dt, utcnow)
 
 THOUGHT_TYPES = ("premise", "option", "evidence", "counterargument",
                  "decision", "uncertainty")
@@ -79,9 +80,67 @@ CREATE INDEX IF NOT EXISTS thought_outcomes_thought
 """
 
 
+GENESIS_HASH = "0" * 64
+
+
+def _entry_hash(prev_hash, ts, thought_type, text, source, confidence,
+                dedup_key):
+    raw = "|".join([prev_hash, ts, thought_type, text, source,
+                    f"{float(confidence):.6f}", dedup_key])
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
 def ensure_thought_schema(register):
     register.conn.executescript(THOUGHT_SCHEMA)
+    # Hash chain (competition entry, 2026-12-12): each thought
+    # commits to the previous entry's hash, so editing or deleting
+    # a past thought breaks verification. Existing rows are chained
+    # in id order on first migration; from then on add_thought
+    # extends the chain and history edits are detectable.
+    cols = {r[1] for r in register.conn.execute(
+        "PRAGMA table_info(thoughts)")}
+    for col in ("prev_hash", "entry_hash"):
+        if col not in cols:
+            register.conn.execute(
+                f"ALTER TABLE thoughts ADD COLUMN {col} TEXT")
+    unchained = register.conn.execute(
+        "SELECT COUNT(*) FROM thoughts WHERE entry_hash IS NULL"
+    ).fetchone()[0]
+    if unchained:
+        prev = GENESIS_HASH
+        for row in register.conn.execute(
+                "SELECT id,ts,thought_type,text,source,confidence,"
+                "dedup_key,entry_hash FROM thoughts ORDER BY id"):
+            if row[7]:
+                prev = row[7]
+                continue
+            entry = _entry_hash(prev, row[1], row[2], row[3], row[4],
+                                row[5], row[6])
+            register.conn.execute(
+                "UPDATE thoughts SET prev_hash=?, entry_hash=? "
+                "WHERE id=?", (prev, entry, row[0]))
+            prev = entry
     register.conn.commit()
+
+
+def verify_thought_chain(register):
+    """Recompute the hash chain. Returns ok/count and the first
+    broken thought id if a past entry was edited, deleted, or
+    reordered. Anonymized: ids and counts only."""
+    ensure_thought_schema(register)
+    prev, count = GENESIS_HASH, 0
+    for row in register.conn.execute(
+            "SELECT id,ts,thought_type,text,source,confidence,"
+            "dedup_key,prev_hash,entry_hash FROM thoughts ORDER BY id"):
+        count += 1
+        expected = _entry_hash(prev, row[1], row[2], row[3], row[4],
+                               row[5], row[6])
+        if row[7] != prev or row[8] != expected:
+            return {"ok": False, "thoughts": count,
+                    "broken_at": row[0]}
+        prev = row[8]
+    return {"ok": True, "thoughts": count, "broken_at": None,
+            "head": prev[:16]}
 
 
 def _rank(source):
@@ -121,14 +180,23 @@ def add_thought(register, thought_type, text, source="manual",
         "SELECT id FROM thoughts WHERE dedup_key=?", (key,)).fetchone()
     if row:
         return row[0], False
+    ts = fmt_dt(now or utcnow())
+    last = register.conn.execute(
+        "SELECT entry_hash FROM thoughts ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    prev_hash = last[0] if last and last[0] else GENESIS_HASH
+    entry_hash = _entry_hash(prev_hash, ts, thought_type, text, source,
+                             confidence, key)
     cur = register.conn.execute(
         "INSERT INTO thoughts(ts,thought_type,text,source,source_trust,"
         "confidence,item_id,decision_id,correction_id,parent_thought_id,"
-        "dedup_key,meta) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-        (fmt_dt(now or utcnow()), thought_type, text, source,
+        "dedup_key,meta,prev_hash,entry_hash) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (ts, thought_type, text, source,
          float(source_trust), float(confidence), item_id, decision_id,
          correction_id, parent_thought_id, key,
-         json.dumps(meta or {}, ensure_ascii=False)))
+         json.dumps(meta or {}, ensure_ascii=False),
+         prev_hash, entry_hash))
     thought_id = cur.lastrowid
     # Type/domain/risk labels as weighted assertions, same ledger
     # conventions as item labels. Source 'auto' for the derived type
@@ -213,6 +281,8 @@ def thought_label_state(register, thought_id, now=None, half_life_days=30.0):
                if created is not None else 0.0)
         effective = (a["weight"] * a["source_trust"]
                      * label_decay(age, half_life_days))
+        if (source or "").lower() in HUMAN_SOURCES:
+            effective *= HUMAN_LABEL_MULTIPLIER
         sign = -1.0 if a["invalidates"] else 1.0
         scores[label] = scores.get(label, 0.0) + sign * effective
         kinds[label] = a["label_kind"]
@@ -340,6 +410,7 @@ def thought_stats(register):
     }
     return {
         "thoughts_total": total,
+        "hash_chain": verify_thought_chain(register),
         "by_type": {t: by_type.get(t, 0) for t in THOUGHT_TYPES},
         "labels_total": sum(label_kinds.values()),
         "labels_by_kind": {k: label_kinds.get(k, 0) for k in LABEL_KINDS},

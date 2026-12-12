@@ -120,10 +120,41 @@ def main(argv=None):
     p.add_argument("--irreversible", dest="reversible", action="store_const",
                    const=False,
                    help="irreversible: routes to the owner decision queue")
+    p.add_argument("--amount-usd", type=float)
+    p.add_argument("--detection-hours", type=float)
+    p.add_argument("--rollback-cost",
+                   help="0..1 fraction, or 'impossible'")
+    p.add_argument("--people-affected", type=float)
+    p.add_argument("--past-overturns", type=float)
+    p.add_argument("--revert-method", default="")
+    p.add_argument("--premise-trigger", action="store_true",
+                   help="computed tier forced to human")
     p = sub.add_parser("premise-add"); p.add_argument("subject")
     p.add_argument("rule"); p.add_argument("--keywords", default="",
                                            help="comma-separated trigger terms")
     sub.add_parser("premise-list")
+    p = sub.add_parser("premise-assess"); p.add_argument("premise_id", type=int)
+    p.add_argument("--dependency", type=float, required=True)
+    p.add_argument("--uncertainty", type=float, required=True)
+    p.add_argument("--impact", type=float, required=True)
+    p.add_argument("--cheapest-falsification", required=True,
+                   help="smallest experiment that could break the premise")
+    p.add_argument("--source", default="manual")
+    p = sub.add_parser("premise-attack-queue")
+    p.add_argument("--aggregate", action="store_true",
+                   help="counts and fragility distribution only")
+    p = sub.add_parser("authority-envelope-add"); p.add_argument("name")
+    p.add_argument("--max-exposure", type=float, required=True)
+    p.add_argument("--allowed", default="", help="comma-separated actions")
+    p.add_argument("--forbidden", default="", help="comma-separated actions")
+    p.add_argument("--hard-gates", default="", help="comma-separated gates")
+    p = sub.add_parser("authority-check"); p.add_argument("envelope")
+    p.add_argument("action"); p.add_argument("--exposure", type=float, required=True)
+    p.add_argument("--confidence", type=float,
+                   help="logged only; confidence cannot expand authority")
+    p.add_argument("--gates", default="",
+                   help="comma-separated gate=pass|fail results")
+    p = sub.add_parser("thought-quality"); p.add_argument("id", type=int)
     p = sub.add_parser("label-add"); p.add_argument("item_id", type=int)
     p.add_argument("label"); p.add_argument("--weight", type=float, default=1.0)
     p.add_argument("--source", default="manual")
@@ -143,6 +174,8 @@ def main(argv=None):
     sub.add_parser("weights-show")
     sub.add_parser("weights-update")
     sub.add_parser("prediction-backtest")
+    sub.add_parser("calibration")
+    sub.add_parser("thought-verify")
     p = sub.add_parser("propose-fields"); p.add_argument("item_id", type=int)
     p.add_argument("--context", default=""); p.add_argument("--author")
     p.add_argument("--apply", action="store_true",
@@ -187,7 +220,32 @@ def main(argv=None):
                         "executor family (anti-echo)")
     p.add_argument("--aggregate", action="store_true",
                    help="anonymized counts only, no topic/turn text")
+    p.add_argument("--value-if-change", type=float, default=1.0)
+    p.add_argument("--round-cost", type=float, default=0.01,
+                   help="EVI stopping: continue only if EVI > cost")
     sub.add_parser("roles")
+    p = sub.add_parser("belief-edge-add")
+    p.add_argument("from_thought", type=int)
+    p.add_argument("to_thought", type=int)
+    p.add_argument("relation", help="supports|contradicts|derives_from")
+    p.add_argument("--weight", type=float, default=0.5)
+    p.add_argument("--source", default="manual")
+    p = sub.add_parser("belief-edge-eval"); p.add_argument("edge_id", type=int)
+    p.add_argument("oos_delta", type=float)
+    p.add_argument("--detail", default=""); p.add_argument("--source", default="manual")
+    sub.add_parser("belief-stats")
+    p = sub.add_parser("belief-strength"); p.add_argument("thought_id", type=int)
+    p = sub.add_parser("proxy-check"); p.add_argument("domain")
+    p.add_argument("--reversible", action="store_true")
+    p.add_argument("--spending", action="store_true")
+    p.add_argument("--external-sending", action="store_true")
+    p.add_argument("--people-or-contract", action="store_true")
+    p = sub.add_parser("proxy-shadow"); p.add_argument("domain")
+    p.add_argument("proposed"); p.add_argument("--owner-decision")
+    p.add_argument("--executed", action="store_true")
+    p = sub.add_parser("proxy-overturn"); p.add_argument("domain")
+    p.add_argument("--log-id", type=int)
+    sub.add_parser("proxy-stats")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
     p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
@@ -297,11 +355,24 @@ def main(argv=None):
         elif args.cmd == "priorities":
             _print_items(core.priorities(reg, now=now))
         elif args.cmd == "decision-add":
+            rev_fields = {}
+            for key, value in (
+                    ("amount_usd", args.amount_usd),
+                    ("detection_hours", args.detection_hours),
+                    ("rollback_cost", args.rollback_cost),
+                    ("people_affected", args.people_affected),
+                    ("past_overturns", args.past_overturns)):
+                if value is not None:
+                    rev_fields[key] = value
+            if rev_fields or args.premise_trigger:
+                rev_fields["premise_trigger"] = args.premise_trigger
+                rev_fields["revert_method"] = args.revert_method or None
             try:
                 item_id = core.add_decision(
                     reg, args.title, why=args.why, options=args.options,
                     premises=args.premises, review_date=args.review_date,
-                    now=now, reversible=args.reversible)
+                    now=now, reversible=args.reversible,
+                    reversibility_fields=rev_fields or None)
             except core.PremiseViolation as exc:
                 raise SystemExit(f"rejected by premise ledger: {exc}")
             print(f"decision #{item_id} recorded with its why")
@@ -315,6 +386,58 @@ def main(argv=None):
                       f"[keywords: {premise['keywords']}]")
             if not reg.list_premises():
                 print("(none)")
+        elif args.cmd == "premise-assess":
+            from . import atlas
+            try:
+                print(json.dumps(atlas.assess_premise(
+                    reg, args.premise_id, args.dependency,
+                    args.uncertainty, args.impact,
+                    args.cheapest_falsification, source=args.source,
+                    now=now), indent=2, ensure_ascii=False))
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+        elif args.cmd == "premise-attack-queue":
+            from . import atlas
+            queue = atlas.premise_attack_queue(reg)
+            print(json.dumps(
+                atlas.premise_attack_aggregate(queue) if args.aggregate
+                else queue, indent=2, ensure_ascii=False))
+        elif args.cmd == "authority-envelope-add":
+            from . import atlas
+            envelope = atlas.register_envelope(reg, atlas.DecisionEnvelope(
+                name=args.name, max_exposure=args.max_exposure,
+                allowed_actions=tuple(a for a in args.allowed.split(",") if a),
+                forbidden_actions=tuple(
+                    a for a in args.forbidden.split(",") if a),
+                hard_gates=tuple(g for g in args.hard_gates.split(",") if g)),
+                now=now)
+            print(f"envelope '{envelope.name}' registered "
+                  f"(max_exposure {envelope.max_exposure})")
+        elif args.cmd == "authority-check":
+            from . import atlas
+            gates = {}
+            for part in args.gates.split(","):
+                if "=" in part:
+                    name, result = part.split("=", 1)
+                    gates[name.strip()] = result.strip().lower() in (
+                        "pass", "true", "1", "yes")
+            try:
+                verdict = atlas.check_authority(
+                    reg, args.envelope, args.action, args.exposure,
+                    confidence=args.confidence, hard_gate_results=gates,
+                    now=now)
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+            print(json.dumps(verdict, indent=2, ensure_ascii=False))
+            if not verdict["allowed"]:
+                raise SystemExit(2)
+        elif args.cmd == "thought-quality":
+            from . import atlas
+            try:
+                print(json.dumps(atlas.thought_quality_dimensions(
+                    reg, args.id), indent=2, ensure_ascii=False))
+            except ValueError as exc:
+                raise SystemExit(str(exc))
         elif args.cmd == "label-add":
             try:
                 label_id = reg.add_label(
@@ -363,6 +486,14 @@ def main(argv=None):
             print(json.dumps(core.update_weights(reg, now=now), indent=2))
         elif args.cmd == "prediction-backtest":
             print(json.dumps(core.prediction_backtest(reg, now=now),
+                             indent=2))
+        elif args.cmd == "calibration":
+            from . import calibration
+            print(json.dumps(calibration.calibration_report(reg, now=now),
+                             indent=2))
+        elif args.cmd == "thought-verify":
+            from . import thoughts
+            print(json.dumps(thoughts.verify_thought_chain(reg),
                              indent=2))
         elif args.cmd == "propose-fields":
             from . import capability
@@ -462,7 +593,9 @@ def main(argv=None):
                     reg, args.topic, rounds=args.rounds,
                     max_thoughts=args.max_thoughts, item_id=args.item,
                     executor_family=args.executor_family,
-                    judge_family=args.judge_family, now=now)
+                    judge_family=args.judge_family, now=now,
+                    value_if_change=args.value_if_change,
+                    round_cost=args.round_cost)
             except ValueError as exc:
                 raise SystemExit(str(exc))
             if args.aggregate:
@@ -477,6 +610,59 @@ def main(argv=None):
             for name, mandate in dialectic.ROLES:
                 print(f"{name}: {mandate}")
             print(f"total: {len(dialectic.ROLES)} roles")
+        elif args.cmd == "belief-edge-add":
+            from . import belief
+            try:
+                eid, created = belief.add_edge(
+                    reg, args.from_thought, args.to_thought,
+                    args.relation, weight=args.weight,
+                    source=args.source, now=now)
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+            print(f"{'added' if created else 'already recorded'} "
+                  f"belief edge #{eid}: {args.relation}")
+        elif args.cmd == "belief-edge-eval":
+            from . import belief
+            try:
+                vid, created = belief.record_edge_evaluation(
+                    reg, args.edge_id, args.oos_delta,
+                    detail=args.detail, source=args.source, now=now)
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+            print(json.dumps({"evaluation_id": vid, "created": created,
+                              **belief.edge_effective_weight(
+                                  reg, args.edge_id, now=now)}, indent=2))
+        elif args.cmd == "belief-stats":
+            from . import belief
+            print(json.dumps(belief.belief_stats(reg, now=now), indent=2))
+        elif args.cmd == "belief-strength":
+            from . import belief
+            try:
+                print(json.dumps(belief.belief_strength(
+                    reg, args.thought_id, now=now), indent=2))
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+        elif args.cmd == "proxy-check":
+            from . import proxy
+            print(json.dumps(proxy.can_execute(
+                reg, args.domain,
+                reversible=True if args.reversible else None,
+                spending=args.spending,
+                external_sending=args.external_sending,
+                people_or_contract=args.people_or_contract), indent=2))
+        elif args.cmd == "proxy-shadow":
+            from . import proxy
+            print(json.dumps(proxy.record_shadow(
+                reg, args.domain, args.proposed,
+                owner_decision=args.owner_decision,
+                executed=args.executed, now=now), indent=2))
+        elif args.cmd == "proxy-overturn":
+            from . import proxy
+            print(json.dumps(proxy.record_overturn(
+                reg, args.domain, log_id=args.log_id, now=now), indent=2))
+        elif args.cmd == "proxy-stats":
+            from . import proxy
+            print(json.dumps(proxy.proxy_stats(reg), indent=2))
         elif args.cmd == "decision-outcome":
             item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
             print(f"decision #{item['id']} outcome recorded")

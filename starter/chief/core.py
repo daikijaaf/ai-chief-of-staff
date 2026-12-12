@@ -26,6 +26,86 @@ from .prediction import (INITIAL_WEIGHTS, WEIGHT_LEARNING_RATE,
                          compute_weight_steps, raw_score)
 
 KINDS = ("action", "decision", "question", "risk", "commitment", "watchlist", "gap")
+
+# Human labels weigh 10x in label state (competition entry,
+# 2026-12-12): real human-labeled data is the scarcest signal in the
+# system (11 gold labels vs millions of generated lines), so one
+# human assertion must not be diluted to parity with auto labels on
+# competing labels. Priority human > supervisor > auto already
+# governs the same label; the multiplier governs across labels.
+HUMAN_LABEL_MULTIPLIER = 10.0
+HUMAN_SOURCES = ("manual", "human", "owner")
+
+
+def _log_scale(value, lo, hi):
+    """0 at/below lo, 1 at/above hi, log-interpolated between."""
+    value = float(value)
+    if value <= lo:
+        return 0.0
+    if value >= hi:
+        return 1.0
+    return math.log(value / lo) / math.log(hi / lo)
+
+
+def reversibility_score(amount_usd=None, detection_hours=None,
+                        rollback_cost=None, people_affected=None,
+                        past_overturns=None, premise_trigger=False,
+                        revert_method=None):
+    """Computed reversibility risk, 0 (freely reversible) to 1
+    (effectively irreversible), from features instead of a
+    self-declared flag (competition entry, 2026-12-12: declared
+    reversibility is gameable, computed scores are inspectable).
+
+    Components (weights): financial amount 0.30 (log scale, 0 at
+    <=$10, 1 at >=$1000), error-detection time 0.20 (log, 0 at
+    <=1h, 1 at >=7d), rollback cost 0.25 (0 free .. 1 impossible;
+    a fraction, or the string 'impossible'), people affected 0.15
+    (log, 0 at none, 1 at >=10), past overturns 0.10 (rate 0..1,
+    or a count capped at 5). Missing components score a
+    conservative 0.5 and are named in `missing`: unknown must not
+    read as safe. Tiers: auto <0.2, delayed 0.2..0.6 (execute only
+    after a delay with owner notification; the delay mechanism is
+    the operator's scheduler, this function only classifies),
+    human >=0.6 or any premise trigger. A score above 0.3 without
+    a named revert method escalates delayed -> human."""
+    components, missing = {}, []
+
+    def put(name, value, fn):
+        if value is None:
+            components[name] = 0.5
+            missing.append(name)
+        else:
+            components[name] = round(max(0.0, min(1.0, fn(value))), 4)
+
+    put("amount", amount_usd, lambda v: _log_scale(v, 10, 1000))
+    put("detection_time", detection_hours,
+        lambda v: _log_scale(v, 1, 168))
+    put("rollback_cost", rollback_cost,
+        lambda v: 1.0 if str(v).lower() == "impossible" else float(v))
+    put("people_affected", people_affected,
+        lambda v: 0.0 if float(v) <= 0 else _log_scale(v, 1, 10)
+        if float(v) > 1 else 0.25)
+    def _overturns(v):
+        v = float(v)
+        return v if v <= 1 else min(1.0, v / 5.0)
+    put("past_overturns", past_overturns, _overturns)
+    weights = {"amount": 0.30, "detection_time": 0.20,
+               "rollback_cost": 0.25, "people_affected": 0.15,
+               "past_overturns": 0.10}
+    score = round(sum(weights[k] * components[k] for k in weights), 4)
+    if premise_trigger or score >= 0.6:
+        tier = "human"
+    elif score >= 0.2:
+        tier = "delayed"
+    else:
+        tier = "auto"
+    revert_missing = score > 0.3 and not revert_method
+    if revert_missing and tier == "delayed":
+        tier = "human"
+    return {"score": score, "tier": tier, "components": components,
+            "weights": weights, "missing": missing,
+            "premise_trigger": bool(premise_trigger),
+            "revert_method_missing": bool(revert_missing)}
 STATUSES = ("open", "in_progress", "blocked", "done", "closed", "reopened")
 OPEN_STATUSES = ("open", "in_progress", "blocked", "reopened")
 
@@ -654,6 +734,8 @@ class Register:
                         if created is not None else 0.0)
             effective = (a["weight"] * a["source_trust"]
                          * label_decay(age_days, half_life_days))
+            if (source or "").lower() in HUMAN_SOURCES:
+                effective *= HUMAN_LABEL_MULTIPLIER
             sign = -1.0 if a["invalidates"] else 1.0
             scores[label] = scores.get(label, 0.0) + sign * effective
         scores = {k: v for k, v in scores.items() if v > 0}
@@ -1380,16 +1462,25 @@ def _item_outcome(item, now):
 
 def update_weights(register, now=None,
                    learning_rate=WEIGHT_LEARNING_RATE,
-                   regularization=WEIGHT_REGULARIZATION):
+                   regularization=WEIGHT_REGULARIZATION,
+                   source_kind="operational"):
     """One online update pass over all items with known outcomes.
 
-    Gradient step on squared error between predicted score and
-    outcome, averaged over outcomes, shrunk by n/(n+50), regularized
-    toward the initial weights, and clipped to [0, 2x initial].
-    Idempotent for an unchanged outcome set: the outcome signature
-    is stored in the weights-update event and a repeat call with the
-    same signature is a no-op, so hourly runs cannot compound the
-    same evidence. Every actual change is logged as an event."""
+    Synthetic isolation (v1.20): synthetic/template/simulated
+    outcomes must never move operational weights; they teach the
+    generator's distribution, not the world. Such sources are
+    refused here and may only be scored in isolation
+    (chief.belief.brier_logloss / time_forward_evaluate)."""
+    if str(source_kind or "operational").strip().lower() in (
+            "synthetic", "template", "simulated", "generated"):
+        raise ValueError(
+            f"source_kind '{source_kind}' is synthetic: it cannot "
+            "move operational weights; score it in isolation "
+            "(Brier/log-loss) instead")
+
+    # Gradient step on squared error, shrunk by n/(n+50), regularized
+    # toward initial weights, clipped to [0, 2x initial]. Idempotent
+    # for an unchanged outcome set via the stored outcome signature.
     now = now or utcnow()
     weights = get_weights(register)
     samples = []
@@ -1569,6 +1660,15 @@ def prediction_backtest(register, now=None,
         else:
             tn += 1
     n = tp + fp + fn + tn
+    # Proper scoring rules (v1.20): threshold precision/recall hide
+    # calibration; Brier and log-loss score the probabilities.
+    scored = list(earliest.values())
+    eps = 1e-15
+    brier = (round(sum((s - y) ** 2 for s, y in scored) / n, 4)
+             if n else None)
+    log_loss = (round(-sum(y * math.log(max(s, eps))
+                           + (1 - y) * math.log(max(1 - s, eps))
+                           for s, y in scored) / n, 4) if n else None)
     return {
         "predictions_logged": len(rows),
         "scored_items": n,
@@ -1577,6 +1677,7 @@ def prediction_backtest(register, now=None,
         "tp": tp, "fp": fp, "fn": fn, "tn": tn,
         "precision": round(tp / (tp + fp), 3) if tp + fp else None,
         "recall": round(tp / (tp + fn), 3) if tp + fn else None,
+        "brier": brier, "log_loss": log_loss,
         "note": "earliest pre-outcome prediction per item only; "
                 "small samples are not proof of foresight",
     }
@@ -2082,7 +2183,7 @@ def cost_report(register, budgets=None):
 
 def add_decision(register, title, why="", options="", premises="",
                  review_date=None, now=None, reversible=None,
-                 check_premises=True):
+                 check_premises=True, reversibility_fields=None):
     """Decision journal entry: the WHY is a first-class field, with options
     considered, premises, and an outcome slot filled in later.
 
@@ -2090,10 +2191,24 @@ def add_decision(register, title, why="", options="", premises="",
     ledger before recording; a keyword violation rejects the decision
     (PremiseViolation) and is audited. reversible classifies the
     decision for the audit log; irreversible decisions are exactly the
-    ones that must stay with the principal."""
+    ones that must stay with the principal.
+
+    When reversibility_fields are given (amount_usd, detection_hours,
+    rollback_cost, people_affected, past_overturns, revert_method),
+    the computed reversibility_score replaces the self-declared flag:
+    tier auto -> reversible, delayed/human -> owner queue, and any
+    disagreement with the declared flag is recorded in meta, not
+    silently resolved in the declarer's favor."""
     if check_premises:
         register.premise_gate(" ".join([title, why, options, premises]),
                               "decision", now=now)
+    rev = None
+    if reversibility_fields:
+        rev = reversibility_score(**reversibility_fields)
+        computed_reversible = rev["tier"] == "auto"
+        if reversible is not None and reversible != computed_reversible:
+            rev["declared_reversible_overridden"] = reversible
+        reversible = computed_reversible
     # reversible defaults to None (unknown), never True: unclassified
     # must not read as safe. Irreversible decisions are routed to the
     # owner decision queue as a needs-confirmation question.
@@ -2107,10 +2222,11 @@ def add_decision(register, title, why="", options="", premises="",
         check_premises=False,
         meta={"why": why, "options": options, "premises": premises,
               "outcome": None, "confidence": "observed",
-              "reversible": reversible})
+              "reversible": reversible,
+              "reversibility": rev})
     register.audit("decision", f"#{item_id}: {title}", now,
                    reversible=reversible)
-    if reversible is False:
+    if reversible is False and (rev is None or rev["tier"] == "human"):
         register.add_item(
             "question",
             f"Owner decision required (irreversible): {title}",

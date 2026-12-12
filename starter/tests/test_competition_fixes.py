@@ -174,7 +174,8 @@ class CompetitionFixesTest(unittest.TestCase):
         self.reg.add_label(item, "risk", weight=0.2, source="manual",
                            now=T0)
         state = self.reg.label_state(item, now=T0)
-        self.assertAlmostEqual(state["risk"]["score"], 0.2)
+        # Human label weighs 10x (v1.20): 0.2 * 10.
+        self.assertAlmostEqual(state["risk"]["score"], 2.0)
         # Supervisor beats auto but not human.
         item2, _ = self.reg.add_item("action", "Other", now=T0)
         self.reg.add_label(item2, "risk", weight=0.9, source="auto",

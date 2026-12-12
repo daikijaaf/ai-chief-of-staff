@@ -336,3 +336,14 @@ different-family LLM participants are pluggable but unexercised.
   unmeasured items (missing due/source timestamp) 79.
   Stale/blocked counts of 0 exclude those unmeasured items
   and are not evidence of health.
+
+## Claude competition aggregate (2026-12-12)
+
+- Calibration (separate scorer, pilot copy): 80 predictions
+  logged, 2 resolved, 74 excluded hindsight/unknown, Brier
+  0.2459, base rate 1.0, calibration error 0.4933, predictor
+  trust cap 0.5, status unproven (proven requires >=200 resolved
+  and calibration error < 0.1).
+- Thought hash chain: 318 thoughts chained, verification ok.
+- Human labels now weigh 10x in label state; human gold remains
+  the scarcest signal in the system.

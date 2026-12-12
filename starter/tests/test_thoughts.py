@@ -58,8 +58,8 @@ class ThoughtTest(unittest.TestCase):
         thoughts.add_thought_label(self.reg, tid, "reporting", "domain",
                                    weight=0.4, source="human", now=NOW)
         state = thoughts.thought_label_state(self.reg, tid, now=NOW)
-        # Human assertion outranks auto entirely: score is human's 0.4.
-        self.assertAlmostEqual(state["reporting"]["score"], 0.4, places=6)
+        # Human assertion outranks auto and weighs 10x: 0.4 * 10.
+        self.assertAlmostEqual(state["reporting"]["score"], 4.0, places=6)
 
     def test_weight_updates_from_outcomes_bounded(self):
         tid, _ = thoughts.add_thought(

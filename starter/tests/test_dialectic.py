@@ -39,7 +39,9 @@ class DialecticTest(unittest.TestCase):
         self.assertIn(result["stop_reason"], (
             "counterarguments-stopped-changing-content",
             "no-new-evidence-3-rounds", "budget-rounds",
-            "budget-thoughts"))
+            "budget-thoughts", "evi-below-cost", "no-round-product",
+            "no-external-evidence-10-turns",
+            "entropy-circuit-breaker"))
         self.assertGreater(result["dissent_turns"], 0)
         self.assertGreaterEqual(
             result["dissent_turns"] / result["turns"], 1 / 3)
