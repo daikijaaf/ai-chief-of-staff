@@ -1,0 +1,221 @@
+{
+ "register_inventory": {
+  "items": 83,
+  "processed": 0,
+  "watermarks": 0,
+  "audit": 724,
+  "conflicts": 0,
+  "research": 0,
+  "corrections": 11,
+  "job_runs": 43,
+  "vision": 1,
+  "diagnosis": 0,
+  "premises": 15,
+  "labels": 143,
+  "events": 539,
+  "prediction_weights": 13,
+  "predictions": 80,
+  "thoughts": 318,
+  "thought_labels": 1204,
+  "thought_outcomes": 11
+ },
+ "dataset_inventory": {
+  "thought_1m": {
+   "lines_manifest": 1000000
+  },
+  "mass_round1": {
+   "lines": 599992
+  },
+  "mass_round2": {
+   "lines": 599992
+  },
+  "mass_round3": {
+   "lines": 300000
+  },
+  "training_pack": {
+   "seed": 20261212,
+   "human_correction_examples": 11,
+   "human_weight": 10,
+   "train_holdout_text_overlap": 0
+  },
+  "labeling-pack-300": {
+   "lines": 237
+  },
+  "labeling-pack-ja": {
+   "lines": 231
+  },
+  "supervisor_log": {
+   "chars": 14657,
+   "lines": 118
+  },
+  "executor_log": {
+   "chars": 9483,
+   "lines": 79
+  },
+  "memory_scenes": {
+   "files": 8,
+   "chars": 54167
+  }
+ },
+ "queue": {
+  "items": 83,
+  "open": 82,
+  "by_kind": {
+   "question": 44,
+   "action": 28,
+   "gap": 6,
+   "risk": 3,
+   "decision": 2
+  },
+  "by_status": {
+   "open": 82,
+   "done": 1
+  },
+  "needs_confirmation": 46,
+  "due_entered": 15,
+  "source_ts_entered": 18,
+  "open_age_hours_median": 21.5,
+  "open_age_hours_max": 21.5,
+  "known_overdue": 8,
+  "overdue_rate_among_due_open": 0.5333,
+  "overdue_ci95": [
+   0.3012,
+   0.7519
+  ]
+ },
+ "prediction": {
+  "recorded": 80,
+  "resolved": 31,
+  "base_rate": 1.0,
+  "brier": 0.113,
+  "brier_base_rate": 0.0,
+  "skill_vs_base": null,
+  "mean_score": 0.6795,
+  "verdict": "unproven: resolved n too small"
+ },
+ "corrections": {
+  "n": 11,
+  "applied": 11,
+  "span_hours": 7.8
+ },
+ "thoughts": {
+  "n": 318,
+  "by_type": {
+   "counterargument": 72,
+   "decision": 44,
+   "option": 39,
+   "premise": 62,
+   "evidence": 59,
+   "uncertainty": 42
+  },
+  "by_source": {
+   "supervisor": 93,
+   "executor": 39,
+   "human": 24,
+   "data-quality": 30,
+   "premise-judge": 36,
+   "predictor": 30,
+   "decision-proxy": 24,
+   "pmo": 6,
+   "evolution-competition": 6,
+   "extractor": 6,
+   "labeler": 6,
+   "reporter": 12,
+   "market-researcher": 6
+  },
+  "mean_confidence": 0.7624,
+  "dissent_share": 0.3585
+ },
+ "thought_outcomes": {
+  "n": 11,
+  "by_outcome": {
+   "corrected": 11
+  },
+  "weight_validity": "unmeasured: outcomes are corrections only, no correct/overturned contrast"
+ },
+ "labels": {
+  "item_labels": 143,
+  "by_label": {
+   "overdue-risk": 13,
+   "decision-pending": 45,
+   "predicted-high-risk": 7,
+   "execution": 34,
+   "verification": 25,
+   "premise-check": 19
+  },
+  "thought_labels": 1204
+ },
+ "premises": {
+  "active": 15,
+  "with_keywords": 13
+ },
+ "psych": {
+  "observations_table": false,
+  "verdict": "unmeasured: layer shipped, no owner observations recorded yet"
+ },
+ "extraction_training_holdout_sample": {
+  "n": 2000,
+  "tp": 1513,
+  "fp": 0,
+  "fn": 487,
+  "tn": 0,
+  "precision": 1.0,
+  "recall": 0.7565,
+  "recall_ci95": [
+   0.7372,
+   0.7748
+  ],
+  "note": "template distribution, upper bound not real-chat"
+ },
+ "repo_eval_results": {
+  "extraction-results.json": {
+   "dataset": "synthetic template-labeled lines (not real chat)",
+   "lines": 185,
+   "owner_accuracy": "60/60",
+   "due_accuracy": "60/60"
+  },
+  "pilot-results.json": {},
+  "scale-results.json": {
+   "prototype": "starter/eval/scale_pipeline.py",
+   "api_unit_cost_usd_per_line": 0.00064,
+   "api_cost_666m_lines_usd_estimate": 430000,
+   "weak_agreement": 1.0
+  },
+  "multilingual-results.json": {},
+  "external-benchmark-results.json": {
+   "mean_proxy_pct": 97.8
+  },
+  "hybrid-extraction-results.json": {
+   "lines": 500,
+   "sample": "external held-out set, seed-42 shuffle, first 500 (same sample as external_benchmark extraction)",
+   "ambiguous_lines_sent_to_llm": 374,
+   "rule_only_lines": 126
+  },
+  "strength-results.json": {
+   "measured": "2026-12-12",
+   "api_spend_usd": 0,
+   "derive_idempotent_second_run_added": 0,
+   "premise_ledger_empty": true
+  },
+  "thought-scale-1m-results.json": {
+   "lines": 1000000,
+   "bytes_compressed": 10116644,
+   "sha256_gz": "dd17a4929574a197c1671524614aadf61df0b460accde41ea1f02f6159327ebe",
+   "seed": 20261212,
+   "api_spend_usd": 0,
+   "duplicate_rate": 0.000657
+  },
+  "mass-produce-results.json": {
+   "api_spend_usd": 0,
+   "caveat": "Template-generated data is easier than natural chat; 1.0 holdout scores are a regression ceiling, not field accuracy. Real-chat extraction remains unmeasured; human gold labels remain the gate. Gains flattened at template ceiling, so generation stopped at round 3.",
+   "discipline": "tuning/holdout forms and topics disjoint per round; holdout frozen by hash in private manifest; pattern fixes from tuning misses only",
+   "generator": "starter/eval/mass_produce.py"
+  }
+ },
+ "multiple_comparison": {
+  "headline_tests": 12,
+  "bonferroni_alpha": 0.00417,
+  "expected_false_positives_uncorrected": 0.6,
+  "note": "no claim in this report relies on p<0.05; CIs reported instead"
+ }
+}

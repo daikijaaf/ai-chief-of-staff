@@ -3,6 +3,16 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.28.0
+
+- All-data backtest (docs/BACKTEST-ALL-DATA.md): inventory and
+  time-forward checks over register, ledgers, 2,499,984 generated
+  lines, training/labeling packs, logs and repo eval sets.
+  Aggregates only. Negative results: queue 82/83 open, prediction
+  circular and unproven, real-chat extraction unmeasured,
+  paraphrase bypass 0/10, thought-weight and psych validity
+  unmeasured. Multiple-comparison correction applied.
+
 ## 1.27.0
 
 - Human psychology layer (docs/16): 13-domain / 55-variable taxonomy
