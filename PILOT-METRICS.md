@@ -5,8 +5,8 @@ no names, no message content, no company data.
 
 - Period: started 2026-12-11 evening; first report after ~3 hours.
   Small N, day-one numbers. Nothing here is a rate yet.
-- Register items: 81
-- Decision queue: 44
+- Register items: 83
+- Decision queue: 45
 - Proxy decisions recorded: 3
 - Owner overturns: 0 known (in ~3 hours; absence of evidence)
 - Supervisor corrections applied: 5
@@ -323,3 +323,16 @@ they cannot invent evidence, which is why they stop. Endless
 conversation between same-family models would be an echo chamber;
 the value is forced dissent plus evidence plus stopping, and live
 different-family LLM participants are pluggable but unexercised.
+
+## Hourly cycle aggregate (2026-12-12 10:29 JST)
+
+- Items 83 (82 open, 1 done); decision queue 45;
+  needs-confirmation 45; corrections 11.
+- Ledger: events 539, labels 143, audit 724, job runs 43,
+  predictions 80, premises 15, thoughts 318,
+  thought labels 1204, thought outcomes 11.
+- This cycle: no new register items, auto-labels added 0,
+  high-risk escalations 0, top predicted risk 0.7002,
+  unmeasured items (missing due/source timestamp) 79.
+  Stale/blocked counts of 0 exclude those unmeasured items
+  and are not evidence of health.
