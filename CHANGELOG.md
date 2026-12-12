@@ -1,3 +1,13 @@
+## 1.41.0
+- Thinking frame redefined (docs/35): cognition vertical 7 layers,
+  lateral thinking as horizontal layer (5 moves, trigger rules,
+  30% budget cap), 10-layer list demoted to work procedure mapped
+  to vertical layers, 22-step chain prices traversal. Return gate:
+  lateral candidates need evidence + premise fate + counterargument
+  or stay hypothesis-only. Coverage/yield metrics in
+  modules/thinking_harness.py; audit gates now require vertical
+  layer + lateral move naming.
+
 ## 1.40.0
 - Thinking harness (docs/34): 22-step owner hierarchy, deep-mode
   triggers, answer audit gates (premise fates/evidence/counter/

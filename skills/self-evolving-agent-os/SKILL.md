@@ -108,3 +108,20 @@ uncertainty, cost/risk/elapsed+estimate must all be present;
 failure means rewrite, not deliver. No claim without evidence;
 2 cycles without new evidence stops (empty spin). Shallow is a
 defect, not a style.
+
+## Thinking frame (vertical x horizontal)
+Cognition is vertical 7 layers (signal, affect, perception, memory,
+cognition, metacognition, identity): descend for causes, ascend for
+meaning/will; name the layer, never argue affect as cognition.
+Lateral thinking is the horizontal layer: at the same vertical
+layer, jump sideways via premise_shift, analogy, inversion,
+random_entry, constraint_removal. Trigger when credibility < 0.5,
+uncertainty > 0.6, stuck >= 2 cycles, or unanimous; minimum one
+premise_shift in deep work; lateral budget <= 30% of time. The
+10-layer list is work procedure, not cognition; the 22-step chain
+prices order/cost. Lateral generates hypotheses only: conclusion
+requires return to vertical verification (evidence + premise fate
++ counterargument). Report coverage vertical x/7, lateral x/5,
+procedure x/10, lateral yield survived/generated; 0/5 stops lateral.
+Implementation: modules/thinking_harness.py weave_plan /
+verify_lateral / frame_coverage; docs/35-thinking-frame.md.
