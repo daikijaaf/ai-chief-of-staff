@@ -2,7 +2,7 @@
 
 Scored against the rubric the package set for itself. Evidence links
 are to files, tests, or measured output. Scores are not inflated: where
-a dimension is still weak, it says so. Revised 2026-12-12 at v1.23.0.
+a dimension is still weak, it says so. Revised 2026-12-12 at v1.23.0; soul/vessel/proof degrees at v1.45.0 in docs/39 (soul 81, vessel 92, proof 31, set 64 by components, external headline 71).
 
 Current state: 12 roles, thought-level ledger (318 thoughts in the
 live pilot aggregate), premise table (15 premises), weighted labels,

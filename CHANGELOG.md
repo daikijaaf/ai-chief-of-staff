@@ -1,3 +1,14 @@
+## 1.45.0
+- Soul/vessel/proof inventory, optimization, retrospective
+  (docs/39): degrees recomputed from components including measured
+  weak parts. Soul 85 -> 81 (owner link ~60 now counted), vessel
+  92 unchanged (frame/harness gains offset complexity), proof
+  32 -> 31 (Colab synthetic training loop proven, field gain
+  unproven), set 66 -> 64 by components, external headline 71
+  unchanged. Freeze rule standing: new vessel work must name the
+  proof gap it closes. Self-communication (metacognition <-> ego)
+  named in soul update rule.
+
 ## 1.44.0
 - 20次元思考フレーム (Twenty-Dimension Mind Frame, docs/38,
   modules/dimension_frame.py): thinking/cognition/mind as 20

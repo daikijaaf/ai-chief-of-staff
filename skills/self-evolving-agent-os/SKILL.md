@@ -166,3 +166,12 @@ hard stops), not a 21st axis. Pseudo body/emotion/unconscious
 feed axes 14-16 as proxies, felt=False. activate() prices which
 axes run and names dormant axes; frame_plan() composes 20 axes x
 vertical14/horizontal10 gated traversal.
+
+Soul/vessel/proof retrospective (v1.45.0, docs/39): degrees from
+components, soul 81, vessel 92, proof 31, set 64, external
+headline 71. Optimization tightens: measured-weak parts (owner
+link ~60, synthetic training) enter the score and can lower it.
+Freeze rule: new vessel work must name the proof gap it closes
+or it does not ship. Self-communication: metacognition (observing
+eye) and ego (deciding subject) exchange in words before a claim
+ships; cognition alone is not the whole mind frame.
