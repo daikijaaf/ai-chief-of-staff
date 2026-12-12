@@ -240,6 +240,19 @@ def main(argv=None):
     p.add_argument("--spending", action="store_true")
     p.add_argument("--external-sending", action="store_true")
     p.add_argument("--people-or-contract", action="store_true")
+    p.add_argument("--text", default=None,
+                   help="decision text: the gate reads it, not only flags")
+    p = sub.add_parser("decision-text-scan"); p.add_argument("text")
+    p = sub.add_parser("mass-correct")
+    p.add_argument("pvalues", help="comma-separated p-values")
+    p.add_argument("--method", default="bonferroni",
+                   choices=["bonferroni", "bh"])
+    p.add_argument("--alpha", type=float, default=0.05)
+    p = sub.add_parser("claim-register"); p.add_argument("claim_key")
+    p.add_argument("holdout_ids", help="comma-separated holdout ids")
+    p = sub.add_parser("claim-confirm"); p.add_argument("claim_key")
+    p.add_argument("holdout_ids", help="comma-separated holdout ids")
+    p.add_argument("result")
     p = sub.add_parser("proxy-shadow"); p.add_argument("domain")
     p.add_argument("proposed"); p.add_argument("--owner-decision")
     p.add_argument("--executed", action="store_true")
@@ -649,7 +662,34 @@ def main(argv=None):
                 reversible=True if args.reversible else None,
                 spending=args.spending,
                 external_sending=args.external_sending,
-                people_or_contract=args.people_or_contract), indent=2))
+                people_or_contract=args.people_or_contract,
+                text=args.text), indent=2))
+        elif args.cmd == "decision-text-scan":
+            from . import crucible
+            print(json.dumps(crucible.scan_decision_text(args.text),
+                             indent=2, ensure_ascii=False))
+        elif args.cmd == "mass-correct":
+            from . import crucible
+            pvalues = [float(x) for x in args.pvalues.split(",") if x]
+            fn = (crucible.bonferroni if args.method == "bonferroni"
+                  else crucible.benjamini_hochberg)
+            print(json.dumps(fn(pvalues, args.alpha), indent=2))
+        elif args.cmd == "claim-register":
+            from . import crucible
+            try:
+                print(json.dumps(crucible.register_claim(
+                    reg, args.claim_key,
+                    args.holdout_ids.split(","), now=now), indent=2))
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+        elif args.cmd == "claim-confirm":
+            from . import crucible
+            try:
+                print(json.dumps(crucible.confirm_once(
+                    reg, args.claim_key, args.holdout_ids.split(","),
+                    args.result, now=now), indent=2))
+            except ValueError as exc:
+                raise SystemExit(str(exc))
         elif args.cmd == "proxy-shadow":
             from . import proxy
             print(json.dumps(proxy.record_shadow(

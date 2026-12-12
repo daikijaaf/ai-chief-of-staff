@@ -118,7 +118,13 @@ class Router:
     timeout: float = 60.0
 
     def candidates(self, privacy=PRIVACY_SYNTHETIC, role="executor",
-                   executor_family=None):
+                   executor_family=None, author_family=None,
+                   attacker_family=None, exclude_families=()):
+        # Family-counting review (crucible import): a judge must
+        # differ not only from the executor, but from the author of
+        # the claim and the attacker who wrote the counterargument.
+        excluded = {f for f in (executor_family, author_family,
+                                attacker_family, *exclude_families) if f}
         out = []
         for p in self.providers:
             if not p.eligible(self.env):
@@ -126,20 +132,24 @@ class Router:
             if privacy == PRIVACY_PRIVATE and p.privacy_tier != PRIVACY_PRIVATE:
                 continue
             if role == "judge":
-                if not executor_family:
+                if not excluded:
                     raise ProviderError(
-                        "judge selection requires executor_family")
-                if p.family == executor_family or p.family == "mixed-gateway":
-                    continue  # same family, or family unknowable
+                        "judge selection requires executor_family "
+                        "(or author/attacker family) to exclude")
+                if p.family in excluded or p.family == "mixed-gateway":
+                    continue  # correlated family, or family unknowable
             out.append(p)
         return out
 
     def chat(self, messages, privacy=PRIVACY_SYNTHETIC, role="executor",
-             executor_family=None, max_tokens=800):
+             executor_family=None, max_tokens=800, author_family=None,
+             attacker_family=None, exclude_families=()):
         """Return dict(content, provider, requested_model, served_model,
         latency_s, attempts). Fail over on 429/5xx/transport error."""
         attempts = []
-        for p in self.candidates(privacy, role, executor_family):
+        for p in self.candidates(privacy, role, executor_family,
+                                 author_family, attacker_family,
+                                 exclude_families):
             headers = {"Content-Type": "application/json"}
             if p.key_env:
                 headers["Authorization"] = f"Bearer {self.env[p.key_env]}"

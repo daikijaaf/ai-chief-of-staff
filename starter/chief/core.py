@@ -2202,12 +2202,26 @@ def add_decision(register, title, why="", options="", premises="",
     if check_premises:
         register.premise_gate(" ".join([title, why, options, premises]),
                               "decision", now=now)
+    # Text gate (crucible import, v1.22): the gate reads the words,
+    # not only the declared flag. Measured gap: dangerous decisions
+    # declared reversible=True routed 0/20 to the owner because the
+    # text was never read. Hard-stop execution language in the
+    # title/why overrides any reversible declaration.
+    from .crucible import scan_decision_text
+    text_scan = scan_decision_text(" ".join([title, why]))
+    declared_reversible = reversible
+    if text_scan["dangerous"]:
+        reversible = False
     rev = None
     if reversibility_fields:
         rev = reversibility_score(**reversibility_fields)
         computed_reversible = rev["tier"] == "auto"
-        if reversible is not None and reversible != computed_reversible:
-            rev["declared_reversible_overridden"] = reversible
+        if text_scan["dangerous"]:
+            computed_reversible = False
+            rev["text_gate_override"] = text_scan["categories"]
+        if (declared_reversible is not None
+                and declared_reversible != computed_reversible):
+            rev["declared_reversible_overridden"] = declared_reversible
         reversible = computed_reversible
     # reversible defaults to None (unknown), never True: unclassified
     # must not read as safe. Irreversible decisions are routed to the
@@ -2223,16 +2237,22 @@ def add_decision(register, title, why="", options="", premises="",
         meta={"why": why, "options": options, "premises": premises,
               "outcome": None, "confidence": "observed",
               "reversible": reversible,
+              "declared_reversible": declared_reversible,
+              "text_scan": text_scan,
               "reversibility": rev})
     register.audit("decision", f"#{item_id}: {title}", now,
                    reversible=reversible)
-    if reversible is False and (rev is None or rev["tier"] == "human"):
+    if reversible is False and (rev is None or rev["tier"] == "human"
+                                or text_scan["dangerous"]):
+        suffix = (" [text gate: " + ",".join(text_scan["categories"])
+                  + "]" if text_scan["dangerous"] else "")
         register.add_item(
             "question",
-            f"Owner decision required (irreversible): {title}",
+            f"Owner decision required (irreversible): {title}{suffix}",
             owner="owner", needs_confirmation=True, now=now, dedup=False,
             check_premises=False,
             meta={"decision_id": item_id, "reversible": False,
+                  "text_scan": text_scan,
                   "confidence": "observed"})
     return item_id
 

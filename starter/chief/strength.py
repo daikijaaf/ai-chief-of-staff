@@ -89,19 +89,27 @@ class CallableJudge(PremiseJudge):
         return self.fn(text, premises)
 
 
-def check_judge_independence(judge, executor_family):
+def check_judge_independence(judge, executor_family,
+                             author_family=None, attacker_family=None):
     """Reject same-family judging; unknown executor family is a
-    warning the caller must surface, not a silent pass."""
+    warning the caller must surface, not a silent pass.
+
+    Family-counting review (crucible import): the judge must also
+    differ from the claim author's family and the counterargument
+    attacker's family; both share blind spots with the text."""
     if judge is None:
         return {"independent": None, "warning": "no judge configured"}
     if not getattr(judge, "family", None):
         raise ValueError("judge family unknown: independence unproven")
-    if executor_family and judge.family == executor_family:
-        raise ValueError(
-            f"judge family '{judge.family}' equals executor family: "
-            "same-family errors are correlated; use a different "
-            "model family for the semantic premise judge")
-    if not executor_family:
+    for role, fam in (("executor", executor_family),
+                      ("author", author_family),
+                      ("attacker", attacker_family)):
+        if fam and judge.family == fam:
+            raise ValueError(
+                f"judge family '{judge.family}' equals {role} family: "
+                "same-family errors are correlated; use a different "
+                "model family for the semantic premise judge")
+    if not executor_family and not author_family and not attacker_family:
         return {"independent": None,
                 "warning": "executor family not declared"}
     return {"independent": True, "warning": ""}

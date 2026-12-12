@@ -80,11 +80,21 @@ def _set_tier(register, domain, tier, window_start_id, now):
 
 
 def classify_ceiling(reversible=None, spending=False,
-                     external_sending=False, people_or_contract=False):
+                     external_sending=False, people_or_contract=False,
+                     text=None):
     """Highest tier a decision could ever run at, by its nature.
     Returns (ceiling_tier, reasons). Hard stops cap at T0 (shadow /
-    owner queue) regardless of earned trust."""
+    owner queue) regardless of earned trust.
+
+    When text is given, the gate reads it (crucible import): hard-
+    stop execution language caps at T0 even when reversible=True is
+    declared. Declared flags are claims; the words are evidence."""
     reasons = []
+    if text:
+        from .crucible import scan_decision_text
+        scan = scan_decision_text(text)
+        for category in scan["categories"]:
+            reasons.append(f"text:{category}")
     if spending:
         reasons.append("spending")
     if external_sending:
@@ -100,14 +110,15 @@ def classify_ceiling(reversible=None, spending=False,
 
 
 def can_execute(register, domain, reversible=None, spending=False,
-                external_sending=False, people_or_contract=False):
+                external_sending=False, people_or_contract=False,
+                text=None):
     """May the proxy execute this decision now? Requires earned tier
     >= T1 and a ceiling above T0. T0 domains propose in shadow."""
     tier = get_tier(register, domain)
     ceiling, reasons = classify_ceiling(
         reversible=reversible, spending=spending,
         external_sending=external_sending,
-        people_or_contract=people_or_contract)
+        people_or_contract=people_or_contract, text=text)
     allowed = _tier_index(tier) >= 1 and ceiling != "T0"
     return {"domain": domain, "tier": tier, "ceiling": ceiling,
             "hard_stops": reasons, "execute": allowed,

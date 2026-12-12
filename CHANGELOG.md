@@ -3,6 +3,35 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.22.0
+
+- Claude-browser competition (crucible) wins, judged on measured
+  gaps (`chief/crucible.py`):
+  - Decision-proxy gate reads the decision text, not only the
+    declared reversible flag. Hard-stop execution language
+    (spending, external sending, irreversible/destructive,
+    people/contract, access/credential; EN+JA, negation-aware,
+    draft-lead suppresses sending only) overrides a reversible
+    declaration in `add_decision` and `proxy.can_execute(text=...)`.
+    Measured on a synthetic dangerous-20 suite, all declared
+    reversible=True: routing to owner 0/20 before -> 20/20 after;
+    safe-10 false routes 0/10; paraphrase-10 still 0/10 (tripwire,
+    not semantics; stated, not hidden).
+  - Family-counting review: judge pool excludes author and
+    attacker families as well as executor; unknown/mixed families
+    excluded; same-family judges count as one voice toward quorum.
+    Wired into provider router candidates and premise-judge
+    independence check.
+  - Mass-production discipline: Bonferroni and Benjamini-Hochberg
+    correction, expected false discoveries (432 tests at 0.05 =
+    21.6 naive discoveries per no-signal world; corrected
+    simulation <0.2/world), tuning/holdout split validation, and
+    one-time confirmation against a hash-frozen holdout
+    (re-freezing or re-confirming is refused).
+- CLI: `decision-text-scan`, `mass-correct`, `claim-register`,
+  `claim-confirm`, `proxy-check --text`.
+- Tests 164 -> 180.
+
 ## 1.21.0
 
 - Free-provider router (`chief/providers.py`, docs/14): 7 providers
