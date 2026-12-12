@@ -18,6 +18,7 @@ studying. Start at [../START-HERE.md](../START-HERE.md).
 | [11 Self-evolution](11-self-evolution.md) | Gap sensing, role invention, tool scouting, safe self-change | 15 min |
 | [12 Autonomous company](12-autonomous-company.md) | Capstone: vision in, diagnosis, build, operate, manage, board report | 20 min |
 | [13 Evidence and limits](13-evidence-and-limits.md) | What is measured, what is design, what is unmeasured | 10 min |
+| [14 Free provider stack](14-free-provider-stack.md) | Many model families for judging/extraction, privacy tiers, measured no-account endpoints | 10 min |
 
 Runnable core: [../starter/README.md](../starter/README.md).
 Templates: [../templates/](../templates/). Skills: [../skills/](../skills/).

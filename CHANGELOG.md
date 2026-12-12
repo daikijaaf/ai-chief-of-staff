@@ -3,6 +3,23 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.21.0
+
+- Free-provider router (`chief/providers.py`, docs/14): 7 providers
+  (BlockRun, Kilo, Google AI Studio, Groq, Cloudflare, Cohere,
+  OpenRouter) with family, free limits, privacy tier, env-only keys,
+  429/5xx/timeout failover, served-model recording, and
+  different-family judge selection (mixed/unknown-family gateways
+  excluded from judging). All free tiers default synthetic-only;
+  private payloads are refused.
+- Measured live 2026-12-12 with synthetic prompts, no signups:
+  BlockRun works keyless (premise judge 2.57s, extraction 1.85s,
+  both correct JSON) but substitutes the served model and dropped
+  2 of 5 calls at transport level; Kilo anonymous timed out 3 of 3.
+  Source list (RitOnchain/awesome-free-ai-apis) was created
+  2026-12-10 with 1 commit; its other claims remain unverified.
+- Tests 154 -> 164, mock transport only.
+
 ## 1.20.0
 
 - Claude API competition wins, judged on evidence:

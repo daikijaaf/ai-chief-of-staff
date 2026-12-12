@@ -1,0 +1,179 @@
+"""Free-provider router: many model families, one OpenAI-compatible shape.
+
+Design rules, learned the hard way:
+- Free tiers change weekly and prompts may be used to improve the
+  provider's service. Every free provider here defaults to
+  ``synthetic-only`` privacy: the router refuses private payloads
+  unless a provider is explicitly re-tiered after a terms review.
+- Keys come from environment variables only, never from config files.
+- The premise judge must be a different model family than the
+  executor; same-family judging is refused, not warned about.
+- 429 / 5xx / timeout fail over to the next eligible provider.
+  The served model is recorded because free gateways may substitute
+  a different model than the one requested.
+
+Provider facts below were read 2026-12-12 from a public curated list
+(github.com/RitOnchain/awesome-free-ai-apis, created 2026-12-10,
+1 commit at read time; claims unverified except where noted in
+docs/14-free-provider-stack.md). Treat limits as perishable.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+
+PRIVACY_SYNTHETIC = "synthetic-only"
+PRIVACY_PRIVATE = "private-ok"
+
+
+@dataclass(frozen=True)
+class Provider:
+    name: str
+    base_url: str
+    model: str
+    family: str
+    free_limits: str
+    privacy_tier: str = PRIVACY_SYNTHETIC
+    key_env: str | None = None          # None = no account needed
+    account_id_env: str | None = None   # substituted into {account_id}
+    signup: str = "email"
+
+    def eligible(self, env) -> bool:
+        if self.key_env and not env.get(self.key_env):
+            return False
+        if self.account_id_env and not env.get(self.account_id_env):
+            return False
+        return True
+
+    def url(self, env) -> str:
+        base = self.base_url
+        if self.account_id_env:
+            base = base.replace("{account_id}", env[self.account_id_env])
+        return base.rstrip("/") + "/chat/completions"
+
+
+# Order = preference for synthetic work: no-account first, then
+# permanent free tiers, then renewable credits.
+PROVIDERS: list[Provider] = [
+    Provider("blockrun", "https://blockrun.ai/api/v1",
+             "nvidia/nemotron-3.5-lightning", "nemotron",
+             "no published cap; busy models answered by another free model",
+             signup="none"),
+    Provider("kilo", "https://ai-gateway.kilo.ai/api/v1",
+             "kilo-auto/free", "mixed-gateway",
+             "200 requests/hour per IP on free models (anonymous allowed)",
+             signup="none-or-email"),
+    Provider("google-ai-studio",
+             "https://generativelanguage.googleapis.com/v1beta/openai",
+             "gemini-3.8-flash", "gemini",
+             "per-model, shown only in AI Studio; free prompts may "
+             "improve Google products",
+             key_env="GOOGLE_AI_STUDIO_API_KEY"),
+    Provider("groq", "https://api.groq.com/openai/v1",
+             "openai/gpt-oss-120b", "gpt-oss",
+             "30 RPM; ~1,000 requests/day, 200K tokens/day (varies)",
+             key_env="GROQ_API_KEY"),
+    Provider("cloudflare", "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+             "@cf/openai/gpt-oss-120b", "gpt-oss",
+             "10,000 neurons/day",
+             key_env="CLOUDFLARE_WORKERS_AI_API_KEY",
+             account_id_env="CLOUDFLARE_ACCOUNT_ID"),
+    Provider("cohere", "https://api.cohere.ai/compatibility/v1",
+             "command-a-03-2025", "command",
+             "20 RPM; 1,000 API calls/month trial key",
+             key_env="COHERE_API_KEY"),
+    Provider("openrouter", "https://openrouter.ai/api/v1",
+             "google/gemma-4-31b-it:free", "gemma",
+             "20 RPM; 50 requests/day on :free models",
+             key_env="OPENROUTER_API_KEY"),
+]
+
+
+class ProviderError(RuntimeError):
+    pass
+
+
+def _urllib_transport(url, headers, body, timeout):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                 headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, json.loads(resp.read().decode())
+    except urllib.error.HTTPError as exc:
+        try:
+            return exc.code, json.loads(exc.read().decode())
+        except Exception:
+            return exc.code, {}
+
+
+@dataclass
+class Router:
+    providers: list[Provider] = field(default_factory=lambda: list(PROVIDERS))
+    env: dict = field(default_factory=lambda: dict(os.environ))
+    transport: object = _urllib_transport
+    timeout: float = 60.0
+
+    def candidates(self, privacy=PRIVACY_SYNTHETIC, role="executor",
+                   executor_family=None):
+        out = []
+        for p in self.providers:
+            if not p.eligible(self.env):
+                continue
+            if privacy == PRIVACY_PRIVATE and p.privacy_tier != PRIVACY_PRIVATE:
+                continue
+            if role == "judge":
+                if not executor_family:
+                    raise ProviderError(
+                        "judge selection requires executor_family")
+                if p.family == executor_family or p.family == "mixed-gateway":
+                    continue  # same family, or family unknowable
+            out.append(p)
+        return out
+
+    def chat(self, messages, privacy=PRIVACY_SYNTHETIC, role="executor",
+             executor_family=None, max_tokens=800):
+        """Return dict(content, provider, requested_model, served_model,
+        latency_s, attempts). Fail over on 429/5xx/transport error."""
+        attempts = []
+        for p in self.candidates(privacy, role, executor_family):
+            headers = {"Content-Type": "application/json"}
+            if p.key_env:
+                headers["Authorization"] = f"Bearer {self.env[p.key_env]}"
+            body = {"model": p.model, "messages": messages,
+                    "max_tokens": max_tokens, "temperature": 0}
+            start = time.time()
+            try:
+                status, data = self.transport(p.url(self.env), headers,
+                                              body, self.timeout)
+            except Exception as exc:  # timeout, disconnect, incomplete
+                attempts.append({"provider": p.name, "status": None,
+                                 "error": type(exc).__name__})
+                continue
+            latency = round(time.time() - start, 3)
+            if status == 429 or status >= 500:
+                attempts.append({"provider": p.name, "status": status})
+                continue
+            if status != 200:
+                attempts.append({"provider": p.name, "status": status})
+                continue
+            try:
+                content = data["choices"][0]["message"]["content"]
+            except (KeyError, IndexError, TypeError):
+                attempts.append({"provider": p.name, "status": status,
+                                 "error": "malformed-response"})
+                continue
+            if not content:  # reasoning models can burn the budget
+                attempts.append({"provider": p.name, "status": status,
+                                 "error": "empty-content"})
+                continue
+            attempts.append({"provider": p.name, "status": status})
+            return {"content": content, "provider": p.name,
+                    "family": p.family, "requested_model": p.model,
+                    "served_model": data.get("model"),
+                    "latency_s": latency, "attempts": attempts}
+        raise ProviderError(
+            f"no eligible provider succeeded; attempts={attempts}")
