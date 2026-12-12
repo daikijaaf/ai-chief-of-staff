@@ -1,3 +1,13 @@
+## 1.62.0
+- Human gold 60 (docs/59): owner answered all 60 blind-sampled real
+  lines same day; frozen as human gold (was 0), tuning prohibited.
+  Proxy-vs-human agreement 26/60 = 0.433, Wilson 95% CI
+  [0.316, 0.559]; pre-registered gate (lower bound >= 0.70) failed,
+  proxy labels stay diagnostic-only. Rule extractor vs human gold:
+  kind recall 0/48, non-none predictions 0/60, exact 12/60 (all
+  human none). Real-line recall now measured: zero. Proof 31 held;
+  evidence quality up, capability claims down.
+
 ## 1.61.0
 - Duplicate-label semantics (docs/58): duplicate_label_assertions_7d
   counts only adjacent repeats (no intervening assertion for the

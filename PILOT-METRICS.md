@@ -463,3 +463,59 @@ different-family LLM participants are pluggable but unexercised.
 - Machine prediction non-null 3/237 and 0/231; recall vs proxy
   0.000 in both packs. Extractor abstains on real lines.
 - Human gold for these packs remains 0; proof unchanged.
+
+## Media ingest aggregate (2026-12-12 14:31 JST)
+
+- Fourth media collection run: 8 items collected, 4 added after
+  URL/hash/text deduplication (4 duplicates skipped); 48 items
+  stored privately in total. Item text and URLs are not published;
+  counts only.
+- Added by source: Yahoo! News Japan 4, TikTok 0, X 0
+  (TikTok rendered a blank screen with no explicit error;
+  X returned HTTP 403 access denied; no bypass attempted for either).
+- Cumulative by source: Yahoo! News Japan 32, TikTok 16, X 0.
+- Cumulative by kind: watchlist 26, risk 10, action 6, none 6.
+- Topics span 39 categories (largest: obituary-entertainment 3,
+  commerce-shopping 3).
+- Labels are single-pass machine labels, unmeasured against
+  human gold; counts are accumulation evidence, not accuracy.
+
+## Media ingest aggregate (2026-12-12 15:31 JST)
+
+- Fifth media collection run: 20 items collected, 16 added after
+  URL/hash/text deduplication (4 duplicates skipped); 64 items
+  stored privately in total. Item text and URLs are not published;
+  counts only.
+- Added by source: TikTok 10, Yahoo! News Japan 6, X 0
+  (X returned HTTP 403 access denied; no bypass attempted.
+  TikTok Explore rendered after an initial blank/loading screen).
+- Cumulative by source: Yahoo! News Japan 38, TikTok 26, X 0.
+- Cumulative by kind: watchlist 35, risk 12, none 11, action 6.
+- Topics span 54 categories (largest: obituary-entertainment 3,
+  commerce-shopping 3).
+- Labels are single-pass machine labels, unmeasured against
+  human gold; counts are accumulation evidence, not accuracy.
+
+## Media ingest aggregate (2026-12-12 16:31 JST)
+
+- Sixth media collection run: 20 items collected, 16 added after
+  URL/hash deduplication (4 duplicates skipped); 80 items
+  stored privately in total. Item text and URLs are not published;
+  counts only.
+- Added by source: TikTok 10, Yahoo! News Japan 6, X 0
+  (X returned HTTP 403 access denied; no bypass attempted).
+- Cumulative by source: Yahoo! News Japan 44, TikTok 36, X 0.
+- Cumulative by kind: watchlist 48, risk 13, none 13, action 6.
+- Topics span 61 categories (largest: idol-dance 8,
+  obituary-entertainment 3, commerce-shopping 3).
+- Labels are single-pass machine labels, unmeasured against
+  human gold; counts are accumulation evidence, not accuracy.
+
+## Human gold 60 aggregate (2026-12-12 16:35 JST)
+
+- Owner labeled 60/60 blind-sampled real lines (seed recorded,
+  proxy labels sealed, answers frozen as human gold, private).
+- Proxy agreement 26/60 = 0.433, Wilson 95% CI [0.316, 0.559];
+  gate lower-bound >= 0.70 failed. Proxy not usable for tuning.
+- Rule extractor vs human: recall 0/48 non-none, predictions
+  non-none 0/60, exact 12/60. Proof 31 held. See docs/59.
