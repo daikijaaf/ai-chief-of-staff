@@ -369,3 +369,16 @@ different-family LLM participants are pluggable but unexercised.
   unmeasured items (missing due/source timestamp) 79.
   Stale/blocked counts of 0 exclude those unmeasured items
   and are not evidence of health.
+
+## Media ingest aggregate (2026-12-12 11:31 JST)
+
+- First media collection run: 20 items stored privately,
+  deduplicated by URL/hash, labeled by kind/topic with weights.
+  Item text and URLs are not published; counts only.
+- By source: Yahoo! News Japan 14, TikTok 6, X 0
+  (X redirected to a login wall; no bypass attempted).
+- By kind: watchlist 13, risk 5, none 2.
+- Topics span 18 categories (largest: obituary-entertainment 2,
+  entertainment-family 2; all others 1).
+- Labels are single-pass machine labels, unmeasured against
+  human gold; counts are accumulation evidence, not accuracy.

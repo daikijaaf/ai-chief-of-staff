@@ -59,7 +59,10 @@ def ingest(store_path, items):
                    "ts": item.get("ts", ""), "kind": kind,
                    "confidence": conf if conf is not None else 0.5,
                    "weight": round(float(conf or 0.5), 3),
-                   "language": item.get("language", "")}
+                   "language": item.get("language", ""),
+                   "topic": item.get("topic", ""),
+                   "psych_signals": item.get("psych_signals", []),
+                   "labels": item.get("labels", [])}
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             seen.add(h); added += 1
     return {"added": added, "skipped": skipped}
@@ -68,8 +71,9 @@ def aggregates(store_path):
     """Anonymized counts only: safe to publish after grep gate."""
     store = Path(store_path)
     if not store.exists():
-        return {"total": 0, "by_source": {}, "by_kind": {}}
+        return {"total": 0, "by_source": {}, "by_kind": {}, "by_topic": {}}
     rows = [json.loads(l) for l in store.read_text(encoding="utf-8").splitlines() if l.strip()]
     return {"total": len(rows),
             "by_source": dict(Counter(r["source"] for r in rows)),
-            "by_kind": dict(Counter(r["kind"] for r in rows))}
+            "by_kind": dict(Counter(r["kind"] for r in rows)),
+            "by_topic": dict(Counter(r.get("topic", "") for r in rows if r.get("topic")))}
