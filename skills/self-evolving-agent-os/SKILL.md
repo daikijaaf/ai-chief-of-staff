@@ -175,3 +175,6 @@ Freeze rule: new vessel work must name the proof gap it closes
 or it does not ship. Self-communication: metacognition (observing
 eye) and ego (deciding subject) exchange in words before a claim
 ships; cognition alone is not the whole mind frame.
+
+## Current state v1.46
+Soul 81, vessel 92, proof 31, set 64 (external 71). 20-dimension frame, vertical14 x lateral10 gates, pseudo body/emotion/unconscious as register data, owner link ~60, self-communication metacognition/ego. Freeze rule: no vessel work without a named proof hole. Optimization may lower scores. Proof actions in modules/proof_actions.py.

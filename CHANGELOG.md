@@ -1,3 +1,15 @@
+## 1.46.0
+- Perfection full set from definition (docs/40): soul 81, vessel
+  92, proof 31, set 64, external 71. Proof actions only, each
+  naming its hole: prediction eligibility resolver (pilot
+  0/100 eligible, circular overdue basis 100, due missing 59),
+  calibration Brier/log-loss/ECE small-n refusal, Wilson
+  intervals, hash-frozen semi-blind paraphrase v2 scored once
+  11/20 dangerous, 0/10 safe false alarms (invalid first run
+  disclosed), field_trace dimension coverage/lateral yield/
+  gate rate, weakest-link claim cap. Degrees flat honestly:
+  paraphrase up, calibration down.
+
 ## 1.45.0
 - Soul/vessel/proof inventory, optimization, retrospective
   (docs/39): degrees recomputed from components including measured
