@@ -423,3 +423,33 @@ different-family LLM participants are pluggable but unexercised.
   unmeasured items (missing due/source timestamp) 79.
   Stale/blocked counts of 0 exclude those unmeasured items
   and are not evidence of health.
+
+## Media ingest aggregate (2026-12-12 13:31 JST)
+
+- Third media collection run: 8 items collected, 8 added after
+  URL/hash/text deduplication; 44 items stored privately in total.
+  Item text and URLs are not published; counts only.
+- Added by source: Yahoo! News Japan 8, TikTok 0, X 0
+  (TikTok rendered a blank screen with no explicit error;
+  X returned HTTP 403 access denied; no bypass attempted for either).
+- Cumulative by source: Yahoo! News Japan 28, TikTok 16, X 0.
+- Cumulative by kind: watchlist 25, risk 9, action 6, none 4.
+- Topics span 37 categories (largest: obituary-entertainment 3,
+  commerce-shopping 3).
+- Labels are single-pass machine labels, unmeasured against
+  human gold; counts are accumulation evidence, not accuracy.
+
+## Hourly cycle aggregate (2026-12-12 13:29 JST)
+
+- Items 83 (82 open, 1 done); decision queue 45;
+  needs-confirmation 45; corrections 13.
+- Ledger: events 558, labels 143, audit 745, job runs 52,
+  predictions 100, premises 15, thoughts 322,
+  thought labels 1219, thought outcomes 11.
+- This cycle: source check found no new actionable items
+  (0 registered), auto-labels added 0,
+  high-risk escalations 0, top predicted risk 0.7002,
+  high-risk items (>= 0.5) 7,
+  unmeasured items (missing due/source timestamp) 79.
+  Stale/blocked counts of 0 exclude those unmeasured items
+  and are not evidence of health.
