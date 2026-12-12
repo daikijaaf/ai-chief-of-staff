@@ -1,3 +1,12 @@
+## 1.36.0
+- Dynamic chain self-verification (docs/30): mechanism applied to
+  itself; three premises fell and were fixed (linear dependencies
+  made reordering impossible, owner-decision dependents auto-ran,
+  first step ignored time budget; 48/2000 budget violations -> 0).
+  Thresholds aligned: deepen credibility<0.5, skip-light >0.8.
+  Parallel branches in default chain; transitive owner blocking;
+  input validation. Probe: starter/eval/chain_self_verification.py.
+
 ## 1.35.0
 - Vessel phase (bigger, cheaper, credibility-unified): runtime harness
   actually spawning agents per hierarchy contracts; connectors

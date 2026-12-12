@@ -27,3 +27,41 @@ class ChainTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ChainSelfVerificationTest(unittest.TestCase):
+    def test_owner_dependents_blocked_transitively(self):
+        r = schedule([Step("pay", kind="spending"),
+                      Step("ship", depends_on=("pay",)),
+                      Step("invoice", depends_on=("ship",))])
+        actions = {o["step"]: o["action"] for o in r["order"]}
+        self.assertEqual(actions["ship"], "blocked_owner")
+        self.assertEqual(actions["invoice"], "blocked_owner")
+
+    def test_budget_enforced_on_first_step(self):
+        r = schedule([Step("big", cost_minutes=500)], time_budget_minutes=60)
+        self.assertEqual(r["order"][0]["action"], "defer_budget")
+        self.assertGreaterEqual(r["budget_remaining_minutes"], 0)
+
+    def test_threshold_boundaries(self):
+        deep = schedule([Step("x", credibility=0.49, uncertainty=0.9)])
+        edge = schedule([Step("x", credibility=0.5, uncertainty=0.9)])
+        skip = schedule([Step("x", credibility=0.81, uncertainty=0.1, risk=0.1)])
+        self.assertEqual(deep["order"][0]["action"], "deepen")
+        self.assertEqual(edge["order"][0]["action"], "run")
+        self.assertEqual(skip["order"][0]["action"], "skip_light")
+
+    def test_default_chain_actually_reorders(self):
+        # Per-step impact variation must change order within parallel
+        # branches; a purely linear chain can never reorder.
+        steps = default_chain()
+        for s in steps:
+            if s.name == "learning":
+                s.impact = 1.0
+            if s.name == "inventory":
+                s.impact = 0.01
+        r = schedule(steps, time_budget_minutes=1000)
+        self.assertEqual(r["order"][0]["step"], "learning")
+
+    def test_inputs_validated(self):
+        with self.assertRaises(ValueError):
+            Step("x", credibility=1.5)

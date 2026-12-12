@@ -23,6 +23,14 @@ class Step:
     kind: str = "analysis"
     depends_on: tuple = ()
 
+    def __post_init__(self):
+        for f in ("impact", "uncertainty", "risk", "credibility"):
+            v = getattr(self, f)
+            if not 0.0 <= v <= 1.0:
+                raise ValueError(f"{f} must be in [0,1], got {v}")
+        if self.cost_minutes < 0:
+            raise ValueError("cost_minutes must be >= 0")
+
     def priority(self):
         # Low credibility raises evidence value; risk raises urgency of
         # checking, not of acting.
@@ -34,6 +42,7 @@ class Step:
 def schedule(steps, time_budget_minutes=120.0):
     by_name = {s.name: s for s in steps}
     done, order, skipped, deepened = set(), [], [], []
+    blocked = set()  # dependents of owner decisions never auto-run
     remaining = dict(by_name)
     budget = float(time_budget_minutes)
     while remaining:
@@ -44,20 +53,27 @@ def schedule(steps, time_budget_minutes=120.0):
             break
         ready.sort(key=lambda s: -s.priority())
         step = ready[0]
+        if any(d in blocked for d in step.depends_on):
+            skipped.append(step.name); del remaining[step.name]
+            order.append({"step": step.name, "action": "blocked_owner",
+                          "priority": round(step.priority(), 4),
+                          "cost_minutes": 0.0,
+                          "reason": "depends on owner decision not yet made"})
+            blocked.add(step.name); done.add(step.name); continue
         if step.kind in OWNER_ONLY:
             skipped.append(step.name); del remaining[step.name]
             order.append({"step": step.name, "action": "owner_decision",
                           "priority": round(step.priority(), 4),
                           "cost_minutes": 0.0,
                           "reason": "owner boundary: never auto-run"})
-            done.add(step.name); continue
+            done.add(step.name); blocked.add(step.name); continue
         cost = step.cost_minutes
         action = "run"
-        if step.credibility < 0.35 and step.uncertainty > 0.6:
+        if step.credibility < 0.5 and step.uncertainty > 0.6:
             action = "deepen"; cost *= 1.8; deepened.append(step.name)
-        elif step.credibility > 0.85 and step.uncertainty < 0.25 and step.risk < 0.4:
+        elif step.credibility > 0.8 and step.uncertainty < 0.25 and step.risk < 0.4:
             action = "skip_light"; cost *= 0.2
-        if cost > budget and order:
+        if cost > budget:
             skipped.append(step.name); del remaining[step.name]
             order.append({"step": step.name, "action": "defer_budget",
                           "priority": round(step.priority(), 4),
@@ -81,10 +97,19 @@ def default_chain(credibility=0.5, uncertainty=0.5, risk=0.5):
              "deep_dive", "re_evaluation", "dialectic", "conclusion",
              "third_party_evaluation", "minimization", "decision",
              "reflection", "evolution"]
+    deps = {"retrospective": (), "learning": (), "inventory": (),
+            "consideration": ("inventory", "retrospective"),
+            "deep_dive": ("consideration",),
+            "re_evaluation": ("dialectic", "learning"),
+            "dialectic": ("deep_dive",),
+            "conclusion": ("re_evaluation",),
+            "third_party_evaluation": ("conclusion",),
+            "minimization": ("conclusion",),
+            "decision": ("third_party_evaluation", "minimization"),
+            "reflection": ("decision",), "evolution": ("reflection",)}
     return [Step(name=n, credibility=credibility, uncertainty=uncertainty,
-                 risk=risk, cost_minutes=10.0,
-                 depends_on=(names[i-1],) if i else ())
-            for i, n in enumerate(names)]
+                 risk=risk, cost_minutes=10.0, depends_on=deps[n])
+            for n in names]
 
 if __name__ == "__main__":
     import json
