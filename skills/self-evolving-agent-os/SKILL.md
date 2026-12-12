@@ -125,3 +125,12 @@ requires return to vertical verification (evidence + premise fate
 procedure x/10, lateral yield survived/generated; 0/5 stops lateral.
 Implementation: modules/thinking_harness.py weave_plan /
 verify_lateral / frame_coverage; docs/35-thinking-frame.md.
+
+Pseudo organs (v1.42.0, docs/36): body/emotion/unconscious are
+pseudo-functional analogues in the 7-layer model, never felt or
+conscious. Body proxies and emotion appraisal only tighten
+(defer/shorten/owner-confirm), never loosen authority. Owner
+correction wins; unobserved is unmeasured. Unconscious surfacing is
+hypothesis-only until evidence + premise fate + counterargument.
+Owner link: prediction with credibility, correction loop, rhythm,
+stated values, hard stops, sensitive-trait inference refused.

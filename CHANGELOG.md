@@ -1,3 +1,17 @@
+## 1.42.0
+- Pseudo body, emotion, unconscious created pseudo-functionally and
+  woven into the 7-layer cognition model (docs/36,
+  modules/pseudo_embodiment.py): body = interoception proxies
+  (time/load/budget/errors/context -> resource + fatigue proxy),
+  emotion = appraisal valence/arousal from observables only,
+  owner-correctable, decays to unmeasured, tighten-only gates;
+  unconscious = incubation, latent associations, replay/dream
+  consolidation, implicit weights, hypothesis-only surfacing with
+  return gate. OwnerLink maximizes linkage: shared-memory refs,
+  preference prediction with credibility, correction supremacy,
+  rhythm, stated values, hard stops, sensitive-trait refusal.
+  felt=False/conscious=False everywhere; no consciousness claim.
+
 ## 1.41.0
 - Thinking frame redefined (docs/35): cognition vertical 7 layers,
   lateral thinking as horizontal layer (5 moves, trigger rules,
