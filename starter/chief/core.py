@@ -743,6 +743,10 @@ class FakeExtractor(Extractor):
 _OWNER = r"@?([A-Za-z][A-Za-z0-9_-]*(?: [A-Z][A-Za-z]+)?)"
 _DATE = r"(\d{4}-\d{2}-\d{2})"
 _PATTERNS = [
+    # Mass-produce round 3, from tuning misses: approval questions
+    # must beat decision keywords inside them (批准了吗 / 承認されましたか).
+    ("question", re.compile(r"^(.+(?:了吗|了嗎)[？?])$")),
+    ("question", re.compile(r"^(.+(?:されましたか|決まりましたか|通った|確定した)[？?])$")),
     ("watchlist", re.compile(r"^(.*(?:監視|注視|チェック)してください.*)$")),
     ("decision", re.compile(r"^(?:decision|decided)\s*:\s*(.+)$", re.I)),
     ("question", re.compile(r"^(?:open question|question)\s*:\s*(.+)$", re.I)),
@@ -894,6 +898,27 @@ _PATTERNS = [
     ("question", re.compile(r"^(.+(?:でしょうか|ですか|ますか|ないですか)[？?]?)$")),
     ("watchlist", re.compile(r"^(.*(?:様子を見|推移を見|動向を追|チェックしてお|確認を続け).+)$")),
     ("risk", re.compile(r"^(.*(?:遅れる恐れ|遅延の可能性|間に合わない|不足する見込み|懸念され).+)$")),
+    # Mass-produce round 1, from tuning misses only: JA request /
+    # commitment / question sentence-final forms, interrogative
+    # starters in ar/zh/fr/es.
+    ("action", re.compile(r"^(.*(?:しておいて|お願いします|お願いできますか|頼めますか|送っておいて|共有しておいて).*[。？?]?)$")),
+    ("commitment", re.compile(r"^(.*(?:引き受けます|巻き取ります|私がやります|俺がやる|僕がやる).*[。]?)$")),
+    ("commitment", re.compile(r"^(.*までに.*(?:やります|出します|仕上げます|終わらせます).*[。]?)$")),
+    ("question", re.compile(r"^(.*(?:どうなっていますか|進んでいますか|終わりますか|決まっていますか|止めているのは何ですか)[？?]?)$")),
+    ("decision", re.compile(r"^(.*(?:で確定しました|で合意しました|で決まりました|で決着しました).*[。]?)$")),
+    ("risk", re.compile(r"^(.*(?:懸念があります|危ないかも|圧迫しそう).*[。]?)$")),
+    ("question", re.compile(r"^((?:متى|من المسؤول|هل تمت|ما الذي).+؟)$")),
+    ("question", re.compile(r"^(.+(?:什么时候|谁负责|批准了吗|进展如何).*[？?])$")),
+    ("question", re.compile(r"^((?:quand|qui s'occupe|où en est).+\?)$", re.I)),
+    ("question", re.compile(r"^(.+(?:a-t-il été approuvé|a-t-elle été approuvée).+\?)$", re.I)),
+    ("question", re.compile(r"^(¿(?:cuándo|quién se encarga|ya se aprobó|cómo va).+\?)$", re.I)),
+    # Mass-produce round 2, from tuning misses only: JA casual forms.
+    ("action", re.compile(r"^(.*(?:やっといて|ておいて|対応よろしく|お願い$|回しておいて).*[。？?]?)$")),
+    ("decision", re.compile(r"^(.*(?:ことにした|を決めた|で決まり|見送り).*[。]?)$")),
+    ("question", re.compile(r"^(.*(?:どうなってる|進捗は|んだっけ|目処は立ってる|もう終わった|いつ出せる).*[？?]?)$")),
+    ("risk", re.compile(r"^(.*(?:詰まると|倒れると回ら|このままだと危ない).*[。]?)$")),
+    ("watchlist", re.compile(r"^(.*(?:様子見|毎日見てる|見守ろう|追いかけておく).*[。]?)$")),
+    ("commitment", re.compile(r"^(.*(?:出すね|仕上げます|巻き取ります).*[。]?)$")),
 ]
 
 
@@ -929,6 +954,15 @@ class RuleExtractor(Extractor):
         items = []
         for raw in text.splitlines():
             line = raw.strip().lstrip("-*• ").strip()
+            # Mass-produce round 1 (tuning misses): context prefixes and
+            # trailing owner/date metadata broke $-anchored patterns,
+            # especially JA sentence-final forms. Strip both generically;
+            # metadata is not part of the utterance.
+            line = re.sub(r"^(?:共有です。|速報[:：]\s*|メモ[:：]\s*|FYI[:：]\s*)",
+                          "", line, flags=re.I)
+            line = re.sub(r"\s*(?:\[(?:owner[:：]?\s*)?[^\]]*\d{4}-\d{2}-\d{2}[^\]]*\]"
+                          r"|\((?:owner\s*)?[^)]*\d{4}-\d{2}-\d{2}[^)]*\)"
+                          r"|—\s*\S+,\s*\d{4}-\d{2}-\d{2})\s*$", "", line)
             if not line:
                 continue
             m = re.match(r"^(?:done|closed|completed)\s*:\s*(.+)$", line, re.I)
