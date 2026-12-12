@@ -92,3 +92,19 @@ Layers: owner -> supervisor -> coordinator -> executor (12 roles) -> workers/sub
 
 ## Human dimensions
 10 languages, 6 religions, 173-country culture registry, 25 disciplines, 18 domains, 13 dimensions, 8 collection sources in modules/human_dimensions.py (docs/18). Non-inference hard rule: dimensions apply to a person only as self-declared; customs are high-uncertainty hypotheses to confirm. License/provenance gate before any collection ingest; no pirated/private scraping. Supervisor each cycle: gap_candidates() over observed labels; unknown language/country/custom/discipline/domain becomes a gap with evidence, added only with source+uncertainty; owner corrections override registry.
+
+## Thinking harness (deep by default)
+Substantial work (definition, evaluation, strategy, design, why,
+perfection, judgment) runs the owner 22-step hierarchy: inventory,
+retrospective, premise attack, evidence, consideration, deep dive,
+counterargument, discussion, minority, uncertainty, re-evaluation,
+cost, risk, time estimate, conclusion, third-party evaluation,
+backtest (all logs/data), minimization, decision, reflection,
+learning, evolution. Order/priority/cost dynamic by credibility,
+impact, uncertainty, risk, time. Before delivery, audit the answer
+with modules/thinking_harness.py audit_answer: premise fates,
+evidence, counterargument/minority, quantitative degree,
+uncertainty, cost/risk/elapsed+estimate must all be present;
+failure means rewrite, not deliver. No claim without evidence;
+2 cycles without new evidence stops (empty spin). Shallow is a
+defect, not a style.

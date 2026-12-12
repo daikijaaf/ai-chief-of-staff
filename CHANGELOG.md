@@ -1,3 +1,9 @@
+## 1.40.0
+- Thinking harness (docs/34): 22-step owner hierarchy, deep-mode
+  triggers, answer audit gates (premise fates/evidence/counter/
+  quantitative/uncertainty/cost-risk-time), empty-spin stop.
+  Shallow degree answer audits 14/100. Keyword-gate limit stated.
+
 ## 1.39.0
 - Perfection definitions redefined (docs/33): soul, vessel, proof
   through ten thought layers with iteration and premise fates.
