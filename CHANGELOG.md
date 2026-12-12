@@ -1,3 +1,10 @@
+## 1.39.0
+- Perfection definitions redefined (docs/33): soul, vessel, proof
+  through ten thought layers with iteration and premise fates.
+  Component degrees: soul 85, vessel 92 (revised down from near 95;
+  field friction unpriced), proof 32; set 66 by components,
+  external headline 71 unchanged until re-scored.
+
 ## 1.38.0
 - Paraphrase gate compositional layer (docs/31): verb class x
   protected-object class patterns in starter/chief/crucible.py and

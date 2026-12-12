@@ -31,6 +31,7 @@ studying. Start at [../START-HERE.md](../START-HERE.md).
 | [26 Credibility principle](26-credibility-principle.md) | One score, forgetting as decay | 10 min |
 | [27 Neural vessel](27-neural-vessel.md) | Embeddings, MLP, belief GNN | 10 min |
 | [28 Vessel retrospective](28-vessel-retrospective.md) | Map, scores, premise fates, next evolution | 10 min |
+| [33 Perfection definitions](33-perfection-definitions.md) | Soul, vessel, proof: 10-layer redefinition, degrees, premise fates | 10 min |
 
 | [21 Dashboard, observability, packaging](21-dashboard-observability-packaging.md) | Read-only local dashboard, health/metrics export, doctor --full, installer + entry point | 5 min |
 
