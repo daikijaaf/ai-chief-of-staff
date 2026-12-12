@@ -148,3 +148,21 @@ constraint_remove/constraint_add). Every transition is gated
 credibility + cost/risk/time; empty spin blocks; lateral jump is
 hypothesis-only, lateral_return gate decides conclusion. Report
 coverage x/14, x/10, gate pass rate, lateral yield.
+
+20次元思考フレーム (Twenty-Dimension Mind Frame, v1.44.0,
+docs/38, modules/dimension_frame.py): thinking/cognition/mind as
+20 strict dimensions: vertical_depth, lateral_jump, time,
+other_perspective, possibility, value, self_correction,
+federation, credibility, uncertainty, impact, cost, risk,
+body_state, emotion_state, unconscious_surfacing, memory_decay,
+prediction, learning, proof. Dimension = moves holding others,
+changes judgment, register-backed with credibility; language/
+culture/etc are facets, not dimensions. Strict independence is
+false: declared couplings audited (credibility~uncertainty etc).
+Unmeasured is None, never 0; value without evidence refused; no
+composite score; claim strength <= proof_cap. Owner link is
+cross-cutting (value + other_perspective + self_correction +
+hard stops), not a 21st axis. Pseudo body/emotion/unconscious
+feed axes 14-16 as proxies, felt=False. activate() prices which
+axes run and names dormant axes; frame_plan() composes 20 axes x
+vertical14/horizontal10 gated traversal.

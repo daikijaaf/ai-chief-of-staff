@@ -1,3 +1,16 @@
+## 1.44.0
+- 20次元思考フレーム (Twenty-Dimension Mind Frame, docs/38,
+  modules/dimension_frame.py): thinking/cognition/mind as 20
+  strict dimensions, each moves holding others, changes judgment,
+  register-backed with credibility; facets (language/culture/...)
+  refused as dimensions. Declared couplings audited (strict
+  independence fallen, operational independence survived).
+  Unmeasured=None never 0, evidence required, no composite score,
+  claim strength capped by proof. Composes vertical14 x
+  horizontal10 gates, pseudo body/emotion/unconscious axes 14-16,
+  owner link cross-cutting (not a 21st axis), credibility center.
+  Dynamic activation names dormant axes. Field proof pending.
+
 ## 1.43.0
 - Thinking 2x (docs/37): vertical 14 sublayers (each of 7 cognition
   layers split in two, named question + failure mode), horizontal
