@@ -16,7 +16,8 @@ def ok_transport(served="served-model"):
 class RouterTests(unittest.TestCase):
     def test_no_account_providers_eligible_without_keys(self):
         names = [p.name for p in Router(env={}).candidates()]
-        self.assertEqual(names, ["blockrun", "kilo"])
+        self.assertEqual(names, ["ovh", "ai-horde", "blockrun",
+                                 "pollinations", "kilo"])
 
     def test_key_providers_need_env_key(self):
         r = Router(env={"GROQ_API_KEY": "x"})
@@ -46,9 +47,9 @@ class RouterTests(unittest.TestCase):
 
         def transport(url, headers, body, timeout):
             calls.append(url)
-            if "blockrun" in url:
+            if "ovh" in url or "aihorde" in url or "blockrun" in url:
                 return 429, {}
-            if "kilo" in url:
+            if "pollinations" in url or "kilo" in url:
                 raise TimeoutError()
             return 200, {"model": "m",
                          "choices": [{"message": {"content": "hi"}}]}
@@ -56,7 +57,7 @@ class RouterTests(unittest.TestCase):
         r = Router(env={"GROQ_API_KEY": "x"}, transport=transport)
         out = r.chat(MSG)
         self.assertEqual(out["provider"], "groq")
-        self.assertEqual(len(out["attempts"]), 3)
+        self.assertEqual(len(out["attempts"]), 6)
 
     def test_served_model_recorded_when_substituted(self):
         r = Router(env={}, transport=ok_transport("other-model"))
@@ -66,14 +67,35 @@ class RouterTests(unittest.TestCase):
 
     def test_empty_content_fails_over(self):
         def transport(url, headers, body, timeout):
-            if "blockrun" in url:
+            if "ovh" in url:
                 return 200, {"model": "m",
                              "choices": [{"message": {"content": ""}}]}
             return 200, {"model": "m",
                          "choices": [{"message": {"content": "hi"}}]}
 
         out = Router(env={}, transport=transport).chat(MSG)
-        self.assertEqual(out["provider"], "kilo")
+        self.assertEqual(out["provider"], "ai-horde")
+
+    def test_no_account_judge_families(self):
+        # Judge pool without any signup: qwen, llama, nemotron.
+        # Mixed gateways (pollinations, kilo) are excluded.
+        fams = [p.family for p in Router(env={}).candidates(
+            role="judge", executor_family="claude")]
+        self.assertEqual(fams, ["qwen", "llama", "nemotron"])
+
+    def test_anonymous_static_key_and_attribution_sent(self):
+        seen = {}
+
+        def transport(url, headers, body, timeout):
+            seen.update(headers)
+            return 200, {"model": body["model"],
+                         "choices": [{"message": {"content": "hi"}}]}
+
+        horde = [p for p in Router(env={}).candidates()
+                 if p.name == "ai-horde"]
+        Router(providers=horde, env={}, transport=transport).chat(MSG)
+        self.assertEqual(seen["Authorization"], "Bearer 0000000000")
+        self.assertIn("X-Title", seen)
 
     def test_cloudflare_needs_account_id(self):
         r = Router(env={"CLOUDFLARE_WORKERS_AI_API_KEY": "x"})

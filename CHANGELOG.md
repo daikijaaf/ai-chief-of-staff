@@ -3,6 +3,24 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.23.0
+
+- No-account judge routes expanded, measured live 2026-12-12 with
+  synthetic prompts only, no signups:
+  - OVH AI Endpoints (Qwen3.8-27B, exact model, correct JSON,
+    33.71s; second model immediately 429, anonymous lane shared).
+  - AI Horde (documented anonymous key; Qwen4-35B-A3B correct in
+    12.02s, Llama-3.2-3B extraction correct in 2.77s; volunteer
+    workers, synthetic-only). Configured as Llama family.
+  - Pollinations (keyless despite list claiming key required;
+    correct JSON 9.84s/5.27s but served model substituted, so
+    mixed-gateway: extraction only, judge-ineligible).
+  - LLM7 chat is 401 without a token: not no-account, excluded.
+  - BlockRun retest failed incomplete-read; Kilo still timeout.
+  - No-signup judge pool: Qwen, Llama, Nemotron families.
+  - Router: static anonymous key + attribution headers, per-provider
+    chat path, failover unchanged, private payloads still refused.
+
 ## 1.22.0
 
 - Claude-browser competition (crucible) wins, judged on measured

@@ -41,6 +41,9 @@ class Provider:
     key_env: str | None = None          # None = no account needed
     account_id_env: str | None = None   # substituted into {account_id}
     signup: str = "email"
+    static_key: str | None = None       # documented anonymous key
+    extra_headers: tuple = ()           # ((name, value), ...) attribution
+    chat_path: str = "/chat/completions"
 
     def eligible(self, env) -> bool:
         if self.key_env and not env.get(self.key_env):
@@ -53,16 +56,35 @@ class Provider:
         base = self.base_url
         if self.account_id_env:
             base = base.replace("{account_id}", env[self.account_id_env])
-        return base.rstrip("/") + "/chat/completions"
+        return base.rstrip("/") + self.chat_path
 
 
 # Order = preference for synthetic work: no-account first, then
 # permanent free tiers, then renewable credits.
 PROVIDERS: list[Provider] = [
+    # No-account routes measured live 2026-12-12 (synthetic only;
+    # see docs/14). Order: exact-model routes before substituting
+    # gateways; mixed-gateway family is judge-ineligible.
+    Provider("ovh", "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+             "Qwen3.8-27B", "qwen",
+             "anonymous 2 RPM per IP/model claimed; a second model "
+             "429'd immediately in live test, so treat as shared",
+             signup="none"),
+    Provider("ai-horde", "https://oai.aihorde.net/v1",
+             "koboldcpp/Llama-3.2-3B-Instruct", "llama",
+             "anonymous lowest queue priority; volunteer workers, "
+             "model availability varies",
+             signup="none", static_key="0000000000",
+             extra_headers=(("X-Title", "self-evolving-agent-os"),)),
     Provider("blockrun", "https://blockrun.ai/api/v1",
              "nvidia/nemotron-3.5-lightning", "nemotron",
              "no published cap; busy models answered by another free model",
              signup="none"),
+    Provider("pollinations", "https://text.pollinations.ai",
+             "openai-fast", "mixed-gateway",
+             "anonymous basic models, ~1 request/15s per IP claimed; "
+             "served model substituted in live test",
+             signup="none", chat_path="/openai"),
     Provider("kilo", "https://ai-gateway.kilo.ai/api/v1",
              "kilo-auto/free", "mixed-gateway",
              "200 requests/hour per IP on free models (anonymous allowed)",
@@ -153,6 +175,9 @@ class Router:
             headers = {"Content-Type": "application/json"}
             if p.key_env:
                 headers["Authorization"] = f"Bearer {self.env[p.key_env]}"
+            elif p.static_key:
+                headers["Authorization"] = f"Bearer {p.static_key}"
+            headers.update(dict(p.extra_headers))
             body = {"model": p.model, "messages": messages,
                     "max_tokens": max_tokens, "temperature": 0}
             start = time.time()

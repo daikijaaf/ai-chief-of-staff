@@ -15,8 +15,17 @@ No account was created and no private data was sent.
 
 | Provider | Account | Result |
 | --- | --- | --- |
-| BlockRun `blockrun.ai/api/v1` | none | Works keyless. Premise-judge task: correct JSON in 2.57s. Extraction task: correct JSON in 1.85s. But the served model was substituted (`nemotron-3-nano-omni-30b-a3b-reasoning` answered both requests), 2 of 5 calls failed at transport level (incomplete read / disconnect), and a 120-token budget produced empty content because the reasoning model spent it thinking. |
+| BlockRun `blockrun.ai/api/v1` | none | Works keyless. Premise-judge task: correct JSON in 2.57s. Extraction task: correct JSON in 1.85s. But the served model was substituted (`nemotron-3-nano-omni-30b-a3b-reasoning` answered both requests), 2 of 5 calls failed at transport level (incomplete read / disconnect), and a 120-token budget produced empty content because the reasoning model spent it thinking. A later retest also failed with incomplete read (2.37s). |
+| OVH AI Endpoints `oai.endpoints.kepler.ai.cloud.ovh.net/v1` | none | Works keyless, exact model served. `Qwen3.8-27B` premise-judge task: correct JSON, but 33.71s. A second model (`gpt-oss-20b`) immediately returned 429 despite the claimed per-model anonymous limit, so treat the anonymous lane as shared and scarce. Qwen family judge route. |
+| AI Horde `oai.aihorde.net/v1` | none (documented anonymous key) | Works. `koboldcpp/Qwen4-35B-A3B` judge task: correct JSON in 12.02s. `koboldcpp/Llama-3.2-3B-Instruct` extraction: correct JSON in 2.77s. Volunteer workers: availability and trust vary, lowest queue priority; synthetic-only, never private. Llama family judge route as configured. |
+| Pollinations `text.pollinations.ai/openai` | none | Works keyless despite the curated list saying a key is now required. Judge task correct JSON in 9.84s, extraction correct in 5.27s, but served model was substituted (`gpt-6-luna-classic` for `openai-fast`), so family is unknowable: executor/extraction only, judge-ineligible. |
 | Kilo AI Gateway `ai-gateway.kilo.ai/api/v1` | anonymous claimed | 3 of 3 anonymous calls timed out (45s, 45s, 60s), including `kilo-auto/free`. Not usable anonymously from this network on this day; a key may behave differently. Unverified. |
+| LLM7 `api.llm7.io/v1` | token required | Models list is public, chat returns 401 missing API key. Not a no-account route; excluded. |
+
+No-signup judge pool as configured: Qwen (OVH), Llama (AI Horde),
+Nemotron (BlockRun, with substitution recorded). That is three
+families distinct from Claude/GPT/Gemini executors, at zero signup
+and zero spend, with latency and reliability as the price.
 
 Lesson encoded in `starter/chief/providers.py`: record the served
 model (gateways substitute), budget generous `max_tokens` for
@@ -41,7 +50,10 @@ All are OpenAI-compatible; keys via environment variables only.
 5. **Cohere** (`COHERE_API_KEY`) — Command family, 1,000 calls/month
    trial. Note: the curated page lists chat models only; embedding
    availability on the trial key was not verified.
-6. **BlockRun / Kilo** — no-account fallback for synthetic work only.
+6. **OVH / AI Horde / BlockRun / Pollinations / Kilo** — no-account
+   routes for synthetic work only, in that router order. OVH and
+   AI Horde serve the exact requested model; BlockRun and
+   Pollinations substitute; Kilo timed out anonymously.
 
 ## Privacy tiers
 
