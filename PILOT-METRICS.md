@@ -355,3 +355,17 @@ different-family LLM participants are pluggable but unexercised.
   human correction 11 examples at 10x = 110 rows), holdout 10,800
   rows hash-frozen, train/holdout text overlap 0. Dataset itself
   not published; synthetic distribution, holdout is an upper bound.
+
+## Hourly cycle aggregate (2026-12-12 11:29 JST)
+
+- Items 83 (82 open, 1 done); decision queue 45;
+  needs-confirmation 45; corrections 12.
+- Ledger: events 543, labels 141, audit 729, job runs 46,
+  predictions 80, premises 15, thoughts 318,
+  thought labels 1204, thought outcomes 11.
+- This cycle: no new register items, auto-labels added 0,
+  high-risk escalations 0, top predicted risk 0.7002,
+  high-risk items (>= 0.5) 7,
+  unmeasured items (missing due/source timestamp) 79.
+  Stale/blocked counts of 0 exclude those unmeasured items
+  and are not evidence of health.
