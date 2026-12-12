@@ -103,3 +103,13 @@ Total new skills in this expansion: 76.
 | [French](language-french/SKILL.md) | Language | tripwire+eval |
 | [Spanish](language-spanish/SKILL.md) | Language | tripwire+eval |
 | [Translation/localization](translation-localization/SKILL.md) | Language | tripwire+eval |
+
+## Human dimensions (v1.34.0)
+
+10 language skills (en/fr/ar/ja/zh/ko/es/it/de/hi), 6 religion skills
+(Buddhism/Shinto/Christianity/Judaism/Islam/Hinduism),
+culture-customs-countries (173-country registry), 25 discipline
+skills, 18 domain skills, human-dimensions-registry,
+collection-sources-registry. See docs/18-human-dimensions.md.
+Supervisor loop runs gap detection for new
+countries/languages/customs/disciplines/domains each cycle.

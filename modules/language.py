@@ -6,7 +6,7 @@ proves correct keigo, dialect, or tone -- owner corrections are gold.
 """
 import re
 
-LANGS = ("ja", "en", "ar", "zh", "fr", "es")
+LANGS = ("ja", "en", "ar", "zh", "fr", "es", "ko", "it", "de", "hi")
 
 NEGATION = {
     "ja": ["しない", "しません", "ではない", "じゃない", "ないで", "禁止", "不可", "NG", "避け"],
@@ -15,6 +15,10 @@ NEGATION = {
     "zh": ["不", "没有", "不要", "禁止", "避免", "无"],
     "fr": ["ne ", "pas", "jamais", "sans", "éviter", "interdit"],
     "es": ["no ", "nunca", "sin ", "evitar", "prohibido"],
+    "ko": ["하지 마", "아니", "금지", "없이"],
+    "it": ["non ", "mai", "senza", "evitare"],
+    "de": ["nicht", "nie", "ohne", "vermeiden"],
+    "hi": ["नहीं", "मत ", "बिना", "कभी नहीं"],
 }
 # Tunisian dialect awareness markers (surface forms only).
 TUNISIAN_MARKERS = ["برشا", "توة", "شنوة", "علاش", "كيفاش", "باش ", "مانعملش", "ما نعملش", "يزي", "صحيت"]
@@ -22,11 +26,17 @@ TUNISIAN_MARKERS = ["برشا", "توة", "شنوة", "علاش", "كيفاش", 
 _FR = {"le", "la", "les", "de", "des", "nous", "vous", "est", "pour", "avec", "merci"}
 _ES = {"el", "la", "los", "las", "de", "nosotros", "usted", "es", "para", "con", "gracias"}
 _EN = {"the", "we", "you", "please", "and", "for", "with", "will", "decision"}
+_IT = {"il", "la", "di", "noi", "lei", "è", "per", "con", "grazie"}
+_DE = {"der", "die", "das", "wir", "sie", "ist", "für", "mit", "danke", "bitte"}
 
 
 def detect_language(text):
     """Return (lang, confidence, basis). Script first, stopwords second."""
     t = text or ""
+    if re.search(r"[\uac00-\ud7a3]", t):
+        return "ko", 0.95, "hangul"
+    if re.search(r"[\u0900-\u097f]", t):
+        return "hi", 0.95, "devanagari"
     if re.search(r"[\u3040-\u30ff]", t):
         return "ja", 0.95, "kana"
     if re.search(r"[\u0600-\u06ff]", t):
@@ -35,7 +45,7 @@ def detect_language(text):
     if re.search(r"[\u4e00-\u9fff]", t):
         return "zh", 0.85, "han-no-kana"
     words = set(re.findall(r"[a-zà-ÿ']+", t.lower()))
-    scores = {"fr": len(words & _FR), "es": len(words & _ES), "en": len(words & _EN)}
+    scores = {"fr": len(words & _FR), "es": len(words & _ES), "en": len(words & _EN), "it": len(words & _IT), "de": len(words & _DE)}
     best = max(scores, key=scores.get)
     if scores[best] == 0:
         return "en", 0.3, "default-low-confidence"
@@ -68,10 +78,17 @@ def register_check(text, lang=None, target="business"):
     elif lang == "ar":
         if any(m in text for m in TUNISIAN_MARKERS) and target == "business":
             flags.append("ar-tunisian-dialect-in-business-msa-expected")
-    elif lang in ("fr", "es"):
-        informal = r"\b(tu|te|ton)\b" if lang == "fr" else r"\b(tú|te|tu)\b"
+    elif lang in ("fr", "es", "it", "de"):
+        informal = {"fr": r"\b(tu|te|ton)\b", "es": r"\b(tú|te|tu)\b",
+                    "it": r"\b(tu|te|tuo)\b", "de": r"\b(du|dich|dein)\b"}[lang]
         if target == "business" and re.search(informal, text, re.I):
             flags.append(f"{lang}-informal-address-in-business")
+    elif lang == "ko":
+        if target == "business" and re.search(r"(해줘|야|어\.|아\.)", text) and not re.search(r"(주세요|입니다|합니다|세요)", text):
+            flags.append("ko-informal-in-business")
+    elif lang == "hi":
+        if target == "business" and re.search(r"\b(तुम|तू)\b", text):
+            flags.append("hi-informal-address-in-business")
     elif lang == "zh":
         if target == "business" and re.search(r"(你好啊|啦|嘛)", text):
             flags.append("zh-casual-particle-in-business")

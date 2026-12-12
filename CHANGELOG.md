@@ -1,3 +1,25 @@
+## 1.34.0
+- Human dimensions layer: languages en/fr/ar/ja/zh/ko/es/it/de/hi
+  (skills, extraction markers, negation, register tripwires, template
+  eval), religions Buddhism/Shinto/Christianity/Judaism/Islam/Hinduism
+  (calendar/holidays, etiquette, dietary/observance awareness,
+  respectful non-inference), 173-country culture/customs registry
+  paired with those languages/religions (source-labeled general
+  knowledge, uncertainty flags), 25 academic disciplines and 18
+  life/industry domains (skills, synthetic eval questions,
+  premise/falsification), 13-dimension registry (language,
+  nationality/citizenship, religion, culture, discipline,
+  region/locality, generation, occupation, industry, family structure,
+  urban/rural, accessibility, socioeconomic; self-declared only),
+  collection sources registry (news/social hourly, books/public
+  domain, open-access papers, Wikipedia/Wikidata, open-source code,
+  public datasets, licensed media, government statistics; license
+  gate + provenance, no pirated/private scraping). Labeled dataset
+  292 rows private, aggregates published; template accuracy 1.0 is a
+  ceiling. Supervisor gap detection for new
+  countries/languages/customs/disciplines/domains. Limits: customs
+  unverified per country, holiday dates move, competence unmeasured.
+
 ## 1.33.0
 - Language skills audit/strengthening: ja (keigo/business/plain), en, ar incl. Tunisian dialect awareness, zh, fr, es, translation/localization playbooks; modules/language.py detection/negation/register tripwires; starter/eval/language_eval.py + docs/LANGUAGE-EVAL.md. Measured: external heldout ja accuracy 0.298 recall 0.250, en 0.664/0.610; template sets 1.000 (ceiling); natural probe tuned-on. Gaps: ja weakest, ar/zh/fr/es natural unmeasured, real-chat per-language unmeasured.
 

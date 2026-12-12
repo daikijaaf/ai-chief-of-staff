@@ -413,3 +413,12 @@ spots, so same-family configuration is rejected in code, not just
 discouraged in prose. Until a live judge is exercised against a
 frozen, independently written premise holdout, semantic coverage
 is an interface with tests, not a measured capability.
+
+### Human-dimensions gap detection (v1.34.0)
+Each supervisor cycle, run gap_candidates() (modules/human_dimensions.py)
+over observed labels from media ingest, register, and chats. Unknown
+languages, countries, customs, disciplines, or domains become gap
+candidates with evidence; registry entries and skills are added only
+with source and uncertainty labels, and owner corrections override the
+registry. Collection sources enter only through the license/provenance
+gate (docs/18-human-dimensions.md).

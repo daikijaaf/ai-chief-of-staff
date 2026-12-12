@@ -58,3 +58,5 @@ what evidence exists, and its honest limit. Muse operating playbook:
 Spending, external sending, irreversible decisions, people/contract
 matters stay with the owner at every proxy tier. Private data never
 goes to free routes; synthetic declaration is explicit and default-off.
+
+| 45 | Human dimensions: 10 languages en/fr/ar/ja/zh/ko/es/it/de/hi, 6 religions, 173-country culture/customs registry, 25 academic disciplines, 18 domains, 13 dimensions, 8 collection sources with license gate | modules/human_dimensions.py, modules/language.py, skills/language-*/religion-*/discipline-*/domain-*, docs/18 | starter/eval/human_dimensions_dataset.py | 292 labeled rows private, template accuracy 1.0 ceiling | customs general knowledge high uncertainty; non-inference self-declared only; natural competence unmeasured |

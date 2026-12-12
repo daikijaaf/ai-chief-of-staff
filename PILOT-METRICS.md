@@ -382,3 +382,13 @@ different-family LLM participants are pluggable but unexercised.
   entertainment-family 2; all others 1).
 - Labels are single-pass machine labels, unmeasured against
   human gold; counts are accumulation evidence, not accuracy.
+
+## Human dimensions aggregate (2026-12-12)
+
+- Registry: 10 languages, 6 religions, 173 countries, 25 academic
+  disciplines, 18 domains, 13 dimensions, 8 collection source types.
+- Labeled dataset generated privately: 292 rows (70 multilingual
+  template lines, template accuracy 1.0 ceiling; 173 country rows;
+  6 religion rows; 43 discipline/domain eval questions). Dataset not
+  published; counts only.
+- Non-inference: dimensions apply to individuals only as self-declared.
