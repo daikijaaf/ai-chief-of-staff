@@ -52,7 +52,7 @@ python3 modules/examples/steal_in_10_minutes.py
   with a runnable core, not a proven claim.
 - Evolution requires an operator loop (ingestion, scheduler,
   corrections, decisions, competition). Cloning alone evolves
-  nothing; see [HANDOVER.md](HANDOVER.md).
+  nothing; see [CAPABILITIES.md](CAPABILITIES.md) · [HANDOVER.md](HANDOVER.md).
 
 ---
 

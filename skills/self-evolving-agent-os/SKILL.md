@@ -1,0 +1,58 @@
+---
+name: self-evolving-agent-os
+description: Operate the self-evolving-agent-os (12 roles, register/PMO, premise gate, thought ledger, dialectic, decision proxy, competition, media ingestion, psych layer) as Muse. Use when running the pilot, evolving the repo, labeling, backtesting, or handing over.
+---
+
+# Self-evolving agent OS — Muse operating playbook
+
+Repo: `~/workspace/github-projects/ai-chief-of-staff` (public:
+the public self-evolving-agent-os repository). Private pilot:
+`~/workspace/pilot/` (chief.db, data/, out/) — never publish private
+content; only anonymized aggregates after anonymization grep zero hits.
+Capability map: `CAPABILITIES.md` in repo root.
+
+## Constants and standing stops
+Owner constants first: user (P00) > Revenue (P0) > transaction (P1).
+Never proxy: spending, external sending, irreversible decisions,
+people-evaluation/contract matters. Reversible low-risk decisions may
+be proxied with journaled reasons. Unmeasured is not healthy.
+
+## Hourly executor cycle
+1. Ingest Teams/Outlook via duplicated session-keeping tabs only;
+   never work in the session-keeping tab. Extract into chief.db.
+2. Media ingest hourly: read X explore, TikTok explore, Yahoo! News
+   Japan public surfaces in browser (no posting/liking/following, no
+   bypass); collect title/text+URL+timestamp, write JSONL, run
+   `python3 -m chief media-ingest <file> --store ~/workspace/pilot/data/media-ingest/media.jsonl`
+   from starter/. Dedupe/labels automatic. Stop on block/rate limit.
+3. Run due jobs, metrics, priorities, queue-rank; auto-label; predict;
+   record thoughts at thought level (premise/option/evidence/
+   counterargument/decision/uncertainty) with labels and weights.
+4. Decision proxy: text scan + reversibility + authority envelope +
+   psych check (fatigue/reactance tighten only). Shadow T0 until
+   20 consecutive agreements >=95%; overturn demotes immediately.
+5. Report only on material change; judgment items as swipe deck.
+
+## Supervisor cycle (separate agent, Solomon distance)
+Review executor evidence: premise misses, proxy decisions, stagnation,
+report quality. Praise/corrections with evidence; corrections become
+human gold (authenticated, 10x). Attack premises adversarially with
+counterexamples; state each premise fate. OS-lens self-evaluation.
+
+## Evolution and competition
+- Mass-produce generation+backtest only with frozen holdouts,
+  multiple-comparison correction, one-time confirmation.
+- Compete duplicate work across Claude browser/API, GPT, Gemini;
+  merge winning parts, reject losing with reasons. Family-counting
+  review excludes author/attacker/executor families.
+- Free no-registration judges: OVH/AI Horde/BlockRun/Pollinations,
+  synthetic-only, private refused by default, record answering model.
+- Labeling: blind packs EN/JA; owner labels disagreement-prone 10s.
+- Training pack: starter/training, Unsloth LoRA, Colab T4 small-model
+  smoke first; synthetic-distribution warning; holdout before/after.
+
+## Release discipline
+Tests (starter + modules) pass, benchmark.py, fresh-clone quickstart,
+anonymization grep zero, VERSION/CHANGELOG bump, commit+push via SSH
+`GIT_SSH_COMMAND="ssh -i /home/hatch/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/home/hatch/.ssh/known_hosts"`.
+Honest scores: external Claude 71, self 87; negative results published.

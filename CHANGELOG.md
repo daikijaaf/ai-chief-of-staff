@@ -1,3 +1,6 @@
+## 1.29.0
+- Consolidation: CAPABILITIES.md map (34 capabilities), media ingestion X/TikTok/Yahoo (media-ingest/media-stats), Muse skill playbook in repo + local custom skill.
+
 # Changelog
 
 Format: newest first. Each release states what changed, what was

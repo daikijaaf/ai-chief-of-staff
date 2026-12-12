@@ -316,12 +316,24 @@ def main(argv=None):
     p = sub.add_parser("watch"); p.add_argument("--dir", default="inbox")
     p.add_argument("--interval", type=int, default=30)
     p.add_argument("--passes", type=int)
+    p = sub.add_parser("media-ingest"); p.add_argument("path")
+    p.add_argument("--store", default="media-ingest.jsonl")
+    p = sub.add_parser("media-stats")
+    p.add_argument("--store", default="media-ingest.jsonl")
     p = sub.add_parser("graph-import")
     p.add_argument("--team"); p.add_argument("--channel"); p.add_argument("--chat")
     p.add_argument("--top", type=int, default=50)
     args = parser.parse_args(argv)
     now = parse_dt(args.now) if args.now else None
 
+    if args.cmd in ("media-ingest", "media-stats"):
+        from . import media as _media
+        if args.cmd == "media-ingest":
+            items=[json.loads(l) for l in Path(args.path).read_text(encoding="utf-8").splitlines() if l.strip()]
+            print(json.dumps(_media.ingest(args.store, items)))
+        else:
+            print(json.dumps(_media.aggregates(args.store), ensure_ascii=False))
+        return 0
     if args.cmd == "demo":
         result = run_demo(now=now)
         print("SYNTHETIC DEMO (invented company and people)")
