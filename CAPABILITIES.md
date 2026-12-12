@@ -48,6 +48,7 @@ what evidence exists, and its honest limit. Muse operating playbook:
 | 39 | Fundamental layers: perception/multimodal, embodiment/robotics, causality, uncertainty, game theory, self-model, meta-learning, evolution/selection, temporal, spatial | skills/*/SKILL.md (10) | skill playbooks | calibration/holdout integration where stated | robotics gap: no implementation |
 | 40 | Governance layers: corrigibility, interpretability/audit, formal verification, red team, privacy engineering, multi-agent institutions, markets/economics, multi-jurisdiction law, culture/religion literacy, disaster resilience | skills/*/SKILL.md (10) | skill playbooks | audit/privacy/red-team integration | formal verification gap: property tests only, no prover; restore drills operator-side |
 | 41 | Skills registry, open taxonomy | skills/README.md (76 new + 12 pre-existing) | add skill when proven necessary | completeness premise attacked and fell | taxonomy never complete |
+| 42 | Muse accumulated skills: 72 system+custom playbooks (business 7, operations 25, creation 9, life 19, verification 12) | skills/muse-accumulated/ | registry entries.json | inventory 2026-12-12 | originals in Muse harness; adapted summaries, no private data |
 
 ## Standing stops (never evolve away)
 Spending, external sending, irreversible decisions, people/contract

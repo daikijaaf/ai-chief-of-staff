@@ -80,3 +80,8 @@ religion literacy, disaster resilience). Each SKILL.md: workflow,
 quality gates, metrics, standing stops, runnable-vs-playbook status.
 Runnable helpers: `modules/professional.py`. Completeness premise
 fell; registry stays open.
+
+
+## Muse accumulated skills
+
+72 Muse system+custom skills are registered in skills/muse-accumulated/ (business, operations, creation, life, verification). Use the matching entry's workflow/gates/stops; originals live in the Muse harness.

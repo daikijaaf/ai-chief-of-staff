@@ -1,3 +1,10 @@
+## 1.31.0
+- Muse accumulated skills integrated: 72 skills inventoried
+  (57 system + 15 custom) into skills/muse-accumulated/ registry
+  with purpose, workflow, quality gates, standing stops, mode;
+  categories business 7, operations 25, creation 9, life 19,
+  verification 12. No private data copied.
+
 ## 1.30.0
 - Skills registry expansion: 76 new skills (professional incl.
   Excel/Word/PowerPoint with LibreOffice XLSX pass and slide rules,

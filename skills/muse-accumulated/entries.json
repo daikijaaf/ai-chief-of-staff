@@ -1,0 +1,1916 @@
+[
+ {
+  "id": "advertising-campaigns",
+  "title": "Advertising Campaigns",
+  "source": "muse-system",
+  "category": "business",
+  "lines": 105,
+  "purpose": "Apply the Advertising Campaigns playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "business-finance",
+  "title": "Bookkeeping and Invoicing",
+  "source": "muse-system",
+  "category": "business",
+  "lines": 87,
+  "purpose": "Apply the Bookkeeping and Invoicing playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "custom-connector-setup",
+  "title": "Custom Connectors and MCPs",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 110,
+  "purpose": "Apply the Custom Connectors and MCPs playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "customer-outreach",
+  "title": "Customer Outreach",
+  "source": "muse-system",
+  "category": "business",
+  "lines": 93,
+  "purpose": "Apply the Customer Outreach playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "device-data",
+  "title": "Device Data",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 153,
+  "purpose": "Apply the Device Data playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "documents",
+  "title": "Documents",
+  "source": "muse-system",
+  "category": "creation",
+  "lines": 79,
+  "purpose": "Apply the Documents playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "email-management",
+  "title": "Email",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 99,
+  "purpose": "Apply the Email playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "event-tickets",
+  "title": "Event Tickets",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 57,
+  "purpose": "Apply the Event Tickets playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "file-hosting",
+  "title": "File Hosting",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 85,
+  "purpose": "Apply the File Hosting playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "financial-planning",
+  "title": "Financial Planning",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 91,
+  "purpose": "Apply the Financial Planning playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "fitness-tracking",
+  "title": "Fitness Tracking",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 65,
+  "purpose": "Apply the Fitness Tracking playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "flight-booking",
+  "title": "Flight Booking",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 65,
+  "purpose": "Apply the Flight Booking playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "flight-tracking",
+  "title": "Flight Tracking",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 143,
+  "purpose": "Apply the Flight Tracking playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "food-ordering",
+  "title": "Food Ordering",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 81,
+  "purpose": "Apply the Food Ordering playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "forget",
+  "title": "Forgetting Personal Information",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 90,
+  "purpose": "Apply the Forgetting Personal Information playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "form-design",
+  "title": "Form Design",
+  "source": "muse-system",
+  "category": "creation",
+  "lines": 79,
+  "purpose": "Apply the Form Design playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "generate_podcast",
+  "title": "Podcast Production",
+  "source": "muse-system",
+  "category": "creation",
+  "lines": 127,
+  "purpose": "Apply the Podcast Production playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "goals",
+  "title": "Goals guidance assets",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 72,
+  "purpose": "Apply the Goals guidance assets playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "groceries",
+  "title": "Groceries",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 111,
+  "purpose": "Apply the Groceries playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "health-review",
+  "title": "Health Review and Visit Preparation",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 73,
+  "purpose": "Apply the Health Review and Visit Preparation playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "home-control",
+  "title": "Home Control",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 43,
+  "purpose": "Apply the Home Control playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "home-search",
+  "title": "Home Search",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 66,
+  "purpose": "Apply the Home Search playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "hotel-booking",
+  "title": "Hotel Booking",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 204,
+  "purpose": "Apply the Hotel Booking playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "image-search",
+  "title": "Image Search",
+  "source": "muse-system",
+  "category": "creation",
+  "lines": 124,
+  "purpose": "Apply the Image Search playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "knowledge-organization",
+  "title": "Notes",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 79,
+  "purpose": "Apply the Notes playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "live-page-checks",
+  "title": "Price and Stock Checks",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 40,
+  "purpose": "Apply the Price and Stock Checks playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "marketplaces",
+  "title": "Marketplaces",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 79,
+  "purpose": "Apply the Marketplaces playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "media-library",
+  "title": "Media Library",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 53,
+  "purpose": "Apply the Media Library playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "meeting-follow-up",
+  "title": "Meeting Notes and Follow-ups",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 86,
+  "purpose": "Apply the Meeting Notes and Follow-ups playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "messaging",
+  "title": "Messaging Other People",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 99,
+  "purpose": "Apply the Messaging Other People playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "mortgage-comparison",
+  "title": "Mortgage Comparison",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 77,
+  "purpose": "Apply the Mortgage Comparison playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "muse-early-access",
+  "title": "Muse early access",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 53,
+  "purpose": "Apply the Muse early access playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "muse-feedback",
+  "title": "Muse feedback",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 225,
+  "purpose": "Apply the Muse feedback playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "muse_db",
+  "title": "Database inspection with `muse.db`",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 23,
+  "purpose": "Apply the Database inspection with `muse.db` playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "music-discovery",
+  "title": "Music",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 63,
+  "purpose": "Apply the Music playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "place-discovery",
+  "title": "Place Discovery",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 68,
+  "purpose": "Apply the Place Discovery playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "proactive-work",
+  "title": "Proactive Work",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 45,
+  "purpose": "Apply the Proactive Work playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "remember-products",
+  "title": "Remember Products",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 85,
+  "purpose": "Apply the Remember Products playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "restaurant-reservations",
+  "title": "Restaurant Reservations",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 55,
+  "purpose": "Apply the Restaurant Reservations playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "scheduling",
+  "title": "Scheduling",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 99,
+  "purpose": "Apply the Scheduling playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "self-awareness",
+  "title": "Self-Awareness",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 37,
+  "purpose": "Apply the Self-Awareness playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "share-ideas",
+  "title": "Share ideas",
+  "source": "muse-system",
+  "category": "creation",
+  "lines": 77,
+  "purpose": "Apply the Share ideas playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "shopping",
+  "title": "Shopping",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 631,
+  "purpose": "Apply the Shopping playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "smb-product-shots",
+  "title": "Product shots",
+  "source": "muse-system",
+  "category": "business",
+  "lines": 43,
+  "purpose": "Apply the Product shots playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "social-content-performance",
+  "title": "Social Content Performance",
+  "source": "muse-system",
+  "category": "business",
+  "lines": 145,
+  "purpose": "Apply the Social Content Performance playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "social-publishing",
+  "title": "Social Publishing",
+  "source": "muse-system",
+  "category": "business",
+  "lines": 174,
+  "purpose": "Apply the Social Publishing playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "spoken-audio",
+  "title": "Spoken Audio",
+  "source": "muse-system",
+  "category": "creation",
+  "lines": 73,
+  "purpose": "Apply the Spoken Audio playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "store-operations",
+  "title": "Store Operations",
+  "source": "muse-system",
+  "category": "business",
+  "lines": 75,
+  "purpose": "Apply the Store Operations playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "subscription-status",
+  "title": "Subscription Status",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 23,
+  "purpose": "Apply the Subscription Status playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "task-management",
+  "title": "Task Management",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 85,
+  "purpose": "Apply the Task Management playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "transcribe-recordings",
+  "title": "Transcribe Recordings",
+  "source": "muse-system",
+  "category": "creation",
+  "lines": 39,
+  "purpose": "Apply the Transcribe Recordings playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "translation",
+  "title": "Translation",
+  "source": "muse-system",
+  "category": "creation",
+  "lines": 57,
+  "purpose": "Apply the Translation playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "trip-planning",
+  "title": "Trip Planning",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 114,
+  "purpose": "Apply the Trip Planning playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "trip-transport",
+  "title": "Trip Transport",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 152,
+  "purpose": "Apply the Trip Transport playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "wearables-comms",
+  "title": "Calls and Texts from Glasses",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 167,
+  "purpose": "Apply the Calls and Texts from Glasses playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "wide-research",
+  "title": "Wide Research",
+  "source": "muse-system",
+  "category": "operations",
+  "lines": 46,
+  "purpose": "Apply the Wide Research playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "workout-planning",
+  "title": "Workout Planning",
+  "source": "muse-system",
+  "category": "life",
+  "lines": 61,
+  "purpose": "Apply the Workout Planning playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "ask_authorship_before_evaluating",
+  "title": "Ask Authorship Before Evaluating",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 45,
+  "purpose": "Apply the Ask Authorship Before Evaluating playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "classify_deliverable_before_drafting",
+  "title": "Classify a Deliverable Before Drafting",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 51,
+  "purpose": "Apply the Classify a Deliverable Before Drafting playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "nihongo",
+  "title": "nihongo — 自然な日本語",
+  "source": "muse-custom",
+  "category": "creation",
+  "lines": 273,
+  "purpose": "Apply the nihongo — 自然な日本語 playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "preflight-spec",
+  "title": "preflight-spec",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 18,
+  "purpose": "Apply the preflight-spec playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "prepare_expert_interview_brief",
+  "title": "Prepare an Expert Interview Brief",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 43,
+  "purpose": "Apply the Prepare an Expert Interview Brief playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "report_consultation_status_truthfully",
+  "title": "Report Consultation Status Truthfully",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 39,
+  "purpose": "Apply the Report Consultation Status Truthfully playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "self-evolving-agent-os",
+  "title": "Self-evolving agent OS — Muse operating playbook",
+  "source": "muse-custom",
+  "category": "operations",
+  "lines": 82,
+  "purpose": "Apply the Self-evolving agent OS — Muse operating playbook playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "space_async_jobs",
+  "title": "Space Async Jobs",
+  "source": "muse-custom",
+  "category": "operations",
+  "lines": 95,
+  "purpose": "Apply the Space Async Jobs playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "deletion/irreversible needs owner approval",
+   "external sending needs owner approval",
+   "spending/booking needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "stop_repeating_identical_failed_actions",
+  "title": "Stop Repeating an Identical Failed Action",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 49,
+  "purpose": "Apply the Stop Repeating an Identical Failed Action playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "use_preferred_sign_in_route",
+  "title": "Sign In With the Preferred Route First",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 49,
+  "purpose": "Apply the Sign In With the Preferred Route First playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "verify_before_committing",
+  "title": "Verify Before Committing",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 103,
+  "purpose": "Apply the Verify Before Committing playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "verify_delegated_instructions",
+  "title": "Verify Delegated Instructions and Spending Authority",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 57,
+  "purpose": "Apply the Verify Delegated Instructions and Spending Authority playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "verify_deliverable_before_sending",
+  "title": "Verify a Deliverable Before Sending",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 51,
+  "purpose": "Apply the Verify a Deliverable Before Sending playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "verify_hardware_compatibility_before_recommending",
+  "title": "Verify Hardware Compatibility Before Recommending",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 47,
+  "purpose": "Apply the Verify Hardware Compatibility Before Recommending playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ },
+ {
+  "id": "verify_metric_definition_before_comparison",
+  "title": "Verify a Metric Definition Before Comparison",
+  "source": "muse-custom",
+  "category": "verification",
+  "lines": 41,
+  "purpose": "Apply the Verify a Metric Definition Before Comparison playbook accumulated in Muse to this OS.",
+  "workflow": [
+   "Intake: restate goal, premises, which constant it serves",
+   "Verify primary sources and current state before acting",
+   "Execute smallest reversible step; record thought/labels",
+   "Verify outcome against spec; record correction if any",
+   "Handover: choices, omissions, moving numbers, reader"
+  ],
+  "gates": [
+   "preflight spec",
+   "premise attack with fates",
+   "evidence tied to source",
+   "editable deliverable where applicable"
+  ],
+  "stops": [
+   "external sending needs owner approval",
+   "standing stops: spending, external sending, irreversible, people/contract"
+  ],
+  "mode": "playbook (runnable via Muse tools/connectors where available)"
+ }
+]

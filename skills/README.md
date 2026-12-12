@@ -92,3 +92,7 @@ self-evolution, self-evolving-agent-os, stop-repeating-failed-actions,
 verify-delegated-instructions.
 
 Total new skills in this expansion: 76.
+
+## Muse accumulated
+
+[72 Muse system and custom skills](muse-accumulated/README.md) adapted as playbook entries with workflow, gates, standing stops, and mode. Cross-linked to the 88 OS skills above; duplicates (documents, email, meetings, research, verification family) resolve to the OS skill for operation and the Muse playbook for tool specifics.
