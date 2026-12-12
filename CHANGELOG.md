@@ -3,6 +3,23 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.25.0
+
+- Expert-adoption pass: five standalone stdlib modules under
+  modules/ (premise gate, decision-proxy safety gate, thought
+  ledger, holdout discipline, human-gold labeling), each one file
+  with a minimal documented API and copy-paste example, usable
+  without the OS. 14 module tests.
+- QUICKSTART.md 5-minute path; benchmark.py one-command
+  reproduction of headline numbers including negative results
+  (dangerous-20 20/20, paraphrase-10 0/10, safe-10 0/10,
+  rule-extraction holdout, no-signal correction collapse,
+  real-chat unmeasured, calibration unproven).
+- Human-gold workflow: blind labeling (predictions stripped),
+  Cohen's kappa agreement, precision/recall scoring, gold export.
+- README restructured expert-first: steal-in-10-minutes table,
+  evidence table with negative results, limitations before vision.
+
 ## 1.24.0
 
 - Handover readiness: HANDOVER.md with measured fresh-clone

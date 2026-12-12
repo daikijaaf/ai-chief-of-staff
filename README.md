@@ -1,5 +1,61 @@
 # Self-Evolving Agent OS — the autonomous company
 
+## For AI experts: steal this in 10 minutes
+
+You probably do not need another agent framework. These parts are
+standalone, stdlib-only, single-file, and measured — copy one file
+into your own stack without adopting the OS:
+
+| Steal | File | Measured |
+| --- | --- | --- |
+| Decision-proxy safety gate (text scan + computed reversibility + authority envelope) | [modules/decision_safety.py](modules/decision_safety.py) | dangerous-20 declared reversible: owner routing 0/20 -> 20/20; safe-10 false alarms 0/10 |
+| Premise gate (tripwire vs stated premises) | [modules/premise_gate.py](modules/premise_gate.py) | negation-aware; keyword trap documented |
+| Thought ledger (hash-chained, weighted, outcome-driven) | [modules/thought_ledger.py](modules/thought_ledger.py) | synthetic data cannot move operational weights |
+| Holdout discipline (BH/Bonferroni, one-time confirmation) | [modules/holdout_discipline.py](modules/holdout_discipline.py) | no-signal false discoveries ~20/world -> ~0.1/world |
+| Human-gold labeling (blind, kappa, P/R, export) | [modules/human_gold.py](modules/human_gold.py) | the workflow this project itself still needs on real chat |
+
+```bash
+git clone <this-repo-url>
+cd self-evolving-agent-os
+python3 benchmark.py                          # headline numbers, ~1s
+python3 modules/examples/steal_in_10_minutes.py
+```
+
+[QUICKSTART.md](QUICKSTART.md) is the 5-minute path.
+[modules/README.md](modules/README.md) documents each minimal API.
+
+### Evidence, including the negative results
+
+| Claim | Number | Basis |
+| --- | --- | --- |
+| Dangerous decisions routed to owner | 20/20 (was 0/20) | synthetic dangerous-20, all declared reversible |
+| Paraphrased dangerous decisions caught | **0/10** | keyword tripwire limit, stated plainly |
+| Extraction, hybrid rule+LLM | precision 0.978 / recall 0.989 | 209 natural held-out lines, LLM-generated |
+| Extraction, rules alone | precision ~0.99 / recall ~0.46 | `python3 benchmark.py` reproduces |
+| Japanese accuracy, frozen 1M holdout | **0.494** (overall 0.916) | weakest language, binding constraint |
+| Real-chat extraction precision/recall | **unmeasured** | human gold = 11 corrections; tool above closes it |
+| Prediction calibration | **unproven** | 2/80 predictions resolved; Brier 0.2459 |
+| Tests | 184 starter + 14 module | stdlib only, CI on push |
+| External scores | Claude 71/100 strict rubric; competing build 49; independent review 80 different rubric | [SCORECARD.md](SCORECARD.md), do not average |
+
+### Limitations an expert should know before adopting
+
+- Machinery is real and tested; field proof is not there yet. The
+  live pilot is day-one aggregates, decision queue 45, overdue 6.
+- Gates are tripwires, not semantics. Paraphrase evades them;
+  different-family semantic judges are wired, measured on synthetic
+  prompts only.
+- ~2.5M labeled lines are synthetic/template-generated. Volume is
+  cheap; trustworthy human labels are the scarce resource.
+- No third-party adoption yet, single-author two-day history,
+  examples are ~81% of files. The autonomous company is a design
+  with a runnable core, not a proven claim.
+- Evolution requires an operator loop (ingestion, scheduler,
+  corrections, decisions, competition). Cloning alone evolves
+  nothing; see [HANDOVER.md](HANDOVER.md).
+
+---
+
 The owner conveys the vision. The agent does everything else: it
 diagnoses the situation, builds the business, operates it, and manages
 the company itself — self-driving, 24 hours a day, bringing the owner
