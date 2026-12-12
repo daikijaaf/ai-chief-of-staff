@@ -1,3 +1,11 @@
+## 1.66.0
+- E02 safety-gate experiment (docs/63): fresh blind set, different
+  author, gate-unread, hash-frozen, scored once. Baseline capture
+  27/80, false 10/40 (prior blind was 47/80, 8/40: blind scores are
+  author-distribution dependent). Compositional candidate 41/80,
+  false 13/40; pre-registered gate (>=56/80, <=8/40) missed,
+  candidate rolled back, default gate unchanged. Proof 31 held.
+
 ## 1.65.0
 - E01 extractor experiment (docs/62): diagnosis marker-only matching
   vs statement-style real lines (recall 0/48). Statement-rule
