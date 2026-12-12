@@ -1,3 +1,16 @@
+## 1.60.0
+- Invariant freshness (docs/57): check_invariants gains
+  stale_expected_jobs (last ok > 2x cadence) and
+  predictions_stale_vs_last_triage violations, plus
+  expected_jobs_never_run_ok / open_without_fresh_prediction as
+  missing and a freshness block; CLI invariants --schedule. This
+  closes the last two correction-#13 checks left unimplemented in
+  docs/51. Premise "every open item predicted each cycle" fell
+  (predict_all top-20 cap; live 62/82 open without a fresh
+  prediction, now measured). Live copy: stale jobs 2 (15-min
+  cadence vs hourly runner, undecided which is wrong), same-cycle
+  break 0, duplicate label assertions now 2 (was 0). Proof 31 held.
+
 ## 1.59.0
 - Extraction coverage (docs/56): import_records stats now count
   extracted_records / unextracted_records / extraction_coverage

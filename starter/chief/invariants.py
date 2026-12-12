@@ -19,11 +19,28 @@ Checks:
   core.due_deadline). Historical rows from before that fix will
   count here until they age out of relevance; they are evidence,
   not deleted.
+- stale expected jobs: a scheduled job whose last ok run is older
+  than twice its cadence (the watchdog convention). A job that has
+  never run ok is missing/unmeasured, not a violation: a fresh
+  install has not broken anything yet.
+- predictions stale vs last triage: hourly-triage logs predictions
+  in the same cycle it runs, so a newest prediction older than the
+  last ok triage run (beyond a 60s tolerance) means the cycle
+  claimed ok without producing its predictions. Open items without
+  a fresh prediction are missing, not violations: predict_all caps
+  at the top 20 by risk, so full coverage was never the design.
 """
 from __future__ import annotations
 
+from datetime import timedelta
 
-def check_invariants(register):
+from .core import DEFAULT_SCHEDULE, OPEN_STATUSES, parse_dt, utcnow
+
+
+def check_invariants(register, now=None, schedule=None,
+                     prediction_fresh_hours=2.0):
+    now = now or utcnow()
+    schedule = schedule if schedule is not None else DEFAULT_SCHEDULE
     conn = register.conn
     one = lambda sql: conn.execute(sql).fetchone()[0]
     violations = {
@@ -59,5 +76,49 @@ def check_invariants(register):
             "OR definition_of_done='') "
             "AND status NOT IN ('done','closed')"),
     }
+    job_age_hours = {}
+    stale_jobs = never_run = 0
+    for job in schedule.get("jobs", []):
+        row = conn.execute(
+            "SELECT MAX(ran_at) FROM job_runs "
+            "WHERE job=? AND status='ok'", (job["name"],)).fetchone()
+        last = parse_dt(row[0]) if row else None
+        if last is None:
+            job_age_hours[job["name"]] = None
+            never_run += 1
+            continue
+        age_h = (now - last).total_seconds() / 3600
+        job_age_hours[job["name"]] = round(age_h, 2)
+        if age_h > 2 * job["cadence_hours"]:
+            stale_jobs += 1
+    violations["stale_expected_jobs"] = stale_jobs
+    missing["expected_jobs_never_run_ok"] = never_run
+
+    triage = conn.execute(
+        "SELECT MAX(ran_at) FROM job_runs "
+        "WHERE job='hourly-triage' AND status='ok'").fetchone()
+    last_triage = parse_dt(triage[0]) if triage else None
+    newest = conn.execute(
+        "SELECT MAX(predicted_at) FROM predictions").fetchone()
+    newest_pred = parse_dt(newest[0]) if newest else None
+    violations["predictions_stale_vs_last_triage"] = int(
+        last_triage is not None and (
+            newest_pred is None
+            or newest_pred < last_triage - timedelta(seconds=60)))
+    fresh_since = now - timedelta(hours=prediction_fresh_hours)
+    missing["open_without_fresh_prediction"] = conn.execute(
+        "SELECT COUNT(*) FROM items i WHERE i.status IN (%s) "
+        "AND NOT EXISTS (SELECT 1 FROM predictions p "
+        "WHERE p.item_id=i.id AND p.predicted_at>=?)"
+        % ",".join("?" * len(OPEN_STATUSES)),
+        (*OPEN_STATUSES,
+         fresh_since.strftime("%Y-%m-%dT%H:%M:%S"))).fetchone()[0]
+    freshness = {
+        "job_age_hours": job_age_hours,
+        "newest_prediction_age_hours": (
+            round((now - newest_pred).total_seconds() / 3600, 2)
+            if newest_pred else None),
+    }
     return {"ok": all(v == 0 for v in violations.values()),
-            "violations": violations, "missing": missing}
+            "violations": violations, "missing": missing,
+            "freshness": freshness}

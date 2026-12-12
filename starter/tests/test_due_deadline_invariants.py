@@ -62,5 +62,53 @@ class InvariantsTest(unittest.TestCase):
             report["violations"]["false_overdue_on_due_date"], 1)
 
 
+class FreshnessInvariantsTest(unittest.TestCase):
+    SCHED = {"jobs": [{"name": "hourly-triage", "cadence_hours": 1},
+                      {"name": "weekly-x", "cadence_hours": 168}]}
+
+    def _job(self, reg, name, ran_at, status="ok"):
+        reg.conn.execute(
+            "INSERT INTO job_runs(job,ran_at,status,detail) "
+            "VALUES(?,?,?,'')", (name, ran_at, status))
+        reg.conn.commit()
+
+    def test_never_run_is_missing_not_violation(self):
+        reg = Register(":memory:")
+        r = check_invariants(reg, now=datetime(2026, 12, 12, 12),
+                             schedule=self.SCHED)
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["missing"]["expected_jobs_never_run_ok"], 2)
+        self.assertIsNone(r["freshness"]["job_age_hours"]["weekly-x"])
+
+    def test_stale_job_and_stale_predictions_are_violations(self):
+        reg = Register(":memory:")
+        item_id, _ = reg.add_item("action", "x", owner="o")
+        self._job(reg, "hourly-triage", "2026-12-12T08:00:00")
+        reg.conn.execute(
+            "INSERT INTO predictions(item_id,predicted_at,score) "
+            "VALUES(?,'2026-12-12T07:00:00',0.5)", (item_id,))
+        reg.conn.commit()
+        r = check_invariants(reg, now=datetime(2026, 12, 12, 12),
+                             schedule=self.SCHED)
+        self.assertFalse(r["ok"])
+        self.assertEqual(r["violations"]["stale_expected_jobs"], 1)
+        self.assertEqual(
+            r["violations"]["predictions_stale_vs_last_triage"], 1)
+        self.assertEqual(r["missing"]["open_without_fresh_prediction"], 1)
+
+    def test_same_cycle_prediction_passes(self):
+        reg = Register(":memory:")
+        item_id, _ = reg.add_item("action", "x", owner="o")
+        self._job(reg, "hourly-triage", "2026-12-12T11:30:00")
+        reg.conn.execute(
+            "INSERT INTO predictions(item_id,predicted_at,score) "
+            "VALUES(?,'2026-12-12T11:30:00',0.5)", (item_id,))
+        reg.conn.commit()
+        r = check_invariants(reg, now=datetime(2026, 12, 12, 12),
+                             schedule=self.SCHED)
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["missing"]["open_without_fresh_prediction"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

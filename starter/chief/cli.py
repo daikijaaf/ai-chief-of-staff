@@ -185,7 +185,7 @@ def main(argv=None):
     p = sub.add_parser("event-list"); p.add_argument("--item", type=int)
     p.add_argument("--type"); p.add_argument("--limit", type=int, default=50)
     sub.add_parser("auto-label")
-    sub.add_parser("invariants")
+    p = sub.add_parser("invariants"); p.add_argument("--schedule")
     p = sub.add_parser("predict"); p.add_argument("item_id", type=int, nargs="?")
     p.add_argument("--limit", type=int, default=20)
     sub.add_parser("weights-show")
@@ -704,7 +704,10 @@ def main(argv=None):
                       f"item={e['item_id']} {e['detail'] or ''}")
         elif args.cmd == "invariants":
             from .invariants import check_invariants
-            print(json.dumps(check_invariants(reg), indent=2))
+            print(json.dumps(check_invariants(
+                reg, now=now,
+                schedule=core.load_schedule(args.schedule)),
+                indent=2))
         elif args.cmd == "auto-label":
             print(json.dumps(core.auto_label(reg, now=now), indent=2))
         elif args.cmd == "predict":
