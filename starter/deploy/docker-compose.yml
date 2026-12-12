@@ -10,5 +10,22 @@ services:
     volumes:
       - chief-data:/data
     restart: unless-stopped
+  # Optional resident scheduler: docker compose --profile scheduler up
+  # Shares the register volume with the webhook service. One scheduler
+  # only; the lockfile in /data refuses a second instance.
+  scheduler:
+    profiles: ["scheduler"]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["python3", "-m", "chief", "--db", "/data/chief.db",
+              "scheduler", "--schedule", "config/schedule.json",
+              "--out", "/data/out", "--inbox", "/data/inbox",
+              "--filedrop-dir", "/data/inbox", "--interval", "60",
+              "--lockfile", "/data/scheduler.lock",
+              "--heartbeat", "/data/scheduler-heartbeat.json"]
+    volumes:
+      - chief-data:/data
+    restart: unless-stopped
 volumes:
   chief-data:

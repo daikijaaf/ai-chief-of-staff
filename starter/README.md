@@ -82,6 +82,11 @@ invalidation instead of deletion), `run-due`, `status`, `import-research`, `brie
 ledger vs budgets), `audit`, `demo`, `vision-set`, `vision`, `diagnose-add`,
 `diagnose`, `board-report` (autonomous-company core: vision record,
 evidence-bound diagnosis scorecard, one-page board report).
+`dashboard` (read-only local UI: register/metrics/queue/traces/health
+on 127.0.0.1:8792), `metrics-export` (Prometheus/JSON, read-only),
+`doctor --full` (core checks plus dashboard/observability checks).
+Install as a command with `./install.sh` (entry point `chief`;
+see [../docs/21-dashboard-observability-packaging.md](../docs/21-dashboard-observability-packaging.md)).
 
 ## Tests
 
@@ -99,8 +104,10 @@ python3 -m unittest discover -s tests   # 184 tests, stdlib only
 - No sending of any kind. Follow-ups are prepared in the full system
   ([../docs/07-project-management-pmo.md](../docs/07-project-management-pmo.md))
   and held for approval; the starter only tracks.
-- No daemon. `run-due` executes what is due and exits; your OS scheduler
-  provides the clock, the watchdog report provides the honesty.
+- No required daemon. `run-due` executes what is due and exits; your OS
+  scheduler provides the clock. An opt-in resident scheduler
+  (`chief scheduler`, lockfile + heartbeat + backoff) exists for hosts
+  where that is simpler; run one or the other, not both.
 - No multi-user permissions. One register, one principal, local file.
   See [../SECURITY.md](../SECURITY.md).
 
@@ -123,7 +130,18 @@ SYNTHETIC DEMO (invented company and people)
 CHIEF_WEBHOOK_TOKEN=... python3 -m chief serve --port 8791   # POST /ingest
 python3 -m chief watch --dir inbox --interval 30             # file watcher
 CHIEF_GRAPH_TOKEN=... python3 -m chief graph-import --team <id> --channel <id>
+python3 -m chief import-feed https://example.com/feed.xml    # RSS / Atom
+python3 -m chief import-mbox ~/mail/export.mbox              # email export
+python3 -m chief import-ics ~/calendar.ics                   # calendar export
+python3 -m chief filedrop --dir inbox                        # all formats, processed/failed
+python3 -m chief scheduler --interval 60                     # resident daemon (lock+heartbeat)
+python3 -m chief backup --out backups/                       # checksummed, verified
+python3 -m chief backup-verify backups/chief-backup-....zip
+python3 -m chief restore backups/chief-backup-....zip --force
 ```
+
+Connector audit, trust tiers, scheduler and backup semantics:
+[../docs/20-connectors-deploy-backup.md](../docs/20-connectors-deploy-backup.md).
 
 Graph setup (least-privilege read-only scopes) is documented in
 `chief/adapters/graph.py`. Ingestion defaults to the hybrid

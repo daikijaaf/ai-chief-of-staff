@@ -1,0 +1,22 @@
+[Unit]
+Description=AI chief of staff scheduler daemon (due jobs + file drop)
+After=network.target
+# Alternative to chief-run-due.timer: run ONE of the two, not both.
+# The daemon's lockfile also refuses a second scheduler instance.
+
+[Service]
+Type=notify
+WorkingDirectory=/opt/chief/starter
+# --filedrop-tier owner asserts only the owner can write to
+# /opt/chief/inbox. If anything else can drop files there, remove it:
+# the default tier is external (needs owner confirmation).
+ExecStart=/usr/bin/python3 -m chief --db /opt/chief/chief.db scheduler --schedule config/schedule.json --out /opt/chief/out --inbox /opt/chief/inbox --filedrop-dir /opt/chief/inbox --filedrop-tier owner --interval 60 --lockfile /opt/chief/scheduler.lock --heartbeat /opt/chief/scheduler-heartbeat.json
+Restart=on-failure
+RestartSec=5
+# The daemon sends WATCHDOG=1 every tick (60s); three missed ticks
+# means hung, and systemd restarts it.
+WatchdogSec=180
+NotifyAccess=main
+
+[Install]
+WantedBy=multi-user.target

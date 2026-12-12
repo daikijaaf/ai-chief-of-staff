@@ -1,0 +1,12 @@
+[Unit]
+Description=AI chief of staff register backup (checksummed, verified)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/chief/starter
+# Timestamped archive + .sha256 sidecar in /opt/chief/backups, then a
+# full verify pass; the unit fails if verification fails. Copy the
+# backups directory off-host on your own schedule: a backup on the
+# same disk as the register is not a backup.
+ExecStart=/usr/bin/python3 -m chief --db /opt/chief/chief.db backup --out /opt/chief/backups --include config/schedule.json
+ExecStart=/bin/sh -c 'latest=$(ls -t /opt/chief/backups/chief-backup-*.zip | head -1) && /usr/bin/python3 -m chief backup-verify "$latest"'

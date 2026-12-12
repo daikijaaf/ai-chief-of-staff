@@ -116,6 +116,12 @@ def main(argv=None):
     sub.add_parser("review")
     sub.add_parser("metrics")
     p = sub.add_parser("doctor"); p.add_argument("--schedule")
+    p.add_argument("--full", action="store_true",
+                   help="also run read-only dashboard/observability checks")
+    p.add_argument("--host", default="127.0.0.1",
+                   help="dashboard bind host checked by --full")
+    p.add_argument("--port", type=int, default=8792,
+                   help="dashboard port checked by --full")
     p = sub.add_parser("screen"); p.add_argument("scores", help="JSON object 0-5")
     sub.add_parser("demo")
     p = sub.add_parser("inbox"); p.add_argument("--dir", default="inbox")
@@ -258,6 +264,21 @@ def main(argv=None):
     p.add_argument("--role"); p.add_argument("--write")
     p = sub.add_parser("escalate"); p.add_argument("from_layer")
     p.add_argument("trigger")
+    p = sub.add_parser("runtime-run",
+                       help="spawn agents from a JSON plan under "
+                            "hierarchy contracts (docs/19)")
+    p.add_argument("--plan", required=True,
+                   help="JSON plan file: {budget, timeout_s, "
+                        "max_parallel, agents:[...]}")
+    p.add_argument("--bus", default="chief-bus.db",
+                   help="persistent message-bus SQLite path")
+    p.add_argument("--trace", help="append trace spans as JSONL")
+    p = sub.add_parser("runtime-demo",
+                       help="synthetic vessel run: coordinator, two "
+                            "worker subprocesses, judge, synthesis")
+    p.add_argument("--bus", default=":memory:",
+                   help="persistent message-bus SQLite path")
+    p.add_argument("--trace", help="append trace spans as JSONL")
     p = sub.add_parser("belief-edge-add")
     p.add_argument("from_thought", type=int)
     p.add_argument("to_thought", type=int)
@@ -320,6 +341,19 @@ def main(argv=None):
     sub.add_parser("board-report")
     p = sub.add_parser("serve"); p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8791)
+    p = sub.add_parser("dashboard",
+                       help="read-only local dashboard (register/metrics/"
+                            "queue/traces/health)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8792)
+    p.add_argument("--allow-remote", action="store_true",
+                   help="allow a non-loopback bind (no auth in the "
+                        "dashboard: only behind TLS + auth you operate)")
+    p = sub.add_parser("metrics-export",
+                       help="export register metrics without opening the "
+                            "register read-write")
+    p.add_argument("--format", choices=("prometheus", "json"),
+                   default="prometheus")
     p = sub.add_parser("watch"); p.add_argument("--dir", default="inbox")
     p.add_argument("--interval", type=int, default=30)
     p.add_argument("--passes", type=int)
@@ -330,6 +364,50 @@ def main(argv=None):
     p = sub.add_parser("graph-import")
     p.add_argument("--team"); p.add_argument("--channel"); p.add_argument("--chat")
     p.add_argument("--top", type=int, default=50)
+    p = sub.add_parser("import-feed"); p.add_argument("url")
+    p.add_argument("--source")
+    p.add_argument("--tier", default="external",
+                   choices=("owner", "known", "external"))
+    p = sub.add_parser("import-mbox"); p.add_argument("path")
+    p.add_argument("--source")
+    p.add_argument("--tier", default="external",
+                   choices=("owner", "known", "external"))
+    p = sub.add_parser("import-ics"); p.add_argument("path")
+    p.add_argument("--source")
+    p.add_argument("--tier", default="external",
+                   choices=("owner", "known", "external"))
+    p = sub.add_parser("filedrop"); p.add_argument("--dir", default="inbox")
+    p.add_argument("--tier", default="external",
+                   choices=("owner", "known", "external"))
+    p.add_argument("--no-move", action="store_true",
+                   help="import in place; do not move to processed/failed")
+    p.add_argument("--settle-seconds", type=float, default=0,
+                   help="defer files modified more recently than this")
+    p = sub.add_parser("scheduler"); p.add_argument("--schedule")
+    p.add_argument("--out"); p.add_argument("--inbox", default="inbox")
+    p.add_argument("--interval", type=float, default=60)
+    p.add_argument("--lockfile", default="chief-scheduler.lock")
+    p.add_argument("--heartbeat", default="chief-scheduler-heartbeat.json")
+    p.add_argument("--max-ticks", type=int)
+    p.add_argument("--filedrop-dir",
+                   help="also scan this drop directory each tick")
+    p.add_argument("--filedrop-tier", default="external",
+                   choices=("owner", "known", "external"))
+    p = sub.add_parser("scheduler-status")
+    p.add_argument("--heartbeat", default="chief-scheduler-heartbeat.json")
+    p.add_argument("--max-age-seconds", type=float, default=300)
+    p = sub.add_parser("backup"); p.add_argument("--out", required=True,
+                   help="archive .zip path, or a directory for a "
+                        "timestamped archive inside it")
+    p.add_argument("--include", action="append", default=[],
+                   help="extra file/dir to archive (repeatable)")
+    p = sub.add_parser("backup-verify"); p.add_argument("archive")
+    p = sub.add_parser("restore"); p.add_argument("archive")
+    p.add_argument("--force", action="store_true",
+                   help="replace an existing register (a pre-restore "
+                        "copy is kept beside it)")
+    p.add_argument("--extract-dir",
+                   help="also extract archived extra files here")
     args = parser.parse_args(argv)
     now = parse_dt(args.now) if args.now else None
 
@@ -349,6 +427,21 @@ def main(argv=None):
             except ValueError as exc:
                 raise SystemExit(str(exc))
         return 0
+    if args.cmd in ("runtime-run", "runtime-demo"):
+        from . import runtime as _runtime
+        try:
+            if args.cmd == "runtime-demo":
+                result = _runtime.run_demo(bus_path=args.bus,
+                                           trace_path=args.trace)
+            else:
+                plan = json.loads(Path(args.plan).read_text(
+                    encoding="utf-8"))
+                result = _runtime.run_plan(plan, bus_path=args.bus,
+                                           trace_path=args.trace)
+        except (ValueError, OSError) as exc:
+            raise SystemExit(f"runtime plan refused: {exc}")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0 if result["ok"] else 1
     if args.cmd in ("media-ingest", "media-stats"):
         from . import media as _media
         if args.cmd == "media-ingest":
@@ -369,10 +462,62 @@ def main(argv=None):
         return 0
     if args.cmd == "doctor":
         ok = True
-        for name, passed, detail in core.doctor(args.db, args.schedule):
+        checks = list(core.doctor(args.db, args.schedule))
+        if args.full:
+            from .observability import doctor_expansion
+            checks += doctor_expansion(args.db, args.schedule,
+                                       host=args.host, port=args.port)
+        for name, passed, detail in checks:
             print(f"{'PASS' if passed else 'FAIL'} {name}: {detail}")
             ok = ok and passed
         return 0 if ok else 1
+    # Dashboard / metrics-export run before Register(args.db) on
+    # purpose: opening the register creates/migrates it, and these
+    # paths are read-only by contract (mode=ro snapshot).
+    if args.cmd == "dashboard":
+        from .dashboard import serve_dashboard
+        return serve_dashboard(args.db, host=args.host, port=args.port,
+                               allow_remote=args.allow_remote)
+    if args.cmd == "metrics-export":
+        from .dashboard import collect_snapshot
+        from .observability import snapshot_metrics
+        snapshot = collect_snapshot(args.db)
+        registry = snapshot_metrics(snapshot)
+        if args.format == "json":
+            print(json.dumps({"snapshot_metrics": snapshot["metrics"],
+                              "health": snapshot["health"],
+                              "registry": registry.to_dict()}, indent=2))
+        else:
+            print(registry.to_prometheus(), end="")
+        return 0 if snapshot["health"]["ok"] else 1
+    # Backup family likewise runs before Register(args.db) opens the
+    # register: restore must never replace a database file this
+    # process holds open.
+    if args.cmd in ("backup", "backup-verify", "restore",
+                    "scheduler-status"):
+        if args.cmd == "scheduler-status":
+            from .scheduler import watchdog_status
+            verdict = watchdog_status(args.heartbeat,
+                                      args.max_age_seconds, now=now)
+            print(json.dumps(verdict, indent=2))
+            return 0 if verdict["healthy"] else 1
+        from . import backup as _backup
+        try:
+            if args.cmd == "backup":
+                print(json.dumps(_backup.create_backup(
+                    args.db, args.out, include=args.include, now=now),
+                    indent=2))
+                return 0
+            if args.cmd == "backup-verify":
+                verdict = _backup.verify_backup(args.archive)
+                print(json.dumps(verdict, indent=2))
+                return 0 if verdict["ok"] else 1
+            print(json.dumps(_backup.restore_backup(
+                args.archive, args.db, extract_dir=args.extract_dir,
+                force=args.force, now=now), indent=2))
+            return 0
+        except (ValueError, FileExistsError, OSError) as exc:
+            raise SystemExit(str(exc))
 
     reg = Register(args.db)
     try:
@@ -884,6 +1029,67 @@ def main(argv=None):
             else:
                 raise SystemExit("graph-import needs --chat or --team + --channel")
             print(json.dumps(stats, indent=2))
+        elif args.cmd == "import-feed":
+            from .adapters.feeds import import_feed
+            try:
+                stats = import_feed(reg, args.url, source=args.source,
+                                    now=now, trust_tier=args.tier)
+            except (ValueError, OSError) as exc:
+                raise SystemExit(str(exc))
+            print(json.dumps(stats, indent=2))
+        elif args.cmd == "import-mbox":
+            from .adapters.mailbox_import import import_mbox
+            try:
+                stats = import_mbox(reg, args.path, source=args.source,
+                                    now=now, trust_tier=args.tier)
+            except (ValueError, OSError) as exc:
+                raise SystemExit(str(exc))
+            print(json.dumps(stats, indent=2))
+        elif args.cmd == "import-ics":
+            from .adapters.calendar_ics import import_ics
+            try:
+                stats = import_ics(reg, args.path, source=args.source,
+                                   now=now, trust_tier=args.tier)
+            except (ValueError, OSError) as exc:
+                raise SystemExit(str(exc))
+            print(json.dumps(stats, indent=2))
+        elif args.cmd == "filedrop":
+            from .adapters.filedrop import scan_once
+            print(json.dumps(scan_once(
+                reg, args.dir, now=now, trust_tier=args.tier,
+                move=not args.no_move,
+                settle_seconds=args.settle_seconds), indent=2))
+        elif args.cmd == "scheduler":
+            from .scheduler import LockHeld, run_scheduler
+            schedule = core.load_schedule(args.schedule)
+
+            def _tick(tick_now):
+                parts = []
+                if args.filedrop_dir:
+                    from .adapters.filedrop import scan_once
+                    dropped = scan_once(
+                        reg, args.filedrop_dir, now=tick_now,
+                        trust_tier=args.filedrop_tier)
+                    parts.append(
+                        f"filedrop {dropped['imported_files']} files, "
+                        f"{dropped['failed']} failed")
+                results = core.run_due(
+                    reg, schedule, out_dir=args.out, now=tick_now,
+                    inbox_dir=args.inbox)
+                parts.append(", ".join(
+                    f"{r['job']}:{r['status']}" for r in results)
+                    or "no jobs due")
+                return "; ".join(parts)
+
+            try:
+                summary = run_scheduler(
+                    _tick, interval_seconds=args.interval,
+                    lock_path=args.lockfile,
+                    heartbeat_path=args.heartbeat,
+                    max_ticks=args.max_ticks)
+            except LockHeld as exc:
+                raise SystemExit(str(exc))
+            print(json.dumps(summary, indent=2))
         elif args.cmd == "screen":
             print(json.dumps(core.screen_score(json.loads(args.scores)), indent=2))
     finally:

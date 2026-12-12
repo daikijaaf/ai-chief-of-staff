@@ -3,6 +3,11 @@ once (the register's record hashes make re-imports no-ops, so the
 watcher can be restarted safely). Anti-polling: after max_idle_checks
 consecutive empty passes the interval backs off exponentially up to
 max_interval_seconds; any import resets it.
+
+Parsing is dispatched by suffix through adapters.filedrop, so feeds,
+mbox, .eml, and .ics drops import here too. Unlike filedrop.scan_once
+the watcher never moves files; a parse failure is counted and skipped
+rather than quarantined. For move/quarantine semantics use filedrop.
 """
 from __future__ import annotations
 
@@ -10,8 +15,7 @@ import time
 from pathlib import Path
 
 from .. import core
-
-SUFFIXES = {".txt", ".md", ".json"}
+from .filedrop import SUFFIXES, records_for_file
 
 
 def watch_once(register, inbox_dir, now=None):
@@ -19,14 +23,22 @@ def watch_once(register, inbox_dir, now=None):
     inbox = Path(inbox_dir)
     inbox.mkdir(parents=True, exist_ok=True)
     totals = {"files": 0, "records": 0, "skipped": 0, "added": 0,
-              "merged": 0, "needs_confirmation": 0}
+              "merged": 0, "needs_confirmation": 0, "failed": 0}
     for path in sorted(inbox.iterdir()):
         if path.is_file() and path.suffix.lower() in SUFFIXES:
-            stats = core.import_records(
-                register, core.load_records(path), now=now)
             totals["files"] += 1
+            try:
+                # source=path.name preserves the record hashes the
+                # pre-dispatch watcher wrote, so an upgrade does not
+                # re-import everything once.
+                stats = core.import_records(
+                    register, records_for_file(path, source=path.name),
+                    now=now)
+            except Exception:
+                totals["failed"] += 1
+                continue
             for key in totals:
-                if key != "files":
+                if key not in ("files", "failed"):
                     totals[key] += stats.get(key, 0)
     return totals
 

@@ -1,3 +1,22 @@
+## 1.35.0
+- Vessel phase (bigger, cheaper, credibility-unified): runtime harness
+  actually spawning agents per hierarchy contracts; connectors
+  RSS/mbox/ics/file-drop + scheduler daemon + backup/restore;
+  read-only dashboard/observability/packaging; scale-up federation/
+  sharding/autoscale/data-lake/CPU-GPU scheduling/skill federation/
+  cross-owner anonymized learning/capacity numbers; long-horizon
+  memory/digital twin/institutions/succession/sensing registry;
+  ethical human-likeness (no consciousness/human claims); cost
+  optimization (small-first, cache, batching, adaptive cadence,
+  budgets, local/free routing, compression, cost-per-outcome,
+  auto-throttle); credibility engine unifying source trust, freshness
+  decay, independent corroboration, outcome accuracy and correction
+  history, with forgetting as decay and retrieval/labels/thought
+  weights/prediction/decision gate/cost deriving from one score.
+  Vessel gaps remaining: no sandbox, no transport/consensus, signing
+  placeholder, dashboard loopback-only, escrow design-only. Proof
+  gaps unchanged and separate.
+
 ## 1.34.0
 - Human dimensions layer: languages en/fr/ar/ja/zh/ko/es/it/de/hi
   (skills, extraction markers, negation, register tripwires, template

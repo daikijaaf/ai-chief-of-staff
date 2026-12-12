@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-chief-of-staff"
+# Keep in sync with ../VERSION (repo release version). The dashboard
+# reports the installed distribution version first, then ../VERSION.
+version = "1.34.0"
+description = "Local-first AI chief of staff starter core: register, decision queue, metrics, read-only dashboard. Standard library only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["agent", "chief-of-staff", "register", "dashboard", "observability"]
+dependencies = []
+
+[project.scripts]
+chief = "chief.cli:main"
+
+[project.urls]
+Documentation = "../docs/21-dashboard-observability-packaging.md"
+
+[tool.setuptools.packages.find]
+include = ["chief*"]

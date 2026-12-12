@@ -21,6 +21,18 @@ studying. Start at [../START-HERE.md](../START-HERE.md).
 | [14 Free provider stack](14-free-provider-stack.md) | Many model families for judging/extraction, privacy tiers, measured no-account endpoints | 10 min |
 
 | [17 Multi-agent hierarchy](17-multi-agent-hierarchy.md) | Layers, delegation, handoffs, verification, arbitration, bus/memory/tracing/eval/deadlock | 10 min |
+| [19 Runtime harness](19-runtime-harness.md) | Spawning agents per contracts | 10 min |
+| [20 Connectors/deploy/backup](20-connectors-deploy-backup.md) | Ingestion, scheduler, backup | 10 min |
+| [21 Dashboard/observability/packaging](21-dashboard-observability-packaging.md) | Read-only UI, metrics, installer | 10 min |
+| [22 Scale-up](22-scale-up-architecture.md) | Federation, sharding, capacity | 10 min |
+| [23 Long-horizon](23-long-horizon-institutions.md) | Memory, twin, institutions, succession | 10 min |
+| [24 Human-likeness ethics](24-human-likeness-ethics.md) | Continuity without deception | 10 min |
+| [25 Cost optimization](25-cost-optimization.md) | Cheaper operation | 10 min |
+| [26 Credibility principle](26-credibility-principle.md) | One score, forgetting as decay | 10 min |
+| [27 Neural vessel](27-neural-vessel.md) | Embeddings, MLP, belief GNN | 10 min |
+| [28 Vessel retrospective](28-vessel-retrospective.md) | Map, scores, premise fates, next evolution | 10 min |
+
+| [21 Dashboard, observability, packaging](21-dashboard-observability-packaging.md) | Read-only local dashboard, health/metrics export, doctor --full, installer + entry point | 5 min |
 
 Runnable core: [../starter/README.md](../starter/README.md).
 Templates: [../templates/](../templates/). Skills: [../skills/](../skills/).

@@ -1,3 +1,5 @@
-# AI chief of staff: due jobs every 15 minutes, doctor check daily.
+# AI chief of staff: due jobs every 15 minutes, doctor check daily,
+# checksummed backup daily (copy /opt/chief/backups off-host).
 */15 * * * * cd /opt/chief/starter && /usr/bin/python3 -m chief --db /opt/chief/chief.db run-due --out /opt/chief/out >> /opt/chief/chief.log 2>&1
 7 7 * * * cd /opt/chief/starter && /usr/bin/python3 -m chief --db /opt/chief/chief.db doctor >> /opt/chief/chief.log 2>&1
+23 3 * * * cd /opt/chief/starter && /usr/bin/python3 -m chief --db /opt/chief/chief.db backup --out /opt/chief/backups --include config/schedule.json >> /opt/chief/chief.log 2>&1

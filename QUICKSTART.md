@@ -15,6 +15,7 @@ python3 -m unittest discover modules/tests
 
 # 3. Run the full starter core on synthetic data
 cd starter && python3 -m chief demo && python3 -m chief doctor
+python3 -m chief --db /tmp/chief.db dashboard   # read-only UI, 127.0.0.1:8792
 ```
 
 What you should see: dangerous-20 routed to owner 20/20, paraphrase-10

@@ -54,6 +54,17 @@ what evidence exists, and its honest limit. Muse operating playbook:
 
 | 44 | Language skills ja/en/ar(+Tunisian awareness)/zh/fr/es, translation/localization, register/tone, negation | skills/language-*/SKILL.md, skills/translation-localization, modules/language.py, docs/LANGUAGE-EVAL.md | `python3 starter/eval/language_eval.py` | external heldout ja acc 0.298/recall 0.250, en 0.664/0.610; template sets 1.000 | ja weakest; ar/zh/fr/es natural unmeasured; real-chat per-language unmeasured; register tripwire only |
 
+| 46 | Runtime harness: actually spawns agents per hierarchy contracts (thread+subprocess DAG, parallel, timeout/retry-with-change/stop, persistent bus, traces) | starter/chief/runtime.py, docs/19 | `runtime-demo`, `runtime-run --plan` | 24 tests | not a sandbox; no LLM bundled; single-host bus |
+| 47 | Connectors/deploy/backup: RSS/Atom, mbox/eml, ics, file-drop, webhook, Graph, scheduler daemon lock/watchdog, backup/verify/restore | starter/chief/adapters/, scheduler.py, backup.py, docs/20 | `import-feed/mbox/ics`, `filedrop`, `scheduler`, `backup` | connector tests | RRULE unexpanded; attachments not ingested; off-host copy operator |
+| 48 | Dashboard/observability/packaging: read-only local dashboard, health/metrics, structured logs, pyproject+installer | dashboard.py, observability.py, docs/21 | `dashboard`, `metrics-export`, `doctor --full` | 17 tests | loopback only by design, no auth |
+| 49 | Scale-up: federation quorum, sharded ledgers, autoscale, data-lake tiers, CPU/GPU scheduling, skill registry federation, cross-owner anonymized learning consent/k-anonymity, capacity calculator | modules/scale.py, docs/22 | module API | 31 tests | no transport/consensus; signing placeholder; capacity illustrative |
+| 50 | Long-horizon: memory tiers/decay/consolidation, digital twin company+owner, simulation/counterfactual log, institution amendment, succession/escrow design, planetary sensing registry | modules/long_horizon.py, docs/23 | module API | 27 tests | projection is assumption arithmetic; escrow design-only |
+| 51 | Ethical human-likeness: continuity, emotion appraisal (felt=False), social learning, time budget, accountability journal, uncertainty, embodiment signals, relationship repair | modules/human_likeness.py, docs/24 | module API | 21 tests | no consciousness/human claims; guard is tripwire |
+| 52 | Cost optimization: small-first tiering, cache/dedupe, batching, adaptive cadence, role/layer token budgets, local/free judge routing, compression tiers, cost-per-outcome, auto-throttle | modules/cost.py, docs/25 | module API | 40 tests | prices illustrative; inputs uncalibrated |
+| 53 | Credibility principle: one continuously computed credibility (source trust, freshness decay, independent corroboration, outcome accuracy, correction history); forgetting=decay; retrieval/labels/thought/prediction/decision/cost derive from it | modules/credibility.py, docs/26 | module API | 22 tests | priors/half-lives policy, not fitted; independence keys caller-assigned |
+
+| 54 | Neural vessel: hashing/trainable embeddings, tiny MLP credibility/outcome predictor, belief-graph message passing, frozen holdout vs baselines | modules/neural.py, docs/27 | module API | 26 tests; synthetic MLP log-loss 0.594 vs logistic 0.598 | 417-param tiny net; synthetic ceiling; transductive GNN eval |
+
 ## Standing stops (never evolve away)
 Spending, external sending, irreversible decisions, people/contract
 matters stay with the owner at every proxy tier. Private data never
