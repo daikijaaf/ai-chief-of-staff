@@ -196,4 +196,6 @@ Mind rebuild (v1.51.0, docs/45, modules/mind_rebuild.py): vertical14 corpus-fed 
 
 Proof sprint (v1.53.0, docs/47): modules/proof_sprint.py, 15-min parallel proof waves inflight<=50, $50 hard cap ($0 spent), proxy guard: proxy/third-party/synthetic never raises human_gold/real_chat/calibration. Proof 31 held; cycle time accelerated, degree not inflated.
 
+Proof micro cycles (v1.54.0, docs/48): modules/proof_micro.py, 15-min sprint split into 1/5/10/15/30/60/180s gated micro cycles chosen by measured p95 job latency, human/outcome holes park (one named proof hole each, freeze->measure parallel50->gate->record), proxy/evidence-delta/overrun gates, empty-spin stop after 2 stagnant. Measured simulated cycle 0.032s; real cycle bounded by slowest job (human labels). Proof 31 held, $0 spent.
+
 Parallel 50x (v1.52.0, docs/46): modules/parallel50.py, inflight50 async scheduler, backpressure, in-flight dedupe, batching, local/free/api routing, $10 hard-cap ledger ($0 spent building). Measured 46.9x throughput on simulated I/O, peak inflight 50. CPU-bound caps near cores; never claim 50x CPU.

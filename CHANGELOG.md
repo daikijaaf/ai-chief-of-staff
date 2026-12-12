@@ -1,3 +1,15 @@
+## 1.54.0
+- Proof micro cycles (docs/48, modules/proof_micro.py): the
+  15-min sprint split into gated micro cycles, one named proof
+  hole each, hard budget tiers 1/5/10/15/30/60/180s chosen by
+  measured p95 job latency (human/outcome holes park, no tier
+  compresses external wait), freeze->measure(parallel50)->gate->record, proxy
+  guard + evidence-delta + overrun=failure gates, empty-spin
+  stop after 2 stagnant cycles. Measured simulated-I/O cycle
+  0.032s (50x20ms jobs, serial est 1.0s, 31.1x), steady
+  0.023s with shared pool; mechanism overhead ~3-11ms, real cycles bounded by slowest job (label
+  return), honestly stated. Proof 31 unchanged, $0 spent.
+
 ## 1.53.0
 - Proof sprint 15min (docs/47, modules/proof_sprint.py): parallel
   proof waves inflight<=50, 15-min plan, $50 hard-cap ledger
