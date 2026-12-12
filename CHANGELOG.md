@@ -1,3 +1,16 @@
+## 1.53.0
+- Proof sprint 15min (docs/47, modules/proof_sprint.py): parallel
+  proof waves inflight<=50, 15-min plan, $50 hard-cap ledger
+  ($0 spent), proxy guard refusing proxy/third-party/synthetic
+  raises to human_gold/real_chat/calibration, degree recompute
+  weakest-link cap. Measured: predictions resolvable 0/100,
+  non-circular AUC 0.063/Brier 0.670 vs base 0.099 (n=9),
+  valid human gold 0 (11/13 corrections in training), link hit
+  rate unidentifiable, real-chat yield proxy 0.50% holdout,
+  paraphrase semi-blind 11/20. Proof 31 unchanged: cycle time
+  accelerated, degree not inflated. GPU notebook rerun is
+  browser-operator work, synthetic only, not claimed.
+
 ## 1.52.0
 - Parallel 50x capacity (docs/46, modules/parallel50.py):
   async scheduler max_inflight=50, priority, bounded queue

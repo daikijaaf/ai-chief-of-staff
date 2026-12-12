@@ -194,4 +194,6 @@ Evolution cycle perfection (v1.50.0): minimum time/cost to close one named proof
 
 Mind rebuild (v1.51.0, docs/45, modules/mind_rebuild.py): vertical14 corpus-fed (vault/memory/logs/Drive md aggregates), horizontal10 corpus-sourced hypothesis-only, 20 dimensions, self-communication gated dialogue metacognition (seeing eye) x ego (deciding subject) before claim, pseudo organs register data, proof31 caps claim 0.31. Degrees soul81 vessel92 proof31 set64 unchanged.
 
+Proof sprint (v1.53.0, docs/47): modules/proof_sprint.py, 15-min parallel proof waves inflight<=50, $50 hard cap ($0 spent), proxy guard: proxy/third-party/synthetic never raises human_gold/real_chat/calibration. Proof 31 held; cycle time accelerated, degree not inflated.
+
 Parallel 50x (v1.52.0, docs/46): modules/parallel50.py, inflight50 async scheduler, backpressure, in-flight dedupe, batching, local/free/api routing, $10 hard-cap ledger ($0 spent building). Measured 46.9x throughput on simulated I/O, peak inflight 50. CPU-bound caps near cores; never claim 50x CPU.
