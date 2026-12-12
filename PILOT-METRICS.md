@@ -294,3 +294,32 @@ weights so far encode source trust and confidence priors plus 11
 correction outcomes, not learned quality. New reasoning must be
 recorded as thoughts by the harness going forward, or the ledger
 only grows by backfill.
+
+## Dialectic conversation (2026-12-12, v1.19.0, $0 API)
+
+Twelve roles (executor, supervisor, premise-judge, extractor,
+labeler, predictor, PMO, market-researcher, decision-proxy,
+evolution-competition, data-quality, reporter) converse in
+structured rounds: claim -> counterargument -> evidence -> premise
+check -> uncertainty -> decision. Every turn is a labeled, weighted
+thought unit. Anti-echo: premise-judge family must differ from
+executor family or the run is refused; dissent quota at least one
+third of turns; stops when counterarguments stop changing content,
+when no new evidence arrives for 3 rounds, or at budget. Frozen
+conclusions state every premise's fate and link the freeze-time
+prediction backtest.
+
+Pilot run on 6 open gaps, local deterministic participants:
+36 rounds, 216 turns, 222 thoughts added (96 -> 318), 6 frozen
+conclusions, all 12 roles spoken, dissent turns 72/216, novel
+counterarguments 36, premise fates survived 13 / undecided 2 /
+fallen 0 per conclusion, stop reason no-new-evidence-3-rounds in
+all 6. Backtest at freeze: 60 predictions logged, 2 scored,
+precision 1.0, recall 0.5 (small-N, not foresight proof).
+
+Honest limits: local participants argue from register counts, gaps
+and corrections, so the six conversations differ mainly by topic;
+they cannot invent evidence, which is why they stop. Endless
+conversation between same-family models would be an echo chamber;
+the value is forced dissent plus evidence plus stopping, and live
+different-family LLM participants are pluggable but unexercised.

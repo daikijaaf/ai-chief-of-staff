@@ -3,6 +3,31 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.19.0
+
+- Endless-conversation dialectic engine (`chief/dialectic.py`):
+  12 roles (executor, supervisor, premise-judge, extractor, labeler,
+  predictor, PMO, market-researcher, decision-proxy,
+  evolution-competition, data-quality, reporter) converse in
+  structured rounds claim -> counterargument -> evidence -> premise
+  check -> uncertainty -> decision. Every turn is recorded as a
+  labeled, weighted thought unit. Stop conditions: counterarguments
+  stop changing content, no new evidence for 3 rounds, or budget;
+  frozen conclusions state every premise's fate (survived / fallen /
+  undecided) and link the freeze-time prediction backtest.
+  Anti-echo: premise-judge family must differ from executor family
+  or the run is refused; dissent quota at least one third of turns,
+  supervisor-forced when missed.
+- CLI: `converse --topic --rounds [--aggregate]`, `roles`. Local
+  participants are deterministic register-arguers at $0 API;
+  LLM participants pluggable via CallableParticipant, unexercised
+  live.
+- Pilot: 6 open gaps, 36 rounds, 216 turns, 222 thoughts added
+  (96 -> 318), 6 frozen conclusions, dissent 72/216, premise fates
+  survived 13 / undecided 2 / fallen 0, all stops
+  no-new-evidence-3-rounds. Aggregates in PILOT-METRICS.
+- Tests 110 -> 117, all passing. $0 API spend.
+
 ## 1.18.0
 
 - Thought-level accumulation (`chief/thoughts.py`): reasoning is now

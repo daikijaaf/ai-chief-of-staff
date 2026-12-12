@@ -176,6 +176,18 @@ def main(argv=None):
     p = sub.add_parser("thought-backfill")
     p.add_argument("--supervisor-log", help="markdown file to decompose")
     p.add_argument("--premise-ledger", help="markdown file to decompose")
+    p = sub.add_parser("converse")
+    p.add_argument("--topic", required=True)
+    p.add_argument("--rounds", type=int, default=6)
+    p.add_argument("--max-thoughts", type=int, default=120)
+    p.add_argument("--item", type=int)
+    p.add_argument("--executor-family", default="local-rules")
+    p.add_argument("--judge-family",
+                   help="premise-judge model family; must differ from "
+                        "executor family (anti-echo)")
+    p.add_argument("--aggregate", action="store_true",
+                   help="anonymized counts only, no topic/turn text")
+    sub.add_parser("roles")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
     p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
@@ -443,6 +455,28 @@ def main(argv=None):
                 premise_ledger_text=(Path(args.premise_ledger).read_text(
                     encoding="utf-8") if args.premise_ledger else None),
                 now=now), indent=2))
+        elif args.cmd == "converse":
+            from . import dialectic
+            try:
+                result = dialectic.converse(
+                    reg, args.topic, rounds=args.rounds,
+                    max_thoughts=args.max_thoughts, item_id=args.item,
+                    executor_family=args.executor_family,
+                    judge_family=args.judge_family, now=now)
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+            if args.aggregate:
+                print(json.dumps(dialectic.converse_aggregate(result),
+                                 indent=2))
+            else:
+                print(json.dumps({k: v for k, v in result.items()
+                                  if k != "turn_detail"}, indent=2,
+                                 ensure_ascii=False))
+        elif args.cmd == "roles":
+            from . import dialectic
+            for name, mandate in dialectic.ROLES:
+                print(f"{name}: {mandate}")
+            print(f"total: {len(dialectic.ROLES)} roles")
         elif args.cmd == "decision-outcome":
             item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
             print(f"decision #{item['id']} outcome recorded")
