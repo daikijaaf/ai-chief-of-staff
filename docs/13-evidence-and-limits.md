@@ -20,7 +20,7 @@ as a result.
 
 Details and caveats live in each example's README under
 [../examples/](../examples/). Test suites verified locally and wired
-into CI: starter 101, agent-ready-jp-lab 72, rag-eval-lab 34,
+into CI: starter 110, agent-ready-jp-lab 72, rag-eval-lab 34,
 trading-research-agents-lab 93 (standard library only), plus
 autonomous-baseline-agent 22 and user-spend-model-lab 24 (openpyxl
 only; the spend-model tests build their generated taxonomy/model on a

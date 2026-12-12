@@ -156,6 +156,26 @@ def main(argv=None):
                    help="anonymized counts only, no titles")
     p = sub.add_parser("correction-gold")
     p.add_argument("--out", help="private labeling pack file (detail text)")
+    p = sub.add_parser("thought-add"); p.add_argument("thought_type")
+    p.add_argument("text")
+    p.add_argument("--source", default="manual")
+    p.add_argument("--source-trust", type=float, default=1.0)
+    p.add_argument("--confidence", type=float, default=0.5)
+    p.add_argument("--item", type=int); p.add_argument("--decision", type=int)
+    p.add_argument("--correction", type=int)
+    p.add_argument("--domain", default="", help="comma-separated labels")
+    p.add_argument("--risk", default="", help="comma-separated labels")
+    p = sub.add_parser("thought-list"); p.add_argument("--type")
+    p.add_argument("--item", type=int); p.add_argument("--correction", type=int)
+    p.add_argument("--limit", type=int, default=50)
+    sub.add_parser("thought-stats")
+    p = sub.add_parser("thought-outcome"); p.add_argument("id", type=int)
+    p.add_argument("outcome"); p.add_argument("--detail", default="")
+    p.add_argument("--source", default="manual")
+    p.add_argument("--source-trust", type=float, default=1.0)
+    p = sub.add_parser("thought-backfill")
+    p.add_argument("--supervisor-log", help="markdown file to decompose")
+    p.add_argument("--premise-ledger", help="markdown file to decompose")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
     p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
@@ -377,6 +397,52 @@ def main(argv=None):
                 Path(args.out).write_text(json.dumps(
                     pack, indent=2, ensure_ascii=False))
             print(json.dumps(aggregate, indent=2))
+        elif args.cmd == "thought-add":
+            from . import thoughts
+            try:
+                tid, created = thoughts.add_thought(
+                    reg, args.thought_type, args.text, source=args.source,
+                    source_trust=args.source_trust,
+                    confidence=args.confidence, item_id=args.item,
+                    decision_id=args.decision, correction_id=args.correction,
+                    domain_labels=[s for s in args.domain.split(",") if s],
+                    risk_labels=[s for s in args.risk.split(",") if s],
+                    now=now)
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+            print(f"{'added' if created else 'already recorded'} "
+                  f"thought #{tid} [{args.thought_type}]")
+        elif args.cmd == "thought-list":
+            from . import thoughts
+            for t in thoughts.list_thoughts(
+                    reg, thought_type=args.type, item_id=args.item,
+                    correction_id=args.correction, limit=args.limit):
+                print(f"#{t['id']} [{t['thought_type']} w={t['weight']}] "
+                      f"{t['text'][:120]} <- {t['source']}")
+        elif args.cmd == "thought-stats":
+            from . import thoughts
+            print(json.dumps(thoughts.thought_stats(reg), indent=2))
+        elif args.cmd == "thought-outcome":
+            from . import thoughts
+            try:
+                oid, created = thoughts.record_thought_outcome(
+                    reg, args.id, args.outcome, detail=args.detail,
+                    source=args.source, source_trust=args.source_trust,
+                    now=now)
+            except ValueError as exc:
+                raise SystemExit(str(exc))
+            print(f"{'recorded' if created else 'already recorded'} "
+                  f"outcome #{oid} for thought #{args.id}: {args.outcome}; "
+                  f"weight {thoughts.thought_weight(reg, args.id)}")
+        elif args.cmd == "thought-backfill":
+            from . import thoughts
+            print(json.dumps(thoughts.backfill_thoughts(
+                reg,
+                supervisor_log_text=(Path(args.supervisor_log).read_text(
+                    encoding="utf-8") if args.supervisor_log else None),
+                premise_ledger_text=(Path(args.premise_ledger).read_text(
+                    encoding="utf-8") if args.premise_ledger else None),
+                now=now), indent=2))
         elif args.cmd == "decision-outcome":
             item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
             print(f"decision #{item['id']} outcome recorded")

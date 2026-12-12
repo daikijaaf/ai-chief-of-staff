@@ -147,6 +147,7 @@ with remaining gaps named. Positioning vs AI-CEO projects:
 | Hybrid extraction (rules first, LLM for missed/ambiguous) | Implemented, tested; measured precision 0.978 / recall 0.989 on the 209-line natural held-out set (LLM-generated, not real chat; docs/13) |
 | Missing-field proposals (due/owner/source with confidence + basis) | Implemented, tested (`propose-fields`); proposals never overwrite, weak ones are not auto-applied; confidence is judgment-calibrated, accuracy unmeasured |
 | Premise conflict flagging at ingestion + `premise-scan` | Implemented, tested; same keyword tripwire as the gate |
+| Thought-level ledger (premise/option/evidence/counterargument/decision/uncertainty units, weighted type/domain/risk labels, outcome-adjusted weights, backfill from corrections/decisions/logs) | Implemented in starter, tested (`thought-add/list/stats/outcome/backfill`); decomposing new reasoning into thoughts is the harness's job, weight adjustment from outcomes is bounded and small-N |
 | Autonomous company, market monitoring at scale | Design with runnable diagnosis/reporting core; not proof |
 | Live pilot | Day-one pilot running in the author's operation; findings folded back, outcome numbers not yet meaningful |
 

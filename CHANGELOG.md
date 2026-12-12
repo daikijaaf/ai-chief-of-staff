@@ -3,6 +3,28 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.18.0
+
+- Thought-level accumulation (`chief/thoughts.py`): reasoning is now
+  stored at one-thought level (premise / option / evidence /
+  counterargument / decision / uncertainty), append-only, each with
+  source, source trust, confidence, and links to item / decision /
+  correction. Weighted type/domain/risk labels follow the label
+  ledger conventions (one source one vote, human > supervisor >
+  auto, decay on read). Outcome assertions (correct / overturned /
+  corrected) adjust effective weight on read, bounded and
+  trust-scaled; history is never rewritten.
+- CLI: `thought-add`, `thought-list`, `thought-stats` (anonymized
+  aggregates only, no text), `thought-outcome`, `thought-backfill`.
+- Backfill decomposes existing corrections, decision-item meta,
+  premises, supervisor logs and premise-ledger markdown into thought
+  units; text copied from source records, idempotent. Pilot:
+  0 -> 96 thoughts (counterargument 36, premise 26, evidence 23,
+  uncertainty 6, option 3, decision 2), 364 label assertions,
+  11 corrected outcomes, mean weight 0.7336. Aggregates in
+  PILOT-METRICS; thought text stays in the private register.
+- Tests 101 -> 110, all passing. $0 API spend.
+
 ## 1.17.0
 
 - Semantic premise judge interface (`chief/strength.py`): pluggable

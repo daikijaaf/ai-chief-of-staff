@@ -263,3 +263,34 @@ question 0.164. Caveat: template-generated holdout is template-easy
 even with disjoint forms; this is an upper-bound regression layer,
 not field accuracy. Real-chat extraction remains unmeasured, and
 volume does not substitute for human-labeled gold data.
+
+## Thought-level accumulation (2026-12-12, v1.18.0, $0 API)
+
+Reasoning now accumulates at one-thought level, not only item/event
+level. Backfilled from records that already existed (11 corrections,
+2 decision items with why/options/premises/outcome meta, 15 seeded
+premises, supervisor review log, premise ledger document); text
+copied from source records, nothing invented; second backfill run
+added 0. Private register only; aggregates here.
+
+- Thoughts: 0 -> 96. By type: counterargument 36, premise 26,
+  evidence 23, uncertainty 6, option 3, decision 2.
+- Labels: 364 assertions (type 96, domain 176, risk 92), weighted,
+  one source one vote, human > supervisor > auto. Top domains:
+  decision-proxy 40, data-quality 33, premise 25, reporting 23,
+  prediction 23. Top risks: missing-fields 12, evidence-claim 10,
+  weights-learning 5, ungrounded-claim 4.
+- Outcomes: corrected 11 (the corrections themselves), correct 0,
+  overturned 0. Outcome-adjusted weights: mean 0.7336, min 0.42,
+  max 0.95; mean by type premise 0.8817, uncertainty 0.7075,
+  counterargument 0.7044, evidence 0.6635, option 0.5533,
+  decision 0.49.
+- Links: correction-linked 11, decision/item-linked 9.
+
+Honest limits: backfill decomposition is rule-based over existing
+prose, so thought boundaries are coarse; option/decision thoughts
+are few because only 2 proxy decisions were journaled as items;
+weights so far encode source trust and confidence priors plus 11
+correction outcomes, not learned quality. New reasoning must be
+recorded as thoughts by the harness going forward, or the ledger
+only grows by backfill.

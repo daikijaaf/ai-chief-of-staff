@@ -86,7 +86,7 @@ evidence-bound diagnosis scorecard, one-page board report).
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests   # 101 tests, stdlib only
+python3 -m unittest discover -s tests   # 110 tests, stdlib only
 ```
 
 ## What it deliberately does not do
