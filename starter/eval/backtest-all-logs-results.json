@@ -1,0 +1,25 @@
+{
+  "definition": "all logs/data inside Muse, anonymized aggregates only",
+  "inventory": {
+    "memory_files": 148,
+    "people_pages": 84,
+    "goal_files": 1433,
+    "goal_hidden_log_lines": 56715,
+    "items": 83,
+    "open": 82,
+    "thoughts": 318,
+    "predictions": 80,
+    "corrections": 12,
+    "media": 20,
+    "generated_lines": 2499984
+  },
+  "results": {
+    "queue_open_rate": 0.988,
+    "due_entered_rate": 0.181,
+    "prediction_resolved_strict": "2/80",
+    "real_chat_extraction": "unmeasured",
+    "paraphrase_caught": "0/10",
+    "psych_observations": 0
+  },
+  "verdict": "bookkeeping integrity proven; field intelligence unproven"
+}
