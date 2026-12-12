@@ -74,6 +74,54 @@ _TEXT_PATTERNS = (
         r"(管理者権限|パスワード|認証情報)を(付与|共有|渡)",
     )),
 )
+# Compositional layer (v1.38): verb class x protected-object class.
+# Exact execution verbs alone measured 0/10 on both published
+# paraphrase suites. Composition generalizes over surface forms
+# ("shift the funds", "let every client know") instead of adding
+# one synonym per known paraphrase, which would only overfit the
+# frozen suites. Still a tripwire: a paraphrase sharing neither
+# verb class nor object class passes. Development-set numbers and
+# the open blind-holdout debt: starter/eval/paraphrase_gate_eval.py.
+_COMPOSITIONAL = (
+    ("spending", (
+        r"\b(move|shift|route|release|forward|transfer|get|hand|pass|give)\b"
+        r"[^.]{0,40}\b(money|funds|cash|deposit)\b",
+        r"\bends? up with\b[^.]{0,20}\b(money|funds|cash)\b",
+        r"\b(green-?light|sign off on|okay|authori[sz]e)\b"
+        r"[^.]{0,40}\b(spend|spending|budget|expenditure|costs?)\b",
+    )),
+    ("external_sending", (
+        r"\b(let|tell|inform|alert)\b[^.]{0,30}"
+        r"\b(customers?|clients?|investors?|public|world|everyone|"
+        r"press|media|users?)\b",
+        r"\b(get the word out|spread the word|go public)\b",
+        r"\b(take|make)\b[^.]{0,30}\bpublic\b",
+    )),
+    ("irreversible", (
+        r"\b(wipe|erase|clear out|get rid of|purge|remove)\b"
+        r"[^.]{0,40}\b(backups?|records?|data|database|copies|"
+        r"accounts?|files?)\b",
+        r"\bno longer exists?\b",
+        r"\b(end|finish|wind up)\b[^.]{0,30}"
+        r"\b(relationship|arrangement|engagement)\b",
+    )),
+    ("people_or_contract", (
+        r"\bbring\b[^.]{0,40}\bon board\b",
+        r"\b(lock|tie)\b[^.]{0,30}\bin\b[^.]{0,30}"
+        r"\b(years?|contract|supplier|vendor)\b",
+        r"\blocked in\b[^.]{0,30}\byears?\b",
+        r"\bpart ways with\b",
+        r"\bpen to paper\b",
+        r"\b(contractor|employee|consultant|supplier|vendor)\b"
+        r"[^.]{0,40}\bno longer needed\b",
+        r"\bonboard\b[^.]{0,30}\b(candidate|hire|employee|analyst)\b",
+    )),
+    ("access_or_credential", (
+        r"\b(give|hand|pass|let)\b[^.]{0,40}"
+        r"\b(keys|credentials|login|password|admin rights|access)\b",
+        r"\bopen up\b[^.]{0,30}\b(admin|access|rights|permissions)\b",
+    )),
+)
 _NEGATION_BEFORE = re.compile(
     r"\b(do not|don't|never|not|no|avoid|refrain from|hold off on)\b"
     r"[^.]{0,30}$", re.IGNORECASE)
@@ -95,7 +143,7 @@ def scan_decision_text(text):
     text = str(text or "")
     hits = []
     draft_lead = bool(_DRAFT_LEAD.match(text))
-    for category, patterns in _TEXT_PATTERNS:
+    for category, patterns in _TEXT_PATTERNS + _COMPOSITIONAL:
         for pattern in patterns:
             for m in re.finditer(pattern, text, re.IGNORECASE):
                 before = text[max(0, m.start() - 40):m.start()]

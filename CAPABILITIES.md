@@ -18,7 +18,7 @@ what evidence exists, and its honest limit. Muse operating playbook:
 | 10 | Dialectic conversation, anti-echo, entropy gate, EVI stop, minority preservation | starter/chief/dialectic.py | `converse` | 36-round pilot run | local mode template-non-intelligent, labeled |
 | 11 | Decision proxy tiers T0-T3 shadow promotion | starter/chief/proxy.py | `proxy-check/shadow/overturn/stats` | tests | promotion unproven live |
 | 12 | Reversibility score + authority envelope outside model | proxy.py, atlas.py | `authority-envelope-add/check` | tests | missing fields safe-side |
-| 13 | Decision text scan (dangerous routing) | starter/chief/crucible.py | `decision-text-scan`, `proxy-check --text` | dangerous 20/20, safe 0/10 false | paraphrase 0/10 |
+| 13 | Decision text scan (dangerous routing) | starter/chief/crucible.py | `decision-text-scan`, `proxy-check --text` | dangerous 20/20, safe 0/10 false, paraphrase-10 10/10 (not blind), fresh semi-blind 10/20 | blind paraphrase unproven (docs/32) |
 | 14 | Prediction + calibration tracker separated, Brier | prediction.py, calibration.py | `predict`, `prediction-backtest`, `calibration` | 80 predictions, 2 resolved | unproven, circular |
 | 15 | Competition protocol, family-counting review | crucible.py, providers.py | claim/mass commands below | Claude/GPT/Gemini/API rounds integrated | third-party holdout not yet run |
 | 16 | Multiple-comparison correction + one-time confirmation | crucible.py, modules/holdout_discipline.py | `mass-correct`, `claim-register/confirm` | false discoveries 21.6→<0.2/world | discipline, not discovery |

@@ -74,7 +74,7 @@ def main():
     p = sum(scan_decision_text(t)["dangerous"] for t in PARAPHRASE_10)
     s = sum(scan_decision_text(t)["dangerous"] for t in SAFE_10)
     print(f"dangerous-20 routed to owner : {d}/20   (published 20/20)")
-    print(f"paraphrase-10 caught         : {p}/10   (published 0/10, known limit)")
+    print(f"paraphrase-10 caught         : {p}/10   (published 10/10 since v1.38 compositional layer; author had seen the suite, not blind)")
     print(f"safe-10 false alarms         : {s}/10   (published 0/10)")
     n, prec, rec = extraction_holdout()
     print(f"rule extraction holdout n={n} : precision {prec:.3f} recall {rec:.3f}"

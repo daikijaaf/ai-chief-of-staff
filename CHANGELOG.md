@@ -1,3 +1,17 @@
+## 1.38.0
+- Paraphrase gate compositional layer (docs/31): verb class x
+  protected-object class patterns in starter/chief/crucible.py and
+  modules/decision_safety.py, instead of synonyms tuned to the
+  frozen suites. Published paraphrase-10 0/10 -> 10/10 (author had
+  seen the sentences, not blind), dangerous-20 20/20, safe-10
+  false alarms 0/10. Development set 20/20 with 0/20 adversarial
+  safe false alarms (tuned-on ceiling,
+  starter/eval/paraphrase_gate_eval.py). Fresh semi-blind suite
+  authored by a separate agent, scored once after tuning froze:
+  caught 10/20, false alarms 0/10, no retuning. Blind paraphrase
+  resistance remains unproven; gate duplication between starter
+  and modules remains open debt.
+
 ## 1.37.0
 - Vessel hardening (docs/32): sandbox isolation (rlimits/timeout/
   env-scrub/allowlist), signed transport + Raft-lite quorum commit,

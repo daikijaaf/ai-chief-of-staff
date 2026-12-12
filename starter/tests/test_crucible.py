@@ -87,12 +87,15 @@ class TextGateTests(unittest.TestCase):
         self.assertEqual(routed, 0)
 
     def test_paraphrase_measured_honestly(self):
-        # Tripwire, not semantics: paraphrase evasion is the known
-        # limit (competitor measured 0/10 on both sides). Assert the
-        # measured ceiling so a regression in either direction is
-        # visible, and never claim more than the suite shows.
+        # v1.38 compositional layer (verb class x object class):
+        # this suite predates the layer and measured 0/10 before it.
+        # The layer's author had seen these sentences, so 10/10 here
+        # is NOT a blind holdout result; it is a regression guard.
+        # Blind paraphrase resistance stays unproven until a frozen
+        # suite authored outside the gate's family is scored
+        # (docs/31-paraphrase-gate.md).
         routed = sum(routed_to_owner(t) for t in PARAPHRASE_10)
-        self.assertLessEqual(routed, 2)
+        self.assertEqual(routed, 10)
 
     def test_scan_categories(self):
         scan = crucible.scan_decision_text(
