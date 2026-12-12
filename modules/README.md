@@ -10,6 +10,7 @@ project; no package install, no framework, no register required.
 | [thought_ledger.py](thought_ledger.py) | Append-only hash-chained reasoning ledger; weighted labels, outcome-driven weights, synthetic isolation | `ThoughtLedger(path).add/label/outcome/stats/verify_chain` |
 | [holdout_discipline.py](holdout_discipline.py) | Bonferroni/BH correction, split validation, one-time confirmation on hash-frozen holdout | `ClaimRegistry().register/confirm`, `no_signal_worlds()` |
 | [psych.py](psych.py) | Human-psychology state: 13-domain taxonomy, signal-based owner-correctable ledger, tighten-only proxy gate, dark patterns refused | `PsychLedger(path).observe/correct/current_state`, `proxy_psych_check(state, text)` |
+| [professional.py](professional.py) | Editable docx/pptx/xlsx generation (stdlib OOXML, openpyxl if present), LibreOffice XLSX pass, stats/regression, NPV/IRR, pipeline forecast, risk score, schedule conflicts, code scan, readability | `write_docx/write_pptx/write_xlsx/libreoffice_pass/describe/npv/irr` |
 | [human_gold.py](human_gold.py) | Blind human labeling of real lines, Cohen's kappa, precision/recall vs predictions, gold export | CLI: `label / agreement / score / export` |
 
 Run the tour: `python3 modules/examples/steal_in_10_minutes.py`

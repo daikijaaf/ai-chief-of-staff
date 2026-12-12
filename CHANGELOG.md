@@ -1,3 +1,22 @@
+## 1.30.0
+- Skills registry expansion: 76 new skills (professional incl.
+  Excel/Word/PowerPoint with LibreOffice XLSX pass and slide rules,
+  coding, data science; full company operation incl. sales/CRM;
+  negotiation/crisis/ethics/relationships/physical-world/learning/
+  memory/tool-creation/self-modification/owner-evaluation/succession/
+  multilingual/accessibility/sustainability; human layers incl.
+  science, philosophy, art, humor, health non-clinical, family,
+  policy, personal finance with no autonomous trading; fundamental
+  layers incl. causality, uncertainty, self-model, meta-learning;
+  governance incl. corrigibility, audit, red team, privacy, disaster
+  resilience). Each: workflow, quality gates, metrics, standing
+  stops, honest runnable-vs-playbook status. Gaps marked: robotics
+  no implementation, formal verification property tests only.
+- modules/professional.py runnable helpers (docx/pptx/xlsx OOXML,
+  LibreOffice pass, stats, NPV/IRR, pipeline, risk, conflicts, code
+  scan) with tests. CAPABILITIES rows 35-41; Muse skill updated.
+- Taxonomy completeness premise attacked and fell; registry open.
+
 ## 1.29.0
 - Consolidation: CAPABILITIES.md map (34 capabilities), media ingestion X/TikTok/Yahoo (media-ingest/media-stats), Muse skill playbook in repo + local custom skill.
 

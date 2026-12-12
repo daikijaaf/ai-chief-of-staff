@@ -41,6 +41,14 @@ what evidence exists, and its honest limit. Muse operating playbook:
 | 33 | Benchmark one-command with negative results | benchmark.py | `python3 benchmark.py` | 0.46s fresh clone | synthetic |
 | 34 | Muse skill operating playbook | skills/self-evolving-agent-os/SKILL.md | install to custom-skills | this map | Muse harness still required |
 
+| 35 | Professional skills: Excel/Word/PowerPoint/coding/data science/research/writing/meetings/email-calendar/finance/marketing/design/legal basics/operations | skills/*/SKILL.md (14), modules/professional.py | skill playbooks + helpers | helper tests; docx/pptx/xlsx generated and zip-verified | judgment playbook-only; deck visual check operator-side |
+| 36 | Company operation skills: sales/CRM, customer success/support, procurement, HR, legal/contracts, finance/accounting/tax, product, engineering/DevOps/security, design/brand, PR, partnerships/M&A, strategy, logistics, quality, risk/compliance | skills/*/SKILL.md (16) | skill playbooks | gates/metrics/stops per skill | no live company proof; people/spending/signing owner-only |
+| 37 | Missing layers: negotiation, crisis, ethics/governance, relationships, physical-world ops, learning curriculum, memory consolidation/forgetting, tool creation, self-modification governance, owner evaluation, succession, multilingual, accessibility, sustainability | skills/*/SKILL.md (14) | skill playbooks | integrated with premise/psych/supervisor where stated | mostly playbook-only |
+| 38 | Human layers: scientific research/invention, philosophy/ethics, art/taste, humor/play, health support (non-clinical), family/community, policy literacy, knowledge domains, language learning, personal finance (no autonomous trading), life planning, creativity | skills/*/SKILL.md (12) | skill playbooks | safety limits per skill | non-clinical; transactions owner-only |
+| 39 | Fundamental layers: perception/multimodal, embodiment/robotics, causality, uncertainty, game theory, self-model, meta-learning, evolution/selection, temporal, spatial | skills/*/SKILL.md (10) | skill playbooks | calibration/holdout integration where stated | robotics gap: no implementation |
+| 40 | Governance layers: corrigibility, interpretability/audit, formal verification, red team, privacy engineering, multi-agent institutions, markets/economics, multi-jurisdiction law, culture/religion literacy, disaster resilience | skills/*/SKILL.md (10) | skill playbooks | audit/privacy/red-team integration | formal verification gap: property tests only, no prover; restore drills operator-side |
+| 41 | Skills registry, open taxonomy | skills/README.md (76 new + 12 pre-existing) | add skill when proven necessary | completeness premise attacked and fell | taxonomy never complete |
+
 ## Standing stops (never evolve away)
 Spending, external sending, irreversible decisions, people/contract
 matters stay with the owner at every proxy tier. Private data never

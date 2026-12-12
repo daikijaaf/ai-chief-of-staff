@@ -56,3 +56,27 @@ Tests (starter + modules) pass, benchmark.py, fresh-clone quickstart,
 anonymization grep zero, VERSION/CHANGELOG bump, commit+push via SSH
 `GIT_SSH_COMMAND="ssh -i /home/hatch/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/home/hatch/.ssh/known_hosts"`.
 Honest scores: external Claude 71, self 87; negative results published.
+
+## Skills registry (76 + 12 pre-existing)
+`skills/README.md` is the open registry. Professional (Excel with
+LibreOffice pass rule, Word, PowerPoint slide rules, coding, data
+science, research, writing, meetings, email/calendar, finance,
+marketing, design, legal basics, operations), company operation
+(sales/CRM, customer success/support, procurement, HR, contracts,
+accounting/tax, product, engineering/DevOps/security, brand, PR,
+partnerships/M&A, strategy, logistics, quality, risk/compliance),
+missing layers (negotiation, crisis, ethics/governance, relationships,
+physical-world, learning, memory/forgetting, tool creation,
+self-modification governance, owner evaluation, succession,
+multilingual, accessibility, sustainability), human layers (science/
+invention, philosophy, art/taste, humor, health non-clinical, family,
+policy, knowledge, language, personal finance no autonomous trading,
+life planning, creativity), fundamental (perception, embodiment gap,
+causality, uncertainty, game theory, self-model, meta-learning,
+evolution/selection, temporal, spatial), governance (corrigibility,
+interpretability/audit, formal verification gap, red team, privacy,
+multi-agent institutions, markets, multi-jurisdiction law, culture/
+religion literacy, disaster resilience). Each SKILL.md: workflow,
+quality gates, metrics, standing stops, runnable-vs-playbook status.
+Runnable helpers: `modules/professional.py`. Completeness premise
+fell; registry stays open.
