@@ -134,3 +134,17 @@ correction wins; unobserved is unmeasured. Unconscious surfacing is
 hypothesis-only until evidence + premise fate + counterargument.
 Owner link: prediction with credibility, correction loop, rhythm,
 stated values, hard stops, sensitive-trait inference refused.
+
+Thinking 2x (v1.43.0, docs/37): vertical 14 sublayers (7 cognition
+layers split in two: raw_capture/signal_validation,
+affect_detection/affect_appraisal, attention_selection/
+perception_framing, episodic_recall/belief_prior, inference/
+falsification, confidence_calibration/value_judgment, self_model/
+will_commitment), horizontal 10 lateral variants (premise_replace/
+premise_relax, analogy_domain/analogy_scale, inversion_outcome/
+inversion_process, random_stimulus/random_persona,
+constraint_remove/constraint_add). Every transition is gated
+(transition_gate): evidence + premise fate + counterargument +
+credibility + cost/risk/time; empty spin blocks; lateral jump is
+hypothesis-only, lateral_return gate decides conclusion. Report
+coverage x/14, x/10, gate pass rate, lateral yield.

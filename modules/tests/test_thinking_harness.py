@@ -64,3 +64,85 @@ class T(unittest.TestCase):
     def test_prompt(self):
         p = deep_prompt("定義"); self.assertIn("premise fates", p)
 if __name__ == "__main__": unittest.main()
+
+from modules.thinking_harness import (VERTICAL_14, LATERAL_10,
+    PROCEDURE_10_SUB, transition_gate, traverse_plan_2x,
+    frame_coverage_2x)
+
+FULL = {"evidence":"measured 10/20","premise_fate":"survived",
+        "counterargument":"complexity cost","credibility":0.6,
+        "cost_risk_time":{"cost":5,"risk":0.3,"time_estimate":10},
+        "new_evidence":True}
+
+class T2x(unittest.TestCase):
+    def test_shape_14x10(self):
+        self.assertEqual(len(VERTICAL_14), 14)
+        self.assertEqual(len(LATERAL_10), 10)
+        parents = [p for _,p,_,_,_ in VERTICAL_14]
+        for par in ("signal","affect","perception","memory",
+                    "cognition","metacognition","identity"):
+            self.assertEqual(parents.count(par), 2, par)
+        lparents = [p for p,_ in LATERAL_10.values()]
+        for par in LATERAL_MOVES:
+            self.assertEqual(lparents.count(par), 2, par)
+        self.assertTrue(all(1 <= s <= 14
+                            for _,s in PROCEDURE_10_SUB))
+    def test_gate_blocks_missing(self):
+        g = transition_gate({"evidence":"e"}, "inference",
+                            "falsification")
+        self.assertFalse(g["passed"]); self.assertEqual(
+            g["status"], "blocked")
+        for k in ("premise_fate","counterargument","credibility",
+                  "cost_risk_time"):
+            self.assertIn(k, g["missing"])
+    def test_gate_passes_full(self):
+        g = transition_gate(FULL, "inference", "falsification")
+        self.assertTrue(g["passed"], g["missing"])
+        r = transition_gate(FULL, "analogy_domain", "inference",
+                            kind="lateral_return")
+        self.assertEqual(r["status"], "conclusion-eligible")
+    def test_gate_credibility_and_crt(self):
+        bad = dict(FULL, credibility=1.5)
+        self.assertIn("credibility_range",
+            transition_gate(bad,"a","b")["missing"])
+        bad2 = dict(FULL, cost_risk_time={"cost":1})
+        self.assertIn("cost_risk_time_fields",
+            transition_gate(bad2,"a","b")["missing"])
+    def test_empty_spin_blocks(self):
+        stale = dict(FULL, new_evidence=False)
+        g = transition_gate(stale, "a", "b",
+                            cycles_without_evidence=2)
+        self.assertIn("empty_spin", g["missing"])
+        self.assertFalse(g["passed"])
+    def test_lateral_jump_hypothesis_only(self):
+        g = transition_gate({"premise_named":"x"}, "belief_prior",
+                            "premise_replace", kind="lateral_jump")
+        self.assertTrue(g["passed"])
+        self.assertEqual(g["status"], "hypothesis")
+    def test_traverse_2x(self):
+        calm = traverse_plan_2x("x", credibility=0.9,
+                                uncertainty=0.1)
+        self.assertEqual(calm["vertical_layers"], 14)
+        self.assertEqual(calm["lateral_moves"], 10)
+        lat = [t for t in calm["traversal"] if t["lateral"]]
+        self.assertEqual([t["lateral"] for t in lat],
+                         ["premise_replace"])
+        stuck = traverse_plan_2x("x", credibility=0.3,
+                                 uncertainty=0.8)
+        moves = {t["lateral"] for t in stuck["traversal"]
+                 if t["lateral"]}
+        self.assertEqual(len(moves), 6)
+        self.assertTrue(all(t["gate_in"]["requires"]
+                            for t in stuck["traversal"]))
+        self.assertTrue(all(t["return_gate"] for t in
+                            stuck["traversal"] if t["lateral"]))
+    def test_coverage_2x(self):
+        trace = [{"sublayer": i+1, "lateral": m,
+                  "procedure": "inventory", "gate_passed": i % 2 == 0,
+                  "lateral_outcome": "fallen"}
+                 for i, m in enumerate(LATERAL_10)]
+        cov = frame_coverage_2x(trace)
+        self.assertEqual(cov["vertical"], "10/14")
+        self.assertEqual(cov["lateral"], "10/10")
+        self.assertEqual(cov["gate_pass"], "5/10")
+        self.assertTrue(cov["lateral_stop"])

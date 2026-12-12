@@ -1,3 +1,14 @@
+## 1.43.0
+- Thinking 2x (docs/37): vertical 14 sublayers (each of 7 cognition
+  layers split in two, named question + failure mode), horizontal
+  10 lateral variants (each of 5 moves split in two), gates at
+  every transition (evidence + premise fate + counterargument +
+  credibility + cost/risk/time; empty spin blocks; lateral jump
+  hypothesis-only, return gate decides conclusion).
+  traverse_plan_2x / transition_gate / frame_coverage_2x in
+  modules/thinking_harness.py. Field proof pending: no trace data
+  yet that 14x10+gates beats 7x5.
+
 ## 1.42.0
 - Pseudo body, emotion, unconscious created pseudo-functionally and
   woven into the 7-layer cognition model (docs/36,
