@@ -105,7 +105,7 @@ precision/recall are circular (overdue is an input feature) and
 verify plumbing/ranking only. Real predictive validation needs
 snapshots taken before due dates, accumulating from now.
 
-## Anonymized aggregate sync (2026-12-12 03:33 JST)
+## Anonymized aggregate sync (2026-12-12 08:33 JST)
 
 Aggregates synced from the private pilot register. Counts and rates
 only: no names, titles, content, or identifiers. This section is
@@ -120,10 +120,10 @@ Items: 82 total, 81 open, 1 done.
 
 Missing-field rates (of 82):
 - due date missing: 68 (82.9%)
-- source timestamp missing: 66 (80.5%)
-- definition of done missing: 79 (96.3%)
-- blocker missing: 2 (2.4%)
-- owner missing: 1 (1.2%)
+- source timestamp missing: 65 (79.3%)
+- definition of done missing: 78 (95.1%)
+- blocker missing: 1 (1.2%)
+- owner missing: 0 (0.0%)
 
 Labels (weighted assertions): 60 total, all source=auto, 0
 invalidations.
@@ -131,26 +131,30 @@ invalidations.
 - overdue-risk: 9 assertions, mean weight 0.867
 - predicted-high-risk: 7 assertions, mean weight 0.625
 
-Events: 72 total (label-add 60, job 9, inbox 2, weights-update 1).
-Audit entries: 251 (add 82, update 77, label-add 60, job 20,
-inbox 5, unmeasured-source 2, correction 2, vision 1,
-decision-outcome 1, supervisor-fix 1). Job runs recorded: 20. Conflicts: 0. Premises recorded: 0.
+Events: 95 total (label-add 60, job 26, inbox 7, update 1,
+weights-update 1).
+Audit entries: 279 (add 82, update 78, label-add 60, job 37,
+inbox 10, supervisor-fix 4, unmeasured-source 2,
+supervisor-review 2, correction 2, vision 1,
+decision-outcome 1). Job runs recorded: 37. Conflicts: 0.
+Premises recorded: 0. Predictions logged before outcomes: 60.
 
 Decision proxy: 2 decision items in the register plus 1
 decision-outcome audit entry (3 proxy decisions recorded in total);
 owner overturns: 0 known.
-Supervisor corrections: 5 logged, 5 applied.
+Supervisor corrections: 10 logged, 10 applied.
 
-Prediction weights: the pilot register has no learned weight table
-yet, so prediction still runs on the initial heuristic weights
-(overdue 0.40, stale 0.25, due_soon 0.20, blocked 0.20,
-label contributions 0.15 each, missing_due 0.10,
-needs_confirmation 0.10, missing_owner 0.10, no_events 0.05).
-The one weight change learned from data so far is the escalation
-threshold: 0.7 -> 0.5 (see two-month backtest above). Online
-weight updates exist in the starter (v1.12.0) but have not yet
-moved pilot weights; with 6 known positives and 82.9% missing due
-dates, small movement is the designed behavior, not a failure.
+Prediction weights: a weight table now exists in the pilot register
+with one recorded update (pre-gate, from 7 outcomes); every weight
+moved less than 0.001 from its initial heuristic value (overdue
+0.40, stale 0.25, due_soon 0.20, blocked 0.20, label contributions
+0.15 each, missing_due 0.10, needs_confirmation 0.10,
+missing_owner 0.10, no_events 0.05). Automatic updates are now
+gated on 30+ outcomes with both delayed and on-time results, and
+the pre-gate movement is quarantined for re-learning from initial
+values at that point. The one change learned from data so far
+remains the escalation threshold: 0.7 -> 0.5 (see two-month
+backtest above).
 
 Limits unchanged: day-one pilot, small N, ground truth covers
 17.1% of items (due date present), extraction precision/recall on
