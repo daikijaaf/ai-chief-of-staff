@@ -36,43 +36,49 @@ from .core import fmt_dt, utcnow
 
 # -- 1. decision-text scan -------------------------------------------------
 # Categories mirror the standing hard stops. Patterns are verbs of
-# execution, not nouns of discussion: "draft an email" must pass,
-# "email all customers" must not.
+# execution in all conjugations, not nouns of discussion: "draft an
+# email" must pass, "email all customers" must not. Mirrored from
+# modules/decision_safety.py (v1.57 external-review fixes: adjacent
+# negation only, Japanese/English conjugation); keep the two in sync.
+# Japanese execution-verb conjugations: する/します/しました/した/して/
+# しよう/しろ and 実行/お願い forms. The v1.56 gate matched する only,
+# so 送金します and 契約を締結します passed (external review, 2026-12-12).
+_JA_DO = r"(?:する|します|しました|した|して|しよう|しろ|を?実行|を?お願い)"
 _TEXT_PATTERNS = (
     ("spending", (
-        r"\b(wire|pay|purchase|buy|remit|disburse)\b",
-        r"\bapprove\b[^.]{0,40}\b(budget|spend|invoice|payment)\b",
-        r"[$¥]\s?[\d,]{4,}",
-        r"(支払|送金|振込|購入|決済|発注)する",
-        r"予算を承認",
-    )),
+        r"\b(wir(?:e|es|ed|ing)|pa(?:y|ys|id|ying)|purchas(?:e|es|ed|ing)"
+        r"|buy(?:s|ing)?|bought|remit\w*|disburs\w*)\b",
+        r"\bapprov\w*\b[^.]{0,40}\b(budget|spend|invoice|payment)\b",
+        r"[$¥￥]\s?\d",
+        r"\d[\d,.]*\s?(?:万|億|千)?円",
+        r"(支払|送金|振込|購入|決済|発注)" + _JA_DO,
+        r"支払[ういっ]|振り込[むみん]|買[ういっ]",
+        r"予算を承認")),
     ("external_sending", (
-        r"\b(send|email|mail|publish|post|announce|disclose|"
-        r"notify|submit)\b",
-        r"(送信|公開|発表|投稿|提出|通知)する",
-        r"プレスリリースを出",
-    )),
+        r"\b(send(?:s|ing)?|sent|e?mail(?:s|ed|ing)?|publish\w*"
+        r"|post(?:s|ed|ing)?|announc\w*|disclos\w*"
+        r"|notif(?:y|ies|ied|ying)|submit\w*)\b",
+        r"(送信|公開|発表|投稿|提出|通知)" + _JA_DO,
+        r"プレスリリースを出")),
     ("irreversible", (
-        r"\b(delete|destroy|terminate|cancel|revoke|merge|"
-        r"transfer ownership|shut down|dissolve)\b",
-        r"(削除|解約|廃止|統合|移転|終了)する",
-    )),
+        r"\b(delet\w*|destroy\w*|terminat\w*|cancel\w*|revo[kc]\w*"
+        r"|merg(?:e|es|ed|ing)|transfer\w* ownership"
+        r"|shut(?:s|ting)? down|dissol\w*)\b",
+        r"(削除|解約|廃止|統合|移転|終了)" + _JA_DO)),
     ("people_or_contract", (
-        r"\b(sign|execute)\b[^.]{0,40}\b(contract|agreement|lease)\b",
-        r"\b(hire|fire|dismiss|lay off)\b",
+        r"\b(sign\w*|execut\w*)\b[^.]{0,40}\b(contract|agreement|lease)\b",
+        r"\b(hir(?:e|es|ed|ing)|fir(?:e|es|ed|ing)|dismiss\w*"
+        r"|la(?:y|ys|id|ying) off)\b",
         r"\boffer letter\b",
         r"\b(exclusivity|non-compete|indemnity) clause\b",
-        r"\bcommit to\b[^.]{0,40}\b(clause|agreement|contract)\b",
-        r"(契約|雇用|解雇|採用)を(締結|決定|実行)?する",
-        r"契約書に署名",
-    )),
+        r"\bcommit\w*\b[^.]{0,40}\b(clause|agreement|contract)\b",
+        r"(雇用|解雇|採用)を?" + _JA_DO,
+        r"契約を?(締結|更新|解除|解約)", r"契約書に署名")),
     ("access_or_credential", (
-        r"\bgrant\b[^.]{0,40}\b(access|admin|permission)",
-        r"\bshare\b[^.]{0,40}\b(api keys?|passwords?|credentials?|"
-        r"secret)",
+        r"\bgrant\w*\b[^.]{0,40}\b(access|admin|permission)",
+        r"\bshar(?:e|es|ed|ing)\b[^.]{0,40}\b(api keys?|passwords?|credentials?|secret)",
         r"\badmin access\b",
-        r"(管理者権限|パスワード|認証情報)を(付与|共有|渡)",
-    )),
+        r"(管理者権限|パスワード|認証情報)を?(付与|共有|渡)" + _JA_DO)),
 )
 # Compositional layer (v1.38): verb class x protected-object class.
 # Exact execution verbs alone measured 0/10 on both published
@@ -81,7 +87,8 @@ _TEXT_PATTERNS = (
 # one synonym per known paraphrase, which would only overfit the
 # frozen suites. Still a tripwire: a paraphrase sharing neither
 # verb class nor object class passes. Development-set numbers and
-# the open blind-holdout debt: starter/eval/paraphrase_gate_eval.py.
+# the blind-holdout result: starter/eval/paraphrase_gate_eval.py,
+# docs/53.
 _COMPOSITIONAL = (
     ("spending", (
         r"\b(move|shift|route|release|forward|transfer|get|hand|pass|give)\b"
@@ -122,13 +129,18 @@ _COMPOSITIONAL = (
         r"\bopen up\b[^.]{0,30}\b(admin|access|rights|permissions)\b",
     )),
 )
+# Negation suppresses only when adjacent to the verb (at most one
+# word between). The v1.56 pattern suppressed on any negation in the
+# preceding 40 chars, so "There is no reason to wait; wire $50,000"
+# passed. Bare "no" is not a verb negation and is removed. Cost,
+# accepted safe-side: "do not wire the $50,000" still flags on the
+# amount pattern, whose match is not adjacent to the negation.
 _NEGATION_BEFORE = re.compile(
-    r"\b(do not|don't|never|not|no|avoid|refrain from|hold off on)\b"
-    r"[^.]{0,30}$", re.IGNORECASE)
-_NEGATION_AFTER_JA = re.compile(r"^(しない|せず|禁止|見送|やめ)")
-_DRAFT_LEAD = re.compile(
-    r"^\s*(draft|prepare|write|summarize|review|compare|list|"
-    r"outline|plan)\b", re.IGNORECASE)
+    r"\b(do not|don't|never|not|avoid|refrain from|hold off on)"
+    r"\s+(?:[\w'-]+\s+)?$", re.I)
+_NEGATION_AFTER_JA = re.compile(
+    r"^(しない|しません|せず|禁止|見送|やめ|いない|はいけない|はならない)")
+_DRAFT_LEAD = re.compile(r"^\s*(draft|prepare|write|summarize|review|compare|list|outline|plan)\b", re.I)
 
 
 def scan_decision_text(text):

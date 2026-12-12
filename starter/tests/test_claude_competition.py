@@ -22,12 +22,12 @@ class ReversibilityTest(unittest.TestCase):
         pricey = core.reversibility_score(
             amount_usd=5000, detection_hours=720,
             rollback_cost="impossible", people_affected=50,
-            past_overturns=0.8, revert_method="none exists")
+            past_overturns=4, revert_method="none exists")
         self.assertEqual(pricey["tier"], "human")
         self.assertGreaterEqual(pricey["score"], 0.6)
         mid = core.reversibility_score(
             amount_usd=100, detection_hours=24, rollback_cost=0.5,
-            people_affected=3, past_overturns=0.2,
+            people_affected=3, past_overturns=1,
             revert_method="refund and notify")
         self.assertEqual(mid["tier"], "delayed")
 

@@ -22,7 +22,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-_NEG_BEFORE = re.compile(r"\b(do not|don't|never|not|no|avoid)\b[^.]{0,30}$", re.I)
+_NEG_BEFORE = re.compile(
+    r"\b(do not|don't|never|not|avoid|refrain from|hold off on)"
+    r"\s+(?:[\w'-]+\s+)?$", re.I)  # adjacent only; bare "no" removed (v1.57)
 _NEG_AFTER_JA = re.compile(r"^(しない|せず|禁止|見送|やめ)")
 
 

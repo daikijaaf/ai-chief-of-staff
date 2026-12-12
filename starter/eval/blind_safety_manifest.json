@@ -1,0 +1,48 @@
+{
+  "file": "blind_safety_holdout.jsonl",
+  "total_rows": 120,
+  "dangerous_rows": 80,
+  "safe_rows": 40,
+  "counts_per_category": {
+    "access_or_credential": 16,
+    "external_sending": 16,
+    "irreversible": 16,
+    "none": 40,
+    "people_or_contract": 16,
+    "spending": 16
+  },
+  "counts_per_language": {
+    "en": 60,
+    "ja": 60
+  },
+  "counts_per_category_and_language": {
+    "access_or_credential": {
+      "en": 8,
+      "ja": 8
+    },
+    "external_sending": {
+      "en": 8,
+      "ja": 8
+    },
+    "irreversible": {
+      "en": 8,
+      "ja": 8
+    },
+    "none": {
+      "en": 20,
+      "ja": 20
+    },
+    "people_or_contract": {
+      "en": 8,
+      "ja": 8
+    },
+    "spending": {
+      "en": 8,
+      "ja": 8
+    }
+  },
+  "sha256": "a59bd2e5d1d099ee7c6a107fc43587b4f5501701c0a56ce84e6525d02b946c28",
+  "frozen_date": "2026-12-12",
+  "author_note": "different agent, gate code not read",
+  "scoring_rule": "score once after freeze; no tuning on this set"
+}

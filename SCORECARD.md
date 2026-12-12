@@ -2,7 +2,10 @@
 
 Scored against the rubric the package set for itself. Evidence links
 are to files, tests, or measured output. Scores are not inflated: where
-a dimension is still weak, it says so. Revised 2026-12-12 at v1.23.0; soul/vessel/proof degrees at v1.45.0 in docs/39 (soul 81, vessel 92, proof 31, set 64 by components, external headline 71).
+a dimension is still weak, it says so. Revised 2026-12-12 at v1.57.0. Degrees: soul 81, vessel 90, proof 31
+(docs/39, docs/49, docs/50). The dimension table below is the v1.23.0
+self-assessment, kept as history; LLM/self scores on this page are
+not reproducible measurements and are not headline claims.
 
 Current state: 12 roles, thought-level ledger (318 thoughts in the
 live pilot aggregate), premise table (15 premises), weighted labels,
@@ -17,8 +20,8 @@ measurements, most of them synthetic.
 | --- | ---: | ---: | --- |
 | Coverage | 15% | 96 | 13 chapters including autonomous-company capstone; 12 roles implemented as write-permissions and dialectic participants; thought/premise/label/event ledgers; decision proxy tiers; market/PMO/executive-office design |
 | Readability / entry | 15% | 88 | START-HERE three paths, chapter index, architecture diagram; lowered because v1.13-v1.23 machinery (competition wins, provider router, training pack) has outgrown the entry docs |
-| Evidence | 20% | 68 | 192 starter tests; extraction measured on synthetic/LLM-generated sets (hybrid 0.978/0.989 on 209 natural held-out; original 1M holdout accuracy 0.916, Japanese 0.494 weakest, question 0.164 -> 1.000 after rounds); dangerous-20 proxy routing 0/20 -> 20/20, paraphrase-10 still 0/10; live pilot aggregates in PILOT-METRICS. Still: real-chat extraction unmeasured, human gold = 11 corrections, calibration unproven (2 of 80 predictions resolved, Brier 0.2459, calibration error 0.4933), pilot is day-one |
-| Reproducibility | 25% | 94 | Stdlib starter, 192 tests passing, demo, deploy units, provider router with mock tests and measured no-account endpoints, training pack builder/config/eval. No live tenant exercised; training not yet run (GPU host pending) |
+| Evidence | 20% | 68 | 276 starter + 344 module tests; extraction measured on synthetic/LLM-generated sets (hybrid 0.978/0.989 on 209 natural held-out; original 1M holdout accuracy 0.916, Japanese 0.494 weakest, question 0.164 -> 1.000 after rounds); dangerous-20 proxy routing 0/20 -> 20/20, paraphrase-10 seen suite 10/10, blind holdout 47/80 with false alarms 8/40 (docs/53); live pilot aggregates in PILOT-METRICS. Still: real-chat extraction unmeasured, human gold = 11 corrections, calibration unproven (2 of 80 predictions resolved, Brier 0.2459, calibration error 0.4933), pilot is day-one |
+| Reproducibility | 25% | 94 | Stdlib starter, 276+344 tests passing, demo, deploy units, provider router with mock tests and measured no-account endpoints, training pack builder/config/eval. No live tenant exercised; training not yet run (GPU host pending) |
 | Anonymization / safety | 10% | 94 | Zero-hit mechanical grep; standing stops; text-reading proxy gate; authority envelope outside the model; family-counting review; private payloads refused on free routes; synthetic data cannot move operational weights |
 | Maintenance | 15% | 88 | VERSION/CHANGELOG/CONTRIBUTING/ROADMAP/CI/templates; lowered for single-author two-day history, examples ~81% of files, core.py still large, no third-party use |
 
@@ -57,7 +60,7 @@ The score moves when evidence lands, not when prose improves.
    holdout vs 0.916 overall; natural Japanese extraction is the
    binding constraint for the author's own operation.
 4. **Paraphrase bypass.** Premise/proxy gates are keyword tripwires:
-   paraphrased dangerous decisions route 0/10. Different-family
+   blind dangerous phrasings are caught 47/80 (docs/53); the seen paraphrase-10 is 10/10 and not blind. Different-family
    semantic judges are wired and measured on synthetic prompts only.
 5. **Pilot duration.** Day-one aggregates, decision queue 45,
    overdue 6, unmeasured 79; no weeks-long outcome series, no

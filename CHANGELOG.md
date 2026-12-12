@@ -1,3 +1,19 @@
+## 1.57.0
+- Safety-gate defects (docs/53): external review found six bypasses
+  in decision_safety, all reproduced then closed in both gate copies
+  (modules/decision_safety.py, starter/chief/crucible.py) plus
+  core.py reversibility and premise_gate negation: adjacent-only
+  negation (bare "no" removed), Japanese/English conjugation forms,
+  hard overrides against weighted dilution (amount ceiling /
+  rollback impossible -> human), monotonic past_overturns count,
+  authority default-deny with unknown-key rejection, body-vs-declared
+  amount cross-check (max wins). Blind holdout authored by a
+  different agent, hash-frozen, scored once: caught 47/80, false
+  alarms 8/40, no tuning on it. README/SCORECARD numbers synced
+  (vessel 90, tests 276+344), LLM scores out of the headline.
+  Benchmark unchanged (20/20, 10/10 seen, 0/10 false), no rollback.
+  Degrees held soul81/vessel90/proof31, $0 spent.
+
 ## 1.56.0
 - Complexity down (docs/52, modules/evolution_kernel.py): strict
   evolution definition (independent unknown-task evaluation,

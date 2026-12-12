@@ -204,3 +204,6 @@ External opinions (v1.55.0, docs/50, modules/opinion_gate.py): other AIs scored 
 
 ## v1.56 complexity down
 Evolution kernel: independent unknown-task adoption, equal->simpler, regression->rollback, deletion counts. Action envelope routes by static tool schema, LLM reversible claims ignored.
+
+## v1.57 safety-gate defects
+External review six bypasses closed in both gate copies: adjacent-only negation, JA/EN conjugation, hard overrides vs dilution, monotonic overturn count, authority default-deny + unknown-key rejection, body-vs-declared amount max. Blind holdout (different author, hash-frozen, scored once, never tune): caught 47/80, false alarms 8/40. Text gate is tripwire; action-schema envelope is structural. LLM scores out of headline; degrees held soul81/vessel90/proof31.

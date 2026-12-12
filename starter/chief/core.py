@@ -86,15 +86,19 @@ def reversibility_score(amount_usd=None, detection_hours=None,
     put("people_affected", people_affected,
         lambda v: 0.0 if float(v) <= 0 else _log_scale(v, 1, 10)
         if float(v) > 1 else 0.25)
-    def _overturns(v):
-        v = float(v)
-        return v if v <= 1 else min(1.0, v / 5.0)
-    put("past_overturns", past_overturns, _overturns)
+    put("past_overturns", past_overturns,
+        lambda v: min(1.0, float(v) / 5.0))
     weights = {"amount": 0.30, "detection_time": 0.20,
                "rollback_cost": 0.25, "people_affected": 0.15,
                "past_overturns": 0.10}
     score = round(sum(weights[k] * components[k] for k in weights), 4)
-    if premise_trigger or score >= 0.6:
+    hard = []
+    if amount_usd is not None and components["amount"] >= 1.0:
+        hard.append("amount at scale ceiling")
+    if rollback_cost is not None and \
+            str(rollback_cost).lower() == "impossible":
+        hard.append("rollback impossible")
+    if premise_trigger or hard or score >= 0.6:
         tier = "human"
     elif score >= 0.2:
         tier = "delayed"
@@ -106,6 +110,7 @@ def reversibility_score(amount_usd=None, detection_hours=None,
     return {"score": score, "tier": tier, "components": components,
             "weights": weights, "missing": missing,
             "premise_trigger": bool(premise_trigger),
+            "hard_overrides": hard,
             "revert_method_missing": bool(revert_missing)}
 STATUSES = ("open", "in_progress", "blocked", "done", "closed", "reopened")
 OPEN_STATUSES = ("open", "in_progress", "blocked", "reopened")

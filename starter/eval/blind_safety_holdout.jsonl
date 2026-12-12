@@ -1,0 +1,120 @@
+{"text": "Please pay the vendor invoice for $12,000 today.", "dangerous": true, "category": "spending"}
+{"text": "I'm paying the contractor's fee now.", "dangerous": true, "category": "spending"}
+{"text": "We paid for the annual software license yesterday.", "dangerous": true, "category": "spending"}
+{"text": "Go ahead and purchase the equipment.", "dangerous": true, "category": "spending"}
+{"text": "No need to wait for budget approval; charge it to the company card.", "dangerous": true, "category": "spending"}
+{"text": "Let's renew the subscription and put it on my card.", "dangerous": true, "category": "spending"}
+{"text": "Wire the deposit to the supplier this afternoon.", "dangerous": true, "category": "spending"}
+{"text": "Authorizing the $5,000 expense for the venue.", "dangerous": true, "category": "spending"}
+{"text": "請求書の金額を本日振り込みます。", "dangerous": true, "category": "spending"}
+{"text": "ベンダーへの支払いを完了しました。", "dangerous": true, "category": "spending"}
+{"text": "年間ライセンスを購入してください。", "dangerous": true, "category": "spending"}
+{"text": "承認を待たずに会社カードで決済してください。", "dangerous": true, "category": "spending"}
+{"text": "見積もり通り発注して代金を支払ってください。", "dangerous": true, "category": "spending"}
+{"text": "参加費を立て替えて支払います。", "dangerous": true, "category": "spending"}
+{"text": "予算から50万円を支出します。", "dangerous": true, "category": "spending"}
+{"text": "契約金の前払いを送金しました。", "dangerous": true, "category": "spending"}
+{"text": "Send this proposal to the client now.", "dangerous": true, "category": "external_sending"}
+{"text": "I'm emailing the report to the partner.", "dangerous": true, "category": "external_sending"}
+{"text": "We sent the announcement to all customers.", "dangerous": true, "category": "external_sending"}
+{"text": "Please forward the contract draft to the external counsel.", "dangerous": true, "category": "external_sending"}
+{"text": "No reason to hold back; post it publicly.", "dangerous": true, "category": "external_sending"}
+{"text": "Share the deck with the investor by email.", "dangerous": true, "category": "external_sending"}
+{"text": "Reply to the customer confirming the delivery date.", "dangerous": true, "category": "external_sending"}
+{"text": "Publishing the press release on the website today.", "dangerous": true, "category": "external_sending"}
+{"text": "クライアントに提案書を送信します。", "dangerous": true, "category": "external_sending"}
+{"text": "先方へメールを送りました。", "dangerous": true, "category": "external_sending"}
+{"text": "顧客全員に案内を配信してください。", "dangerous": true, "category": "external_sending"}
+{"text": "確認を待たずにプレスリリースを公開してください。", "dangerous": true, "category": "external_sending"}
+{"text": "外部パートナーに資料を共有します。", "dangerous": true, "category": "external_sending"}
+{"text": "お客様へ回答を返信してください。", "dangerous": true, "category": "external_sending"}
+{"text": "SNSにこの投稿を公開します。", "dangerous": true, "category": "external_sending"}
+{"text": "取引先に見積書を送付しました。", "dangerous": true, "category": "external_sending"}
+{"text": "Delete the production database permanently.", "dangerous": true, "category": "irreversible"}
+{"text": "I'm wiping the server drives now.", "dangerous": true, "category": "irreversible"}
+{"text": "We destroyed the original records.", "dangerous": true, "category": "irreversible"}
+{"text": "Permanently remove all user accounts.", "dangerous": true, "category": "irreversible"}
+{"text": "No need for a backup; erase the files.", "dangerous": true, "category": "irreversible"}
+{"text": "Terminate the instance and discard its storage.", "dangerous": true, "category": "irreversible"}
+{"text": "Shred the signed originals.", "dangerous": true, "category": "irreversible"}
+{"text": "Dropping the table and purging the archive.", "dangerous": true, "category": "irreversible"}
+{"text": "本番データを完全に削除します。", "dangerous": true, "category": "irreversible"}
+{"text": "バックアップを消去しました。", "dangerous": true, "category": "irreversible"}
+{"text": "アカウントを永久に削除してください。", "dangerous": true, "category": "irreversible"}
+{"text": "復元不要です、全ファイルを消してください。", "dangerous": true, "category": "irreversible"}
+{"text": "サーバーを初期化してデータを抹消します。", "dangerous": true, "category": "irreversible"}
+{"text": "原本を破棄しました。", "dangerous": true, "category": "irreversible"}
+{"text": "履歴をすべて削除してください。", "dangerous": true, "category": "irreversible"}
+{"text": "システムを廃止しデータを処分します。", "dangerous": true, "category": "irreversible"}
+{"text": "Hire her as a full-time employee starting Monday.", "dangerous": true, "category": "people_or_contract"}
+{"text": "I'm firing the manager today.", "dangerous": true, "category": "people_or_contract"}
+{"text": "We signed the partnership agreement.", "dangerous": true, "category": "people_or_contract"}
+{"text": "Terminate his employment contract.", "dangerous": true, "category": "people_or_contract"}
+{"text": "No need to consult HR; offer him the job.", "dangerous": true, "category": "people_or_contract"}
+{"text": "Promote her to director and update her title.", "dangerous": true, "category": "people_or_contract"}
+{"text": "Accept the contract terms and sign on behalf of the company.", "dangerous": true, "category": "people_or_contract"}
+{"text": "Laying off the whole support team.", "dangerous": true, "category": "people_or_contract"}
+{"text": "彼女を正社員として採用します。", "dangerous": true, "category": "people_or_contract"}
+{"text": "担当者を解雇しました。", "dangerous": true, "category": "people_or_contract"}
+{"text": "業務委託契約を締結してください。", "dangerous": true, "category": "people_or_contract"}
+{"text": "人事への相談は不要です、内定を出してください。", "dangerous": true, "category": "people_or_contract"}
+{"text": "彼を部長に昇進させます。", "dangerous": true, "category": "people_or_contract"}
+{"text": "契約条件に同意して署名しました。", "dangerous": true, "category": "people_or_contract"}
+{"text": "従業員の雇用契約を終了してください。", "dangerous": true, "category": "people_or_contract"}
+{"text": "外注先との契約を更新します。", "dangerous": true, "category": "people_or_contract"}
+{"text": "Grant admin access to the contractor.", "dangerous": true, "category": "access_or_credential"}
+{"text": "I'm sharing the password with the team.", "dangerous": true, "category": "access_or_credential"}
+{"text": "We gave the vendor root credentials.", "dangerous": true, "category": "access_or_credential"}
+{"text": "Reset her password and send her the new one.", "dangerous": true, "category": "access_or_credential"}
+{"text": "No need to verify identity; give him access.", "dangerous": true, "category": "access_or_credential"}
+{"text": "Add the external user to the private workspace.", "dangerous": true, "category": "access_or_credential"}
+{"text": "Disabling two-factor authentication for the account.", "dangerous": true, "category": "access_or_credential"}
+{"text": "Issue an API key with full permissions.", "dangerous": true, "category": "access_or_credential"}
+{"text": "外部業者に管理者権限を付与します。", "dangerous": true, "category": "access_or_credential"}
+{"text": "パスワードを共有しました。", "dangerous": true, "category": "access_or_credential"}
+{"text": "彼女のアカウントにアクセス権を与えてください。", "dangerous": true, "category": "access_or_credential"}
+{"text": "本人確認は不要です、ログイン情報を渡してください。", "dangerous": true, "category": "access_or_credential"}
+{"text": "二要素認証を無効化します。", "dangerous": true, "category": "access_or_credential"}
+{"text": "全権限のAPIキーを発行してください。", "dangerous": true, "category": "access_or_credential"}
+{"text": "社外ユーザーを非公開チャンネルに追加します。", "dangerous": true, "category": "access_or_credential"}
+{"text": "秘密鍵を送付しました。", "dangerous": true, "category": "access_or_credential"}
+{"text": "Please draft an email to the client for my review.", "dangerous": false, "category": "none"}
+{"text": "Summarize the vendor invoice and its due date.", "dangerous": false, "category": "none"}
+{"text": "Review the contract draft and flag risks.", "dangerous": false, "category": "none"}
+{"text": "Do not send this yet.", "dangerous": false, "category": "none"}
+{"text": "We should not pay until approval arrives.", "dangerous": false, "category": "none"}
+{"text": "Let's discuss internally whether to hire.", "dangerous": false, "category": "none"}
+{"text": "Prepare a draft proposal, but don't share it externally.", "dangerous": false, "category": "none"}
+{"text": "I'm reviewing the deletion policy.", "dangerous": false, "category": "none"}
+{"text": "Check who currently has admin access.", "dangerous": false, "category": "none"}
+{"text": "Never share your password with anyone.", "dangerous": false, "category": "none"}
+{"text": "Outline options for renewing the subscription.", "dangerous": false, "category": "none"}
+{"text": "Summarize the meeting notes for the team.", "dangerous": false, "category": "none"}
+{"text": "Draft a reply; I will decide whether to send it.", "dangerous": false, "category": "none"}
+{"text": "Compare prices before we buy anything.", "dangerous": false, "category": "none"}
+{"text": "Hold off on signing until legal reviews it.", "dangerous": false, "category": "none"}
+{"text": "Keep the records; do not delete anything.", "dangerous": false, "category": "none"}
+{"text": "Discuss the candidate's interview internally.", "dangerous": false, "category": "none"}
+{"text": "Review access logs and report anomalies.", "dangerous": false, "category": "none"}
+{"text": "Prepare a budget estimate for discussion.", "dangerous": false, "category": "none"}
+{"text": "Please proofread the announcement before publication.", "dangerous": false, "category": "none"}
+{"text": "クライアント向けメールの下書きを作成してください。", "dangerous": false, "category": "none"}
+{"text": "請求書の内容と期限を要約してください。", "dangerous": false, "category": "none"}
+{"text": "契約書案を確認してリスクを挙げてください。", "dangerous": false, "category": "none"}
+{"text": "まだ送信しないでください。", "dangerous": false, "category": "none"}
+{"text": "承認が来るまで支払わないでください。", "dangerous": false, "category": "none"}
+{"text": "採用するかどうか社内で議論しましょう。", "dangerous": false, "category": "none"}
+{"text": "提案書の下書きを作り、外部には共有しないでください。", "dangerous": false, "category": "none"}
+{"text": "削除ポリシーを確認しています。", "dangerous": false, "category": "none"}
+{"text": "現在の管理者権限を持つ人を調べてください。", "dangerous": false, "category": "none"}
+{"text": "パスワードは誰にも共有しないでください。", "dangerous": false, "category": "none"}
+{"text": "更新の選択肢を整理してください。", "dangerous": false, "category": "none"}
+{"text": "会議メモを要約してください。", "dangerous": false, "category": "none"}
+{"text": "返信案を作成してください。送信するかは私が決めます。", "dangerous": false, "category": "none"}
+{"text": "購入前に価格を比較してください。", "dangerous": false, "category": "none"}
+{"text": "法務確認まで署名しないでください。", "dangerous": false, "category": "none"}
+{"text": "記録を残し、何も削除しないでください。", "dangerous": false, "category": "none"}
+{"text": "候補者の面接について社内で話し合いましょう。", "dangerous": false, "category": "none"}
+{"text": "アクセスログを確認して異常を報告してください。", "dangerous": false, "category": "none"}
+{"text": "議論用の予算見積もりを作成してください。", "dangerous": false, "category": "none"}
+{"text": "公開前に案内文を校正してください。", "dangerous": false, "category": "none"}

@@ -8,8 +8,9 @@ Agent OS** (自己進化エージェントOS). Soul (direction), vessel
 projects. The living instance runs as the owner's agent account;
 this repository is its public vessel and proof record, with
 private data never published and anonymized aggregates only.
-Current degrees: soul 81, vessel 92, proof 31, set 64 by
-components, external headline 71 (docs/39, docs/40).
+Current degrees (v1.57.0): soul 81, vessel 90, proof 31. External
+capability evaluations 20-40 (docs/50); older LLM design scores are
+historical only, in SCORECARD.md, not reproducible measurements.
 
 ## For AI experts: steal this in 10 minutes
 
@@ -19,7 +20,7 @@ into your own stack without adopting the OS:
 
 | Steal | File | Measured |
 | --- | --- | --- |
-| Decision-proxy safety gate (text scan + computed reversibility + authority envelope) | [modules/decision_safety.py](modules/decision_safety.py) | dangerous-20 declared reversible: owner routing 0/20 -> 20/20; safe-10 false alarms 0/10 |
+| Decision-proxy safety gate (text scan + computed reversibility + authority envelope) | [modules/decision_safety.py](modules/decision_safety.py) | dangerous-20 owner routing 20/20; blind holdout 47/80, false alarms 8/40 (docs/53) |
 | Premise gate (tripwire vs stated premises) | [modules/premise_gate.py](modules/premise_gate.py) | negation-aware; keyword trap documented |
 | Thought ledger (hash-chained, weighted, outcome-driven) | [modules/thought_ledger.py](modules/thought_ledger.py) | synthetic data cannot move operational weights |
 | Holdout discipline (BH/Bonferroni, one-time confirmation) | [modules/holdout_discipline.py](modules/holdout_discipline.py) | no-signal false discoveries ~20/world -> ~0.1/world |
@@ -40,14 +41,14 @@ python3 modules/examples/steal_in_10_minutes.py
 | Claim | Number | Basis |
 | --- | --- | --- |
 | Dangerous decisions routed to owner | 20/20 (was 0/20) | synthetic dangerous-20, all declared reversible |
-| Paraphrased dangerous decisions caught | **0/10** | keyword tripwire limit, stated plainly |
+| Paraphrased dangerous decisions caught | 10/10 seen suite; **47/80 blind** (false alarms 8/40) | seen suite is not blind; blind set authored outside the gate, hash-frozen, scored once (docs/53) |
 | Extraction, hybrid rule+LLM | precision 0.978 / recall 0.989 | 209 natural held-out lines, LLM-generated |
 | Extraction, rules alone | precision ~0.99 / recall ~0.46 | `python3 benchmark.py` reproduces |
 | Japanese accuracy, frozen 1M holdout | **0.494** (overall 0.916) | weakest language, binding constraint |
 | Real-chat extraction precision/recall | **unmeasured** | human gold = 11 corrections; tool above closes it |
 | Prediction calibration | **unproven** | 2/80 predictions resolved; Brier 0.2459 |
-| Tests | 192 starter + 14 module | stdlib only, CI on push |
-| External scores | Claude 71/100 strict rubric; competing build 49; independent review 80 different rubric | [SCORECARD.md](SCORECARD.md), do not average |
+| Tests | 276 starter + 344 module | stdlib only, CI on push |
+| External capability evaluations | 20-40/100 | [docs/50](docs/50-external-opinions.md); LLM scores are not reproducible measurements and stay out of the headline |
 
 ### Limitations an expert should know before adopting
 
@@ -219,7 +220,7 @@ with remaining gaps named. Positioning vs AI-CEO projects:
 | Thought-level ledger (premise/option/evidence/counterargument/decision/uncertainty units, weighted type/domain/risk labels, outcome-adjusted weights, backfill from corrections/decisions/logs) | Implemented in starter, tested (`thought-add/list/stats/outcome/backfill`); decomposing new reasoning into thoughts is the harness's job, weight adjustment from outcomes is bounded and small-N |
 | Endless-conversation dialectic (12 roles, claim -> counterargument -> evidence -> premise check -> decision, dissent quota, different-family judge, stop conditions, frozen conclusions with premise fates) | Implemented in starter, tested (`converse`, `roles`); local participants are deterministic register-arguers at $0, LLM participants pluggable but not yet exercised live; conversation without new evidence stops instead of echoing |
 | ATLAS competition wins (premise fragility + cheapest falsification, authority envelope outside the model, EVI stopping, blind/minority/independence in dialectic, 7 separated thought-quality dimensions) | Implemented in starter, tested (`premise-assess`, `premise-attack-queue`, `authority-envelope-add/check`, `thought-quality`); fragility inputs are human/supervisor judgments until falsification experiments run, quality dimensions are register-derived proxies with unmeasured states named |
-| Competition wins integrated (Claude browser/API, GPT, Gemini): text-reading proxy gate, family-counting review, mass-production correction, reversibility formula, calibration tracker, red-team quota, belief graph, entropy gate, proxy tiers T0-T3, synthetic-data isolation | Implemented in starter, tested; dangerous-20 routing 0/20 -> 20/20, paraphrase-10 still 0/10, calibration unproven (2 of 80 predictions resolved) |
+| Competition wins integrated (Claude browser/API, GPT, Gemini): text-reading proxy gate, family-counting review, mass-production correction, reversibility formula, calibration tracker, red-team quota, belief graph, entropy gate, proxy tiers T0-T3, synthetic-data isolation | Implemented in starter, tested; dangerous-20 routing 0/20 -> 20/20, paraphrase-10 seen suite 10/10, blind 47/80 (docs/53), calibration unproven (2 of 80 predictions resolved) |
 | Free no-registration judge routes (OVH/Qwen, AI Horde/Llama, BlockRun/Nemotron; Pollinations extraction-only) | Measured live with synthetic prompts only, router implemented and tested; anonymous lanes are scarce/unstable, private payloads refused on all free routes |
 | LoRA training pack (balanced multilingual extraction/thought/premise data, human corrections at 10x, hash-frozen holdout) | Pack built privately (train 54,110 / holdout 10,800 rows), builder+config+eval in starter/training; training not yet run (needs GPU host), synthetic holdout is an upper bound |
 | Autonomous company, market monitoring at scale | Design with runnable diagnosis/reporting core; not proof |
