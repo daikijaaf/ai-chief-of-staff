@@ -23,7 +23,7 @@ import json
 import re
 from collections import Counter
 
-from .core import PremiseViolation, RuleExtractor, parse_dt, utcnow
+from .core import PremiseViolation, RuleExtractor, due_deadline, parse_dt, utcnow
 
 
 class PremiseConfirmationRequired(PremiseViolation):
@@ -322,7 +322,7 @@ def rank_decision_queue(register, now=None, limit=None):
     ranked = []
     for item in register.decision_queue(now=now):
         score, basis = 0.0, []
-        due = parse_dt(item.get("due"))
+        due = due_deadline(item.get("due"))
         if due is not None:
             days = (due - now).days
             if days < 0:

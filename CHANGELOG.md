@@ -1,3 +1,32 @@
+## 1.55.0
+- Invariant gate + date-only due semantics (docs/51,
+  starter/chief/invariants.py, CLI `invariants`): date-only due
+  is an inclusive calendar day (deadline = next midnight), not
+  start-of-day; fixes false overdue (0.7->0.95) on the due-date
+  morning, observed 2x in the live register where 15/15 dues are
+  date-only. Gate checks duplicate label assertions (7d),
+  empty normalized, orphan labels, false overdue; missing-field
+  counts reported as unmeasured. First live run: violations
+  0/0/0, false_overdue=2 historical, missing 67/64/78.
+  276+324 tests pass. Proof 31 held, $0 spent.
+
+## 1.55.0
+- External opinions (docs/50, modules/opinion_gate.py): anonymized
+  brief soul81/vessel90/proof31 to other AIs. Claude Opus API
+  34/100, free GPT-class gateway 28/100, free Llama-3B 20/100;
+  two free routes failed (429, malformed). Browser opinions not
+  collected this run. Winners encoded: proliferation freeze
+  (new role/skill/dimension/gate needs named proof hole +
+  measurement + external evidence), degree demotion unless
+  operational/predictive/validated, synthetic training blocked
+  below 50 human-validated examples, autonomy scoped by
+  competence+reversibility, cycles only for falsifiable claims
+  vs external evidence, link hit rate needs correct-outcome
+  logging. Losers rejected with reasons (meta-learning, more
+  synthetic data, arbitrary role/skill cuts, abolishing separate
+  loops). External capability view 20-34 replaces stale 71.
+  Degrees held as demoted internal indices; proof31 caps claims.
+
 ## 1.54.0
 - Proof micro cycles (docs/48, modules/proof_micro.py): the
   15-min sprint split into gated micro cycles, one named proof

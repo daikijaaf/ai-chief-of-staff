@@ -19,7 +19,7 @@ status says unproven, however good the point estimate looks.
 """
 from __future__ import annotations
 
-from .core import OPEN_STATUSES, _item_outcome, parse_dt, utcnow
+from .core import OPEN_STATUSES, _item_outcome, parse_dt, due_deadline, utcnow
 
 BUCKETS = [(i / 10, (i + 1) / 10) for i in range(10)]
 TRUST_CAP_RESOLVED = 100
@@ -44,7 +44,7 @@ def scored_predictions(register, now=None):
             excluded += 1
             continue
         y, as_of = outcome
-        due = parse_dt(item["due"])
+        due = due_deadline(item["due"])
         outcome_moment = due if (item["status"] in OPEN_STATUSES
                                  and due) else as_of
         predicted_at = parse_dt(row["predicted_at"])

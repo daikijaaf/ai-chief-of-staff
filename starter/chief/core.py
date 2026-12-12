@@ -151,6 +151,27 @@ def parse_dt(value):
     return None
 
 
+def due_deadline(value):
+    """Deadline instant for a due value, or None.
+
+    A date-only due ("2026-12-12") names a calendar day, not the
+    instant at its start: the item is due *by* that day, so the
+    deadline is the following midnight (exclusive). Reading it as
+    start-of-day marked items overdue on the morning of their due
+    date (pilot supervisor correction, 2026-12-12: weight 0.7 -> 0.95
+    re-asserted on the due date itself; all 15 pilot dues were
+    date-only). Datetime dues keep their exact instant. Internal
+    times are UTC, so for an owner east of UTC this errs toward a
+    few hours' grace, never toward a false overdue.
+    """
+    parsed = parse_dt(value)
+    if parsed is None:
+        return None
+    if isinstance(value, str) and len(value.strip()) == 10:
+        return parsed + timedelta(days=1)
+    return parsed
+
+
 def fmt_dt(value):
     return value.strftime("%Y-%m-%dT%H:%M:%S") if isinstance(value, datetime) else value
 
@@ -1325,10 +1346,10 @@ def auto_label(register, now=None):
         for item in register.list_items():
             if item["status"] not in OPEN_STATUSES:
                 continue
-            due = parse_dt(item["due"])
+            due = due_deadline(item["due"])
             updated = parse_dt(item["updated_at"])
             derived = []
-            if due is not None and due < now:
+            if due is not None and now >= due:
                 derived.append(("overdue-risk", 0.95))
             elif due is not None and due - now <= timedelta(days=2):
                 derived.append(("overdue-risk", 0.7))
@@ -1381,7 +1402,7 @@ def _feature_strengths(register, item, now):
     """Feature strengths x in 0..1 for one item as of `now`.
     Contribution to the score is weight[feature] * x. With initial
     weights this reproduces the original hand-set scoring exactly."""
-    due = parse_dt(item["due"])
+    due = due_deadline(item["due"])
     updated = parse_dt(item["updated_at"])
     vector = register.label_vector(item["id"], now=now)
     event_count = register.conn.execute(
@@ -1390,7 +1411,7 @@ def _feature_strengths(register, item, now):
     x = {}
     if due is None:
         x["missing_due"] = 1.0
-    elif due < now:
+    elif now >= due:
         x["overdue"] = min(1.0, (0.25 + (now - due).days * 0.02) / 0.40)
     elif due - now <= timedelta(days=2):
         x["due_soon"] = 1.0
@@ -1427,12 +1448,12 @@ def similar_overdue_strength(register, item, vector, now):
     for other in register.list_items():
         if other["id"] == item["id"]:
             continue
-        due = parse_dt(other["due"])
+        due = due_deadline(other["due"])
         if due is None:
             continue
         closed = parse_dt(other["closed_at"]) or parse_dt(
             other["updated_at"])
-        overdue = (due < now and other["status"] in OPEN_STATUSES) or (
+        overdue = (now >= due and other["status"] in OPEN_STATUSES) or (
             other["status"] in ("done", "closed")
             and closed is not None and closed > due)
         if not overdue:
@@ -1458,12 +1479,12 @@ def _item_outcome(item, now):
     outcome is not known yet, so it teaches nothing. Features are
     read as of the outcome moment (close time for completions), not
     as of today, so a completed item is not scored with hindsight."""
-    due = parse_dt(item["due"])
+    due = due_deadline(item["due"])
     if item["status"] in ("done", "closed"):
         closed = parse_dt(item["closed_at"]) or parse_dt(item["updated_at"])
         late = bool(due and closed and closed > due)
         return (1 if late else 0), (closed or now)
-    if due is not None and due < now:
+    if due is not None and now >= due:
         return 1, now
     return None
 
@@ -1648,7 +1669,7 @@ def prediction_backtest(register, now=None,
         predicted_at = parse_dt(row["predicted_at"])
         # For open-overdue items the outcome moment is the due date:
         # predicting after it is not foresight.
-        due = parse_dt(item["due"])
+        due = due_deadline(item["due"])
         outcome_moment = due if (item["status"] in OPEN_STATUSES
                                  and due) else as_of
         if predicted_at is None or predicted_at >= outcome_moment:
