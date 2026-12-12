@@ -13,7 +13,7 @@
 ## 1.55.0
 - External opinions (docs/50, modules/opinion_gate.py): anonymized
   brief soul81/vessel90/proof31 to other AIs. Claude Opus API
-  34/100, free GPT-class gateway 28/100, free Llama-3B 20/100;
+  34/100, free GPT-class gateway 24/28, free Llama-3B 40/20 (two runs each);
   two free routes failed (429, malformed). Browser opinions not
   collected this run. Winners encoded: proliferation freeze
   (new role/skill/dimension/gate needs named proof hole +
@@ -24,7 +24,7 @@
   vs external evidence, link hit rate needs correct-outcome
   logging. Losers rejected with reasons (meta-learning, more
   synthetic data, arbitrary role/skill cuts, abolishing separate
-  loops). External capability view 20-34 replaces stale 71.
+  loops). External capability view 20-40 replaces stale 71.
   Degrees held as demoted internal indices; proof31 caps claims.
 
 ## 1.54.0

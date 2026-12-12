@@ -2,11 +2,12 @@
 
 2026-12-12, v1.55.0. Anonymized brief only, no private data.
 Collected: Claude Opus (API) 34/100; free gateway GPT-class
-28/100; free Llama-3.2-3B 20/100. Two free routes failed
+24 and 28/100 (two runs); free Llama-3.2-3B 40 and 20/100
+(two runs, small model unstable, one misread the brief). Two free routes failed
 (429; malformed response) and are recorded as failures, not
 opinions. Browser Claude/Gemini/GPT opinions were not collected
 in this run (browser-operator work); API/free routes above are
-what was actually obtained. External scores 20-34 replace the
+what was actually obtained. External scores 20-40 replace the
 stale external 71 as the honest outside view of capability;
 71 was an earlier design-weighted score, not capability.
 
@@ -73,7 +74,7 @@ stale external 71 as the honest outside view of capability;
 
 Degrees: soul81 vessel90 proof31 held as internal indices,
 demoted from capability claims; external capability view
-20-34. Spend: one Opus API call (~479 output tokens) plus a
+20-40. Spend: one Opus API call (~479 output tokens) plus a
 Fable call that returned empty (thinking budget); free routes
 $0. Estimate: first degree-moving result days (estimate),
 gated by human labels, unchanged.
