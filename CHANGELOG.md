@@ -1,3 +1,9 @@
+## 1.63.0
+- External review application (docs/60): four loops, no new layers.
+  modules/kpi_baseline.py: KPI registry, unknown stays None not zero,
+  baselines extractor 0/48, block 47/80, backlog 45, rest unmeasured;
+  ablation plan; recovery roundtrip test. 5 tests pass. Proof 31 held.
+
 ## 1.62.0
 - Human gold 60 (docs/59): owner answered all 60 blind-sampled real
   lines same day; frozen as human gold (was 0), tuning prohibited.
