@@ -216,3 +216,28 @@ only 3 of 11 correction texts as actionable; premise gate flags
 premise judge interface shipped (tighten-only, different-family
 required, fail-closed), tested with a fake judge; no live judge
 has run, so semantic premise coverage is still unproven.
+
+## Premise ledger seeded (2026-12-12)
+
+The pilot premises table was empty (0) while the rules existed only
+as a private document; the mechanical gate therefore checked
+against nothing. Seeded from the owner's standing rules:
+15 premises recorded (priority constants; no spending, external
+sending, irreversible, or people/contract decisions without the
+owner; reversible low-risk proxy permitted; unmeasured is not
+healthy; completion claims need evidence timestamps; anonymized
+aggregates only to GitHub; session-keeping tabs; no social posting
+that notifies others; no fabricated fields; no bulk intake of
+unopened lists; one person-specific dietary premise; judgment-deck
+presentation). 13 carry keyword tripwires, 2 are permission/format
+rules with no tripwire by design.
+
+Verification, counts only: premise-scan over 82 open items flagged
+0 (existing items are owner-decision questions, compliant by
+construction). On a register copy, a violating decision was
+rejected at ingestion (1) and a violating question was flagged by
+premise-scan (1); compliant phrasings, including negated forms,
+passed. One word-order miss and one negation-heuristic excuse were
+found and fixed in the keyword sets during verification. The gate
+remains a keyword tripwire, not semantic understanding; paraphrase
+still evades it.
