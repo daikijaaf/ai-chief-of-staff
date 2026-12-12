@@ -3,7 +3,21 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
-## Unreleased
+## 1.27.0
+
+- Human psychology layer (docs/16): 13-domain / 55-variable taxonomy
+  (cognition biases, motivation, emotion, fatigue, attention, habit,
+  identity/values, social/status, loss aversion, temporal discounting,
+  trust, reactance, grief/stress) as explicit state variables with
+  observable signals, confidence, decay, unmeasured reporting and
+  owner correction outranking inference. Sensitive attributes and
+  clinical diagnosis refused in code; dark-pattern interventions
+  refused; interventions transparent and owner-benefiting only.
+- Integration: thought-linked owner state ledger, tighten-only
+  decision-proxy psych gate (fatigue/reactance/loss framing),
+  reporter timing/tone plan, psychological-premise flagging.
+  Standalone modules/psych.py; CLI psych-* commands.
+- Labeling deck UI in Japanese (from Unreleased).
 
 - Labeling deck UI translated to Japanese (buttons, instructions,
   progress, export); internal label values unchanged. Back button

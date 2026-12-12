@@ -286,6 +286,16 @@ def main(argv=None):
     p = sub.add_parser("proxy-overturn"); p.add_argument("domain")
     p.add_argument("--log-id", type=int)
     sub.add_parser("proxy-stats")
+    p = sub.add_parser("psych-observe"); p.add_argument("domain"); p.add_argument("variable")
+    p.add_argument("value", type=float); p.add_argument("--source", default="observed")
+    p.add_argument("--signal", required=True); p.add_argument("--confidence", type=float, default=0.5)
+    p.add_argument("--thought-id", type=int)
+    p = sub.add_parser("psych-correct"); p.add_argument("domain"); p.add_argument("variable")
+    p.add_argument("value", type=float); p.add_argument("--signal", default="owner correction")
+    sub.add_parser("psych-state")
+    p = sub.add_parser("psych-check"); p.add_argument("text"); p.add_argument("--urgent", action="store_true")
+    p = sub.add_parser("psych-report-plan"); p.add_argument("--urgent", action="store_true")
+    p = sub.add_parser("psych-premise-check"); p.add_argument("text")
     p = sub.add_parser("decision-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome")
     p = sub.add_parser("cost-add"); p.add_argument("role"); p.add_argument("amount", type=float)
@@ -777,6 +787,24 @@ def main(argv=None):
         elif args.cmd == "proxy-stats":
             from . import proxy
             print(json.dumps(proxy.proxy_stats(reg), indent=2))
+        elif args.cmd.startswith("psych-"):
+            from . import psych as _psych
+            _led = _psych.PsychLedger(reg.db_path)
+            try:
+                if args.cmd == "psych-observe":
+                    print(json.dumps({"id": _led.observe(args.domain, args.variable, args.value, source=args.source, signal=args.signal, confidence=args.confidence, thought_id=args.thought_id)}))
+                elif args.cmd == "psych-correct":
+                    print(json.dumps({"id": _led.correct(args.domain, args.variable, args.value, signal=args.signal)}))
+                elif args.cmd == "psych-state":
+                    print(json.dumps({"coverage": _led.coverage(), "state": {k: v for k, v in _led.current_state().items() if v["status"] != "unmeasured"}}, indent=2, ensure_ascii=False))
+                elif args.cmd == "psych-check":
+                    print(json.dumps(_psych.proxy_psych_check(_led.current_state(), args.text, urgent=args.urgent), indent=2, ensure_ascii=False))
+                elif args.cmd == "psych-report-plan":
+                    print(json.dumps(_psych.reporter_plan(_led.current_state(), urgent=args.urgent), indent=2, ensure_ascii=False))
+                elif args.cmd == "psych-premise-check":
+                    print(json.dumps(_psych.premise_psych_check(args.text, _led.current_state()), indent=2, ensure_ascii=False))
+            except ValueError as exc:
+                raise SystemExit(str(exc))
         elif args.cmd == "decision-outcome":
             item = core.record_decision_outcome(reg, args.id, args.outcome, now=now)
             print(f"decision #{item['id']} outcome recorded")

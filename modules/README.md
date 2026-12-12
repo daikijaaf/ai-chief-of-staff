@@ -9,6 +9,7 @@ project; no package install, no framework, no register required.
 | [decision_safety.py](decision_safety.py) | Decision-proxy safety: text hard-stop scan + computed reversibility + authority envelope outside the model | `proxy_decision(text, envelope, amount_usd=...)` -> route owner/proxy |
 | [thought_ledger.py](thought_ledger.py) | Append-only hash-chained reasoning ledger; weighted labels, outcome-driven weights, synthetic isolation | `ThoughtLedger(path).add/label/outcome/stats/verify_chain` |
 | [holdout_discipline.py](holdout_discipline.py) | Bonferroni/BH correction, split validation, one-time confirmation on hash-frozen holdout | `ClaimRegistry().register/confirm`, `no_signal_worlds()` |
+| [psych.py](psych.py) | Human-psychology state: 13-domain taxonomy, signal-based owner-correctable ledger, tighten-only proxy gate, dark patterns refused | `PsychLedger(path).observe/correct/current_state`, `proxy_psych_check(state, text)` |
 | [human_gold.py](human_gold.py) | Blind human labeling of real lines, Cohen's kappa, precision/recall vs predictions, gold export | CLI: `label / agreement / score / export` |
 
 Run the tour: `python3 modules/examples/steal_in_10_minutes.py`
