@@ -117,6 +117,26 @@ class ChiefTest(unittest.TestCase):
         stats = core.import_records(self.reg, records, extractor=fake, now=T0)
         self.assertEqual(stats["added"], 1)
 
+    def test_import_measures_unextracted_records(self):
+        # Abstention must be visible: one marked record, one plain
+        # record the rule extractor returns nothing for.
+        records = [
+            core.Record("src", "2026-01-12", None,
+                        "Decision: Go with option A"),
+            core.Record("src", "2026-01-12", None,
+                        "The meeting moved to a bigger room."),
+        ]
+        stats = core.import_records(self.reg, records,
+                                    extractor=RuleExtractor(), now=T0)
+        self.assertEqual(stats["extracted_records"], 1)
+        self.assertEqual(stats["unextracted_records"], 1)
+        self.assertEqual(stats["extraction_coverage"], 0.5)
+        # Re-import: nothing new seen, coverage unmeasured (None).
+        again = core.import_records(self.reg, records,
+                                    extractor=RuleExtractor(), now=T0)
+        self.assertEqual(again["records"], 0)
+        self.assertIsNone(again["extraction_coverage"])
+
     # ingestion exactly-once + watermarks
     def test_import_exactly_once(self):
         path = Path(self.tmp.name) / "chat.json"

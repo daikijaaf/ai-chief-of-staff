@@ -1210,7 +1210,8 @@ def import_records(register, records, extractor=None, now=None,
     now = now or utcnow()
     stats = {"records": 0, "skipped": 0, "extracted": 0, "added": 0,
              "merged": 0, "status_updates": 0, "needs_confirmation": 0,
-             "by_kind": {}}
+             "extracted_records": 0, "unextracted_records": 0,
+             "extraction_coverage": None, "by_kind": {}}
     with register.batch():
         for record in records:
             if register.seen_record(record.source, record.hash):
@@ -1218,7 +1219,17 @@ def import_records(register, records, extractor=None, now=None,
                 continue
             stats["records"] += 1
             source_ref = f"{record.source}@{record.timestamp or 'undated'}"
-            for item in extractor.extract(record.text):
+            extracted_items = extractor.extract(record.text)
+            # Abstention is measured, never silent: a record the
+            # extractor returns nothing for is counted, so coverage
+            # collapse (proxy-label backtest: recall 0 on real lines)
+            # is visible in every import/audit instead of reading as
+            # "nothing happened". No item is invented for it.
+            if extracted_items:
+                stats["extracted_records"] += 1
+            else:
+                stats["unextracted_records"] += 1
+            for item in extracted_items:
                 stats["extracted"] += 1
                 stats["by_kind"][item.kind] = stats["by_kind"].get(item.kind, 0) + 1
                 if item.status_hint:
@@ -1281,6 +1292,10 @@ def import_records(register, records, extractor=None, now=None,
                             stats.get("premise_flagged", 0) + 1
             register.mark_record(record.source, record.hash,
                                  watermark=record.timestamp, now=now)
+    # None, not 0, when no new record was seen: coverage unmeasured.
+    if stats["records"]:
+        stats["extraction_coverage"] = round(
+            stats["extracted_records"] / stats["records"], 4)
     register.audit("import", json.dumps(stats), now)
     return stats
 

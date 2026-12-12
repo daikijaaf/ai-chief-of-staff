@@ -1,3 +1,14 @@
+## 1.59.0
+- Extraction coverage (docs/56): import_records stats now count
+  extracted_records / unextracted_records / extraction_coverage
+  (None when no new record seen), so extractor abstention is
+  measured in every import and audit instead of silent. Dialectic
+  on the docs/55 recall-0 result: own-kind explicit markers are
+  rare in proxy-labeled lines (decision 30/186), sentence splitting
+  changed nothing; widening patterns toward proxy labels rejected
+  as overfit. Backtest coverage: mixed pack 3/237=0.0127, Japanese
+  pack 0/231=0.0000 (anonymized aggregates). Proof 31 held.
+
 ## 1.58.0
 - Owner-proxy labels (docs/55, modules/proxy_labels.py): owner
   delegated labeling to the agent; 237 mixed + 231 Japanese pack
