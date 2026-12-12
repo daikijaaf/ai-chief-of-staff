@@ -33,6 +33,14 @@ Checks:
   schedule/runner mismatch to fix, not a job that stopped. The count
   stays a violation either way; relaxing the cadence to green the
   gate would hide the mismatch.
+- completeness: missing-field counts carry no denominator and no
+  overlap, so "67 missing due" cannot distinguish 67/70 from
+  67/700, nor scattered gaps from zero fully specified items.
+  completeness reports open_total, per-field missing rate, and
+  missing_any / missing_all / fully_specified counts with rates.
+  Rates are None when there are no open items: unidentifiable is
+  not zero. Counts only, never titles, so the block is safe to
+  publish as an anonymized aggregate.
 - predictions stale vs last triage: hourly-triage logs predictions
   in the same cycle it runs, so a newest prediction older than the
   last ok triage run (beyond a 60s tolerance) means the cycle
@@ -144,6 +152,36 @@ def check_invariants(register, now=None, schedule=None,
         % ",".join("?" * len(OPEN_STATUSES)),
         (*OPEN_STATUSES,
          fresh_since.strftime("%Y-%m-%dT%H:%M:%S"))).fetchone()[0]
+    open_total = one(
+        "SELECT COUNT(*) FROM items "
+        "WHERE status NOT IN ('done','closed')")
+    gap = ("(due IS NULL OR source_ts IS NULL "
+           "OR definition_of_done IS NULL OR definition_of_done='')")
+    all_gap = ("(due IS NULL AND source_ts IS NULL "
+               "AND (definition_of_done IS NULL "
+               "OR definition_of_done=''))")
+    missing_any = one(
+        "SELECT COUNT(*) FROM items WHERE status NOT IN "
+        "('done','closed') AND " + gap)
+    missing_all = one(
+        "SELECT COUNT(*) FROM items WHERE status NOT IN "
+        "('done','closed') AND " + all_gap)
+    rate = lambda n: (round(n / open_total, 4)
+                      if open_total else None)
+    completeness = {
+        "open_total": open_total,
+        "missing_due_rate": rate(missing["open_missing_due"]),
+        "missing_source_ts_rate": rate(
+            missing["open_missing_source_ts"]),
+        "missing_definition_of_done_rate": rate(
+            missing["open_missing_definition_of_done"]),
+        "missing_any": missing_any,
+        "missing_any_rate": rate(missing_any),
+        "missing_all": missing_all,
+        "missing_all_rate": rate(missing_all),
+        "fully_specified": open_total - missing_any,
+        "fully_specified_rate": rate(open_total - missing_any),
+    }
     freshness = {
         "job_age_hours": job_age_hours,
         "stale_jobs": stale_detail,
@@ -153,4 +191,4 @@ def check_invariants(register, now=None, schedule=None,
     }
     return {"ok": all(v == 0 for v in violations.values()),
             "violations": violations, "missing": missing,
-            "freshness": freshness}
+            "completeness": completeness, "freshness": freshness}

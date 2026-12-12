@@ -176,5 +176,30 @@ class FreshnessInvariantsTest(unittest.TestCase):
         self.assertFalse(d["structural"])
 
 
+class CompletenessTest(unittest.TestCase):
+    def test_rates_and_overlap(self):
+        reg = Register(":memory:")
+        reg.add_item("action", "full", owner="o", due="2026-12-20",
+                     source_ts="2026-12-12T09:00:00",
+                     definition_of_done="shipped")
+        reg.add_item("action", "bare", owner="o")
+        reg.add_item("action", "due only", owner="o",
+                     due="2026-12-20")
+        c = check_invariants(reg)["completeness"]
+        self.assertEqual(c["open_total"], 3)
+        self.assertEqual(c["missing_due_rate"], round(1 / 3, 4))
+        self.assertEqual(c["missing_any"], 2)
+        self.assertEqual(c["missing_all"], 1)
+        self.assertEqual(c["fully_specified"], 1)
+        self.assertEqual(c["fully_specified_rate"], round(1 / 3, 4))
+
+    def test_no_open_items_rate_is_none_not_zero(self):
+        reg = Register(":memory:")
+        c = check_invariants(reg)["completeness"]
+        self.assertEqual(c["open_total"], 0)
+        self.assertIsNone(c["missing_any_rate"])
+        self.assertIsNone(c["fully_specified_rate"])
+
+
 if __name__ == "__main__":
     unittest.main()

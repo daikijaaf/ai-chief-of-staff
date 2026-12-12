@@ -1,3 +1,11 @@
+## 1.68.0
+- Completeness rates + overlap (docs/65): check_invariants gains a
+  completeness block (open_total, per-field missing rates,
+  missing_any/all, fully_specified; rates None at open_total=0).
+  Live aggregates: 82 open, missing_any 82/82, missing_all 52,
+  fully_specified 0. Bare counts had hidden the zero. 287 starter
+  tests pass. Proof 31 held.
+
 ## 1.67.0
 - Stale-job attribution (docs/64): freshness.stale_jobs names each
   stale job with age/cadence/threshold/median ok-run interval and
