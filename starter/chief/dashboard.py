@@ -4,10 +4,12 @@ The vessel, not the brain: this server only *shows* state. It opens
 the register with SQLite ``mode=ro`` + ``PRAGMA query_only``, answers
 GET/HEAD only (everything else is 405), binds loopback by default, and
 refuses a non-loopback bind unless the operator passes
-``allow_remote=True`` explicitly. There is no auth in here by design:
-item titles are visible to whoever can reach the port, so beyond
-localhost it belongs behind a reverse proxy with TLS and auth that
-the operator runs. Standard library only; no JavaScript required
+``allow_remote=True`` explicitly. Remote auth: pass ``auth_token``
+(>=16 chars) and every request must carry ``Authorization: Bearer
+<token>`` (constant-time compare, per-source failure rate limit);
+non-loopback without a token requires the explicit
+``allow_unauthenticated_remote=True`` opt-in. TLS still belongs to
+a reverse proxy the operator runs. Standard library only; no JavaScript required
 (server-rendered HTML with a meta refresh).
 
 Endpoints:
@@ -290,7 +292,14 @@ health <span class="badge">{_esc(health.get('status', 'unknown'))}</span></p>
 
 # --------------------------------------------------------------------- server
 
-def make_handler(db_path, registry=None, logger=None):
+def make_handler(db_path, registry=None, logger=None, auth_token=None):
+    gate = None
+    if auth_token:
+        import sys as _sys
+        from pathlib import Path as _P
+        _sys.path.insert(0, str(_P(__file__).resolve().parents[2]))
+        from modules.vessel_hardening import AuthGate
+        gate = AuthGate(auth_token)
     registry = registry or observability.MetricsRegistry()
     logger = logger or observability.get_logger("chief.dashboard")
 
@@ -364,6 +373,11 @@ def make_handler(db_path, registry=None, logger=None):
 
         def do_GET(self):
             registry.inc("dashboard_requests_total", method=self.command)
+            if gate is not None and not gate.check_bearer(
+                    self.headers.get("Authorization"),
+                    source=self.client_address[0]):
+                self._json(401, {"error": "unauthorized"})
+                return
             try:
                 self._route()
             except Exception as exc:  # never leak a stack to the client
@@ -387,25 +401,32 @@ def make_handler(db_path, registry=None, logger=None):
 
 
 def make_server(db_path, host=DEFAULT_HOST, port=DEFAULT_PORT,
-                allow_remote=False, registry=None, logger=None):
+                allow_remote=False, registry=None, logger=None,
+                auth_token=None, allow_unauthenticated_remote=False):
     """Build (but do not start) the server. Non-loopback requires the
-    explicit allow_remote opt-in; there is no silent exposure path."""
+    explicit allow_remote opt-in plus an auth_token, unless the
+    operator explicitly opts into unauthenticated remote; there is
+    no silent exposure path."""
     if not observability.is_loopback(host) and not allow_remote:
         raise ValueError(
-            f"refusing non-loopback bind {host!r}: the dashboard shows "
-            "item titles and has no auth. Pass allow_remote=True "
-            "(--allow-remote) only behind TLS + auth you operate.")
+            f"refusing non-loopback bind {host!r}: pass allow_remote=True "
+            "with auth_token, behind TLS you operate.")
+    if (not observability.is_loopback(host) and not auth_token
+            and not allow_unauthenticated_remote):
+        raise ValueError(
+            "refusing unauthenticated non-loopback bind: pass auth_token "
+            "or allow_unauthenticated_remote=True explicitly.")
     return ThreadingHTTPServer(
         (host, port), make_handler(db_path, registry=registry,
-                                   logger=logger))
+                                   logger=logger, auth_token=auth_token))
 
 
 def serve_dashboard(db_path, host=DEFAULT_HOST, port=DEFAULT_PORT,
-                    allow_remote=False) -> int:
+                    allow_remote=False, auth_token=None) -> int:
     logger = observability.get_logger("chief.dashboard")
     try:
         server = make_server(db_path, host=host, port=port,
-                             allow_remote=allow_remote, logger=logger)
+                             allow_remote=allow_remote, logger=logger, auth_token=auth_token)
     except ValueError as exc:
         raise SystemExit(str(exc))
     observability.log_event(logger, "dashboard_start", host=host,

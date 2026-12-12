@@ -146,8 +146,12 @@ class BindSafetyTests(unittest.TestCase):
             dashboard.make_server("chief.db", host="0.0.0.0", port=0)
 
     def test_non_loopback_allowed_only_explicitly(self):
-        server = dashboard.make_server("chief.db", host="0.0.0.0", port=0,
-                                       allow_remote=True)
+        with self.assertRaises(ValueError):  # remote now needs auth too
+            dashboard.make_server("chief.db", host="0.0.0.0", port=0,
+                                  allow_remote=True)
+        server = dashboard.make_server(
+            "chief.db", host="0.0.0.0", port=0, allow_remote=True,
+            auth_token="test-token-0123456789")
         server.server_close()
 
 

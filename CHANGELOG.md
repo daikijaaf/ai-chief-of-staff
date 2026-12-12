@@ -1,3 +1,11 @@
+## 1.37.0
+- Vessel hardening (docs/32): sandbox isolation (rlimits/timeout/
+  env-scrub/allowlist), signed transport + Raft-lite quorum commit,
+  Shamir k-of-n key escrow with expiry/quorum, dashboard bearer auth
+  (non-loopback requires token), real Ed25519 skill-manifest signing
+  (RFC 8032 vector), installer plan/verify, CostMeter measured
+  cost-per-outcome + estimate calibration. 16 new tests.
+
 ## 1.36.0
 - Dynamic chain self-verification (docs/30): mechanism applied to
   itself; three premises fell and were fixed (linear dependencies
