@@ -1,4 +1,4 @@
-## 1.55.0
+## 1.55.1
 - Invariant gate + date-only due semantics (docs/51,
   starter/chief/invariants.py, CLI `invariants`): date-only due
   is an inclusive calendar day (deadline = next midnight), not

@@ -1,4 +1,4 @@
-# Invariant gate + date-only due semantics (v1.55.0)
+# Invariant gate + date-only due semantics (v1.55.1)
 
 Evolution cycle 2026-12-12. Gap chosen from the proof map:
 supervisor correction #13 (invariant gate recorded in a ledger
