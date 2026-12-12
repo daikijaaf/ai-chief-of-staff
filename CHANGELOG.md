@@ -1,3 +1,13 @@
+## 1.61.0
+- Duplicate-label semantics (docs/58): duplicate_label_assertions_7d
+  counts only adjacent repeats (no intervening assertion for the
+  same item/label/source). Premise "same weight within 7d =
+  duplicate" fell on the live register: both flagged items were
+  0.7 -> 0.95 -> 0.7 correction sequences (docs/51 false overdue,
+  then fix), and all-pairs counting inflated combinatorially.
+  Live copy dup 2 -> 0, all other counts unchanged. 283 starter
+  tests pass. Proof 31 held.
+
 ## 1.60.0
 - Invariant freshness (docs/57): check_invariants gains
   stale_expected_jobs (last ok > 2x cadence) and

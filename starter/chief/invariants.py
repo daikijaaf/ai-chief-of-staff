@@ -10,8 +10,11 @@ not health, and are reported as unmeasured.
 
 Checks:
 - duplicate label assertions: same (item, label, source, weight)
-  re-asserted within 7 days (append-only ledger, so re-assertion
-  with a changed weight is a new claim, not a duplicate);
+  re-asserted within 7 days with no intervening assertion for that
+  (item, label, source) (append-only ledger: a weight that changed
+  and changed back, e.g. 0.7 -> 0.95 -> 0.7, is a state return, not
+  a duplicate; counting all same-weight pairs also inflated
+  combinatorially, n repeats counting n(n-1)/2);
 - empty normalized titles (merge-collision risk);
 - orphan labels (item_id with no item);
 - false overdue: auto overdue-risk at weight >= 0.95 asserted on
@@ -50,7 +53,10 @@ def check_invariants(register, now=None, schedule=None,
             "AND a.source=b.source AND a.weight=b.weight "
             "AND a.id<b.id AND a.invalidates=0 AND b.invalidates=0 "
             "AND julianday(b.created_at)-julianday(a.created_at) "
-            "BETWEEN 0 AND 7"),
+            "BETWEEN 0 AND 7 "
+            "AND NOT EXISTS (SELECT 1 FROM labels c "
+            "WHERE c.item_id=a.item_id AND c.label=a.label "
+            "AND c.source=a.source AND a.id<c.id AND c.id<b.id)"),
         "empty_normalized": one(
             "SELECT COUNT(*) FROM items WHERE normalized=''"),
         "orphan_labels": one(

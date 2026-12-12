@@ -62,6 +62,39 @@ class InvariantsTest(unittest.TestCase):
             report["violations"]["false_overdue_on_due_date"], 1)
 
 
+class DuplicateLabelTest(unittest.TestCase):
+    def _seq(self, reg, item_id, weights):
+        for i, w in enumerate(weights):
+            reg.add_label(item_id, "overdue-risk", weight=w,
+                          source="auto",
+                          now=datetime(2026, 12, 11, 17 + i))
+
+    def test_consecutive_repeat_is_duplicate(self):
+        reg = Register(":memory:")
+        item_id, _ = reg.add_item("action", "x", owner="o")
+        self._seq(reg, item_id, [0.7, 0.7])
+        r = check_invariants(reg, now=datetime(2026, 12, 12, 12))
+        self.assertEqual(
+            r["violations"]["duplicate_label_assertions_7d"], 1)
+
+    def test_weight_return_is_not_duplicate(self):
+        # 0.7 -> 0.95 -> 0.7: state changed and changed back.
+        reg = Register(":memory:")
+        item_id, _ = reg.add_item("action", "x", owner="o")
+        self._seq(reg, item_id, [0.7, 0.95, 0.7])
+        r = check_invariants(reg, now=datetime(2026, 12, 12, 12))
+        self.assertEqual(
+            r["violations"]["duplicate_label_assertions_7d"], 0)
+
+    def test_flood_counts_adjacent_not_combinatorial(self):
+        reg = Register(":memory:")
+        item_id, _ = reg.add_item("action", "x", owner="o")
+        self._seq(reg, item_id, [0.7, 0.7, 0.7])
+        r = check_invariants(reg, now=datetime(2026, 12, 12, 12))
+        self.assertEqual(
+            r["violations"]["duplicate_label_assertions_7d"], 2)
+
+
 class FreshnessInvariantsTest(unittest.TestCase):
     SCHED = {"jobs": [{"name": "hourly-triage", "cadence_hours": 1},
                       {"name": "weekly-x", "cadence_hours": 168}]}
