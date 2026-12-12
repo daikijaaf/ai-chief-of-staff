@@ -31,8 +31,9 @@ queue due/source 18.1%/21.7% plateaued, done stuck at 1.
 
 ## Omissions inventory (the proof holes, ordered)
 
-1. Drive markdown not yet connected (vault 56, memory, logs
-   connected; owner link ~60, hit rate unmeasured).
+1. Drive markdown connected at aggregate level this round:
+   199 files, 4.3MB, latest 2026-12-12; content not stored
+   or published. Owner link ~60, hit rate still unmeasured.
 2. Real-chat extraction precision/recall unmeasured.
 3. Human labels 13/300, evaluation gold invalid (contamination).
 4. Prediction calibration: non-circular below base rate;
