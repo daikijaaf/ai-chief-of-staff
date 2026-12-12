@@ -1,5 +1,16 @@
 # Self-Evolving Agent OS — the autonomous company
 
+## Name
+
+Everything built here is one named system: the **Self-Evolving
+Agent OS** (自己進化エージェントOS). Soul (direction), vessel
+(the machine), and proof (evidence) are one set, not three
+projects. The living instance runs as the owner's agent account;
+this repository is its public vessel and proof record, with
+private data never published and anonymized aggregates only.
+Current degrees: soul 81, vessel 92, proof 31, set 64 by
+components, external headline 71 (docs/39, docs/40).
+
 ## For AI experts: steal this in 10 minutes
 
 You probably do not need another agent framework. These parts are

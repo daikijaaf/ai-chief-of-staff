@@ -1,3 +1,10 @@
+## 1.47.0
+- Naming (docs/41): everything built is one named system, the
+  Self-Evolving Agent OS (自己進化エージェントOS), soul+vessel+
+  proof one set; living instance is the owner's agent account,
+  this repo is the public vessel/proof record. README name
+  section, skill current-state updated.
+
 ## 1.46.0
 - Perfection full set from definition (docs/40): soul 81, vessel
   92, proof 31, set 64, external 71. Proof actions only, each
