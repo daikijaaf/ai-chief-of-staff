@@ -21,6 +21,20 @@ measured, and what remains design. Version in [VERSION](VERSION).
   - Router: static anonymous key + attribution headers, per-provider
     chat path, failover unchanged, private payloads still refused.
 
+## 1.23.0
+
+- Unsloth GGUF LoRA training pack (`starter/training/`): balanced
+  multilingual dataset builder (extraction + thought-type +
+  premise-judge, chat JSONL, human/correction examples at 10x,
+  hash-frozen holdout with overlap refusal), training config for
+  Qwen4-35B-A3B UD-Q4_K_XL (8GB VRAM / 32GB RAM,
+  offload_layers="auto", LoRA r16), and holdout eval (per-task
+  macro precision/recall + premise bypass rate, before/after).
+  Built pack (private): train 54,110 rows / 24.9MB, holdout 10,800
+  rows / 4.9MB. Training itself needs an NVIDIA/AMD GPU host;
+  Mac/VM cannot train. Synthetic-distribution warning in README.
+  Tests 182 -> 184.
+
 ## 1.22.0
 
 - Claude-browser competition (crucible) wins, judged on measured

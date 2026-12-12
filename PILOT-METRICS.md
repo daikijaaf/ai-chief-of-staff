@@ -347,3 +347,11 @@ different-family LLM participants are pluggable but unexercised.
 - Thought hash chain: 318 thoughts chained, verification ok.
 - Human labels now weigh 10x in label state; human gold remains
   the scarcest signal in the system.
+
+## Training pack aggregate (2026-12-12)
+
+- LoRA pack built privately from labeled lines: train 54,110 rows
+  (extraction 42,000; thought-type 6,000; premise-judge 6,000;
+  human correction 11 examples at 10x = 110 rows), holdout 10,800
+  rows hash-frozen, train/holdout text overlap 0. Dataset itself
+  not published; synthetic distribution, holdout is an upper bound.
