@@ -1,3 +1,16 @@
+## 1.56.0
+- Complexity down (docs/52, modules/evolution_kernel.py): strict
+  evolution definition (independent unknown-task evaluation,
+  equal->simpler wins, regression->rollback, deletion counts),
+  action capability envelope (static tool schema routes
+  send/spend/delete/permission to owner; LLM reversible claims
+  ignored), before/after benchmark compare (0.44s->0.41s,
+  gates unchanged), memory hygiene (dedupe/stale decay/
+  contradiction), Japanese FP/FN classification, 1-7d prediction
+  admissibility, model abstraction. Rejected: wholesale deletion
+  and root reshuffle without parity evidence, duplicate pyproject.
+  330 module tests pass. Degrees held soul81/vessel90/proof31.
+
 ## 1.55.1
 - Invariant gate + date-only due semantics (docs/51,
   starter/chief/invariants.py, CLI `invariants`): date-only due
