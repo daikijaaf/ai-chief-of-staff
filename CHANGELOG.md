@@ -3,6 +3,13 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## Unreleased
+
+- Labeling deck UI translated to Japanese (buttons, instructions,
+  progress, export); internal label values unchanged. Back button
+  added. Frozen packs regenerate deck.html only; queue/blind hashes
+  untouched.
+
 ## 1.26.0
 
 - Expert-review defect fixes (docs/15): 12-role write permissions

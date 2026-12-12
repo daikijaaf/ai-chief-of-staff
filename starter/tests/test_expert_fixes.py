@@ -108,6 +108,12 @@ class LabelingPackTest(unittest.TestCase):
             labeling.write_pack(d, queue, blind, manifest)
             deck = Path(d, "deck.html").read_text()
             self.assertNotIn("predicted", deck)
+            # UI is Japanese; internal label values unchanged.
+            for kind, ja in labeling.KIND_LABELS_JA.items():
+                self.assertIn(f"onclick=\"label('{kind}')\">{ja}<", deck)
+            self.assertIn("迷ったら「なし」", deck)
+            self.assertIn("結果を書き出す", deck)
+            self.assertNotIn(">action<", deck)
         empty = labeling.score_pack(queue, [], manifest)
         self.assertEqual(empty["n_gold"], 0)
         self.assertIn("unmeasured", empty["status"])

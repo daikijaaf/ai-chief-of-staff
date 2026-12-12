@@ -31,6 +31,17 @@ from .core import RuleExtractor
 KINDS = ("action", "decision", "question", "risk", "commitment",
          "watchlist", "none")
 
+# Display labels for the deck UI. Internal label values stay KINDS.
+KIND_LABELS_JA = {
+    "action": "行動",
+    "decision": "決定",
+    "question": "質問",
+    "risk": "リスク",
+    "commitment": "約束",
+    "watchlist": "監視",
+    "none": "なし",
+}
+
 _ANON = [
     (re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "[email]"),
     (re.compile(r"https?://\S+"), "[url]"),
@@ -100,36 +111,45 @@ def write_pack(out_dir, queue, blind, manifest):
         json.dumps(manifest, indent=2), encoding="utf-8")
     (out / "deck.html").write_text(deck_html(blind), encoding="utf-8")
     (out / "README.md").write_text(
-        "# Blind labeling pack (private)\n\n"
-        "Label each line in deck.html or via the human-gold CLI "
-        "against blind.jsonl. Kinds: " + " ".join(KINDS) +
-        ".\nPredictions are in queue.jsonl and must not be opened "
-        "before labeling. Manifest hashes freeze this pack; "
-        "scoring refuses a changed pack.\n", encoding="utf-8")
+        "# ラベリング用パック（非公開）\n\n"
+        "deck.html を開き、1行ずつ読んで種類を選んでください。"
+        "迷ったら「なし」で大丈夫です。全部やらなくても、"
+        "途中までの書き出しで測定できます。\n"
+        "種類: " + "・".join(KIND_LABELS_JA[k] for k in KINDS) +
+        "。\n機械の予測は queue.jsonl にあり、"
+        "ラベリング前に開かないでください。"
+        "マニフェストのハッシュでこのパックは凍結されており、"
+        "変更されたパックは採点されません。\n", encoding="utf-8")
     return out
 
 
 def deck_html(blind):
     """Swipe-style blind deck: line + kind buttons, exports gold
-    JSONL via download. No predictions anywhere in the file."""
+    JSONL via download. No predictions anywhere in the file.
+    UI text is Japanese; internal label values stay KINDS."""
     data = json.dumps(blind, ensure_ascii=False)
     buttons = "".join(
-        f'<button onclick="label(\'{k}\')">{k}</button>' for k in KINDS)
-    return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
-<title>Blind labeling deck</title><style>
+        f'<button onclick="label(\'{k}\')">{KIND_LABELS_JA[k]}</button>'
+        for k in KINDS)
+    return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<title>ラベリング</title><style>
 body{{font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px}}
 #line{{font-size:20px;min-height:90px;border:1px solid #ccc;border-radius:12px;padding:20px}}
 button{{margin:4px;padding:10px 14px;font-size:15px}}</style></head><body>
+<p>1行ずつ読んで、種類を選んでください。迷ったら「なし」で大丈夫です。
+全部やらなくても、途中までの書き出しで測定できます。</p>
 <p id="prog"></p><div id="line"></div><p>{buttons}</p>
-<button onclick="download()">export gold.jsonl</button>
+<button onclick="back()">1つ戻る</button>
+<button onclick="download()">結果を書き出す（gold.jsonl）</button>
 <script>
 const rows={data};let i=0;const gold=[];
 function show(){{document.getElementById('prog').textContent=
- (i+1)+' / '+rows.length+' (blind: predictions hidden)';
+ Math.min(i+1,rows.length)+' / '+rows.length+'（予測は非表示）';
  document.getElementById('line').textContent=
- i<rows.length?rows[i].line:'done - export gold.jsonl';}}
+ i<rows.length?rows[i].line:'終わりです。「結果を書き出す」を押してください。';}}
 function label(k){{if(i>=rows.length)return;
  gold.push({{id:rows[i].id,line:rows[i].line,gold:k}});i++;show();}}
+function back(){{if(i===0)return;i--;gold.pop();show();}}
 function download(){{const b=new Blob([gold.map(r=>JSON.stringify(r)).join('\\n')+'\\n'],
  {{type:'application/json'}});const a=document.createElement('a');
  a.href=URL.createObjectURL(b);a.download='gold.jsonl';a.click();}}
