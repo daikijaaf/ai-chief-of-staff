@@ -25,7 +25,14 @@ Checks:
 - stale expected jobs: a scheduled job whose last ok run is older
   than twice its cadence (the watchdog convention). A job that has
   never run ok is missing/unmeasured, not a violation: a fresh
-  install has not broken anything yet.
+  install has not broken anything yet. Each stale job is named in
+  freshness.stale_jobs with age, cadence, threshold, the median
+  interval between its ok runs, and structural=true when that median
+  interval alone exceeds the threshold: the observed runner cadence
+  then guarantees staleness in the tail of every cycle, which is a
+  schedule/runner mismatch to fix, not a job that stopped. The count
+  stays a violation either way; relaxing the cadence to green the
+  gate would hide the mismatch.
 - predictions stale vs last triage: hourly-triage logs predictions
   in the same cycle it runs, so a newest prediction older than the
   last ok triage run (beyond a 60s tolerance) means the cycle
@@ -35,6 +42,7 @@ Checks:
 """
 from __future__ import annotations
 
+import statistics
 from datetime import timedelta
 
 from .core import DEFAULT_SCHEDULE, OPEN_STATUSES, parse_dt, utcnow
@@ -83,6 +91,7 @@ def check_invariants(register, now=None, schedule=None,
             "AND status NOT IN ('done','closed')"),
     }
     job_age_hours = {}
+    stale_detail = []
     stale_jobs = never_run = 0
     for job in schedule.get("jobs", []):
         row = conn.execute(
@@ -97,6 +106,22 @@ def check_invariants(register, now=None, schedule=None,
         job_age_hours[job["name"]] = round(age_h, 2)
         if age_h > 2 * job["cadence_hours"]:
             stale_jobs += 1
+            runs = [parse_dt(r[0]) for r in conn.execute(
+                "SELECT ran_at FROM job_runs WHERE job=? "
+                "AND status='ok' ORDER BY ran_at", (job["name"],))]
+            intervals = [(b - a).total_seconds() / 3600
+                         for a, b in zip(runs, runs[1:])]
+            median_iv = (round(statistics.median(intervals), 2)
+                         if intervals else None)
+            stale_detail.append({
+                "name": job["name"],
+                "age_hours": round(age_h, 2),
+                "cadence_hours": job["cadence_hours"],
+                "threshold_hours": 2 * job["cadence_hours"],
+                "median_interval_hours": median_iv,
+                "structural": bool(median_iv is not None and
+                                   median_iv > 2 * job["cadence_hours"]),
+            })
     violations["stale_expected_jobs"] = stale_jobs
     missing["expected_jobs_never_run_ok"] = never_run
 
@@ -121,6 +146,7 @@ def check_invariants(register, now=None, schedule=None,
          fresh_since.strftime("%Y-%m-%dT%H:%M:%S"))).fetchone()[0]
     freshness = {
         "job_age_hours": job_age_hours,
+        "stale_jobs": stale_detail,
         "newest_prediction_age_hours": (
             round((now - newest_pred).total_seconds() / 3600, 2)
             if newest_pred else None),

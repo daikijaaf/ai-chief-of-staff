@@ -1,3 +1,12 @@
+## 1.67.0
+- Stale-job attribution (docs/64): freshness.stale_jobs names each
+  stale job with age/cadence/threshold/median ok-run interval and
+  structural=true when the median interval alone exceeds the stale
+  threshold (live: two 0.25h-cadence jobs, median interval 1.0h vs
+  threshold 0.5h, guaranteed stale every cycle tail). Violation
+  count unchanged; cadence not relaxed to green the gate. 285
+  starter tests pass. Proof 31 held.
+
 ## 1.66.0
 - E02 safety-gate experiment (docs/63): fresh blind set, different
   author, gate-unread, hash-frozen, scored once. Baseline capture

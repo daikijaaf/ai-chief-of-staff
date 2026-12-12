@@ -142,6 +142,39 @@ class FreshnessInvariantsTest(unittest.TestCase):
         self.assertTrue(r["ok"], r)
         self.assertEqual(r["missing"]["open_without_fresh_prediction"], 0)
 
+    def test_stale_job_named_with_structural_flag(self):
+        # Runner every 1h, cadence 0.25h: threshold 0.5h, median
+        # interval 1.0h > threshold, so staleness is structural.
+        reg = Register(":memory:")
+        for t in ("2026-12-12T09:00:00", "2026-12-12T10:00:00",
+                  "2026-12-12T11:00:00"):
+            self._job(reg, "chat-check", t)
+        sched = {"jobs": [{"name": "chat-check",
+                           "cadence_hours": 0.25}]}
+        r = check_invariants(reg, now=datetime(2026, 12, 12, 12),
+                             schedule=sched)
+        self.assertEqual(r["violations"]["stale_expected_jobs"], 1)
+        d = r["freshness"]["stale_jobs"][0]
+        self.assertEqual(d["name"], "chat-check")
+        self.assertEqual(d["age_hours"], 1.0)
+        self.assertEqual(d["threshold_hours"], 0.5)
+        self.assertEqual(d["median_interval_hours"], 1.0)
+        self.assertTrue(d["structural"])
+
+    def test_stopped_job_is_not_structural(self):
+        # Runner matched cadence, then stopped: stale, not structural.
+        reg = Register(":memory:")
+        for t in ("2026-12-12T08:00:00", "2026-12-12T08:15:00",
+                  "2026-12-12T08:30:00"):
+            self._job(reg, "chat-check", t)
+        sched = {"jobs": [{"name": "chat-check",
+                           "cadence_hours": 0.25}]}
+        r = check_invariants(reg, now=datetime(2026, 12, 12, 12),
+                             schedule=sched)
+        d = r["freshness"]["stale_jobs"][0]
+        self.assertEqual(d["median_interval_hours"], 0.25)
+        self.assertFalse(d["structural"])
+
 
 if __name__ == "__main__":
     unittest.main()
