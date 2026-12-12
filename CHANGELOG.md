@@ -3,6 +3,23 @@
 Format: newest first. Each release states what changed, what was
 measured, and what remains design. Version in [VERSION](VERSION).
 
+## 1.26.0
+
+- Expert-review defect fixes (docs/15): 12-role write permissions
+  enforced in code; human/owner label priority requires an
+  authenticated principal (token possession), self-declared source
+  strings refused, defaults changed manual -> auto.
+- Free-judge router wired into the premise gate
+  (strength.RouterJudge, CLI premise-check --judge free-router).
+- Private-content refusal default-on in the provider router:
+  undeclared payloads refused before any network call; synthetic
+  routing needs explicit declaration.
+- Template dialectic runs labeled mode=template-non-intelligent,
+  opinions_claim_allowed=False.
+- Real-chat labeling pack (chief.labeling): anonymized blind
+  sampling, hash-frozen manifest, deck export, Wilson-CI scoring.
+  Starter tests 184 -> 192, module tests 14.
+
 ## 1.25.0
 
 - Expert-adoption pass: five standalone stdlib modules under

@@ -6,14 +6,14 @@ weights move only on recorded outcomes, never on synthetic data you
 mark as such.
 
     from thought_ledger import ThoughtLedger
-    led = ThoughtLedger("thoughts.db")
+    led = ThoughtLedger("thoughts.db", owner_token="...")  # human source needs token
     tid = led.add("premise", "User state outranks revenue", source="human", confidence=0.9)
     led.label(tid, "user-first", source="human")
     led.outcome(tid, "correct")          # weight +0.10
     print(led.stats(), led.verify_chain())
 """
 from __future__ import annotations
-import hashlib, sqlite3
+import hashlib, hmac, os, sqlite3
 from datetime import datetime, timezone
 
 TYPES = ("premise", "option", "evidence", "counterargument", "decision", "uncertainty")
@@ -26,7 +26,12 @@ def _now():
 
 
 class ThoughtLedger:
-    def __init__(self, path=":memory:"):
+    def __init__(self, path=":memory:", owner_token=None):
+        # Human priority is authenticated, not self-declared:
+        # source="human" requires owner_token matching
+        # CHIEF_OWNER_TOKEN in the environment.
+        self._owner_ok = bool(owner_token) and hmac.compare_digest(
+            str(owner_token), os.environ.get("CHIEF_OWNER_TOKEN", ""))
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript("""
@@ -41,7 +46,12 @@ class ThoughtLedger:
           thought_id INTEGER, outcome TEXT, detail TEXT, ts TEXT);
         """)
 
-    def add(self, thought_type, text, source="manual", confidence=0.7, synthetic=False):
+    def _gate(self, source):
+        if source in ("human", "owner", "manual") and not self._owner_ok:
+            raise PermissionError(
+                "human source requires authenticated owner_token")
+    def add(self, thought_type, text, source="auto", confidence=0.7, synthetic=False):
+        self._gate(source)
         if thought_type not in TYPES:
             raise ValueError(f"type must be one of {TYPES}")
         prev = self.db.execute(
@@ -59,6 +69,7 @@ class ThoughtLedger:
         return cur.lastrowid
 
     def label(self, thought_id, label, source="auto", confidence=0.7):
+        self._gate(source)
         weight = confidence * (10.0 if source == "human" else 1.0)
         self.db.execute("INSERT OR IGNORE INTO labels VALUES(?,?,?,?)",
                         (thought_id, label, source, weight))

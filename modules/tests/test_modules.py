@@ -54,7 +54,8 @@ class DecisionSafetyTest(unittest.TestCase):
 
 class ThoughtLedgerTest(unittest.TestCase):
     def test_chain_weight_labels(self):
-        led = ThoughtLedger()
+        import os; os.environ["CHIEF_OWNER_TOKEN"]="t"
+        led = ThoughtLedger(owner_token="t")
         tid = led.add("premise", "user first", source="human", confidence=0.9)
         led.label(tid, "core", source="auto")
         led.label(tid, "core", source="human")

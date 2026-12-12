@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import tempfile
 from pathlib import Path
 
@@ -10,6 +11,15 @@ from . import core
 from .core import Register, parse_dt
 
 DEMO_DIR = Path(__file__).resolve().parent.parent / "demo"
+
+
+def _owner_principal():
+    """Mint owner principal from token possession only: presented
+    token in CHIEF_OWNER_TOKEN_PRESENTED vs expected
+    CHIEF_OWNER_TOKEN. A --source owner string alone mints nothing."""
+    from .identity import authenticate_owner
+    return authenticate_owner(
+        os.environ.get("CHIEF_OWNER_TOKEN_PRESENTED", ""))
 
 
 def _print_items(items):
@@ -139,7 +149,7 @@ def main(argv=None):
     p.add_argument("--impact", type=float, required=True)
     p.add_argument("--cheapest-falsification", required=True,
                    help="smallest experiment that could break the premise")
-    p.add_argument("--source", default="manual")
+    p.add_argument("--source", default="auto")
     p = sub.add_parser("premise-attack-queue")
     p.add_argument("--aggregate", action="store_true",
                    help="counts and fragility distribution only")
@@ -157,7 +167,7 @@ def main(argv=None):
     p = sub.add_parser("thought-quality"); p.add_argument("id", type=int)
     p = sub.add_parser("label-add"); p.add_argument("item_id", type=int)
     p.add_argument("label"); p.add_argument("--weight", type=float, default=1.0)
-    p.add_argument("--source", default="manual")
+    p.add_argument("--source", default="auto")
     p.add_argument("--source-trust", type=float, default=1.0)
     p.add_argument("--invalidate", action="store_true",
                    help="append an invalidation assertion (deletion)")
@@ -182,6 +192,15 @@ def main(argv=None):
                    help="apply proposals >= --min-confidence to empty fields")
     p.add_argument("--min-confidence", type=float, default=0.6)
     sub.add_parser("premise-scan")
+    p = sub.add_parser("premise-check"); p.add_argument("text")
+    p.add_argument("--judge", choices=("none", "free-router"),
+                   default="none",
+                   help="free-router: different-family semantic judge "
+                        "via free providers (synthetic text only)")
+    p.add_argument("--executor-family", default="claude")
+    p.add_argument("--declare-synthetic", action="store_true",
+                   help="assert the text is synthetic; required for "
+                        "free-router judging (default-on refusal)")
     sub.add_parser("derive-labels")
     p = sub.add_parser("queue-rank"); p.add_argument("--top", type=int, default=10)
     p.add_argument("--out", help="private ranked list file (titles included)")
@@ -189,9 +208,17 @@ def main(argv=None):
                    help="anonymized counts only, no titles")
     p = sub.add_parser("correction-gold")
     p.add_argument("--out", help="private labeling pack file (detail text)")
+    p = sub.add_parser("labeling-pack")
+    p.add_argument("--input", required=True,
+                   help="text file, one candidate line per line (local, private)")
+    p.add_argument("--out", required=True, help="pack directory (private)")
+    p.add_argument("--n", type=int, default=300)
+    p = sub.add_parser("labeling-score")
+    p.add_argument("--pack", required=True, help="pack directory")
+    p.add_argument("--gold", required=True, help="human gold JSONL")
     p = sub.add_parser("thought-add"); p.add_argument("thought_type")
     p.add_argument("text")
-    p.add_argument("--source", default="manual")
+    p.add_argument("--source", default="auto")
     p.add_argument("--source-trust", type=float, default=1.0)
     p.add_argument("--confidence", type=float, default=0.5)
     p.add_argument("--item", type=int); p.add_argument("--decision", type=int)
@@ -204,7 +231,7 @@ def main(argv=None):
     sub.add_parser("thought-stats")
     p = sub.add_parser("thought-outcome"); p.add_argument("id", type=int)
     p.add_argument("outcome"); p.add_argument("--detail", default="")
-    p.add_argument("--source", default="manual")
+    p.add_argument("--source", default="auto")
     p.add_argument("--source-trust", type=float, default=1.0)
     p = sub.add_parser("thought-backfill")
     p.add_argument("--supervisor-log", help="markdown file to decompose")
@@ -229,10 +256,10 @@ def main(argv=None):
     p.add_argument("to_thought", type=int)
     p.add_argument("relation", help="supports|contradicts|derives_from")
     p.add_argument("--weight", type=float, default=0.5)
-    p.add_argument("--source", default="manual")
+    p.add_argument("--source", default="auto")
     p = sub.add_parser("belief-edge-eval"); p.add_argument("edge_id", type=int)
     p.add_argument("oos_delta", type=float)
-    p.add_argument("--detail", default=""); p.add_argument("--source", default="manual")
+    p.add_argument("--detail", default=""); p.add_argument("--source", default="auto")
     sub.add_parser("belief-stats")
     p = sub.add_parser("belief-strength"); p.add_argument("thought_id", type=int)
     p = sub.add_parser("proxy-check"); p.add_argument("domain")
@@ -456,8 +483,9 @@ def main(argv=None):
                 label_id = reg.add_label(
                     args.item_id, args.label, weight=args.weight,
                     source=args.source, source_trust=args.source_trust,
-                    invalidate=args.invalidate, now=now)
-            except ValueError as exc:
+                    invalidate=args.invalidate, now=now,
+                    principal=_owner_principal())
+            except (ValueError, PermissionError) as exc:
                 raise SystemExit(str(exc))
             kind = "invalidation" if args.invalidate else "label"
             print(f"{kind} assertion #{label_id} recorded for item "
@@ -523,6 +551,28 @@ def main(argv=None):
             from . import capability
             print(json.dumps(capability.premise_flag_scan(reg, now=now),
                              indent=2))
+        elif args.cmd == "premise-check":
+            from . import strength
+            judge = None
+            if args.judge == "free-router":
+                from .providers import Router
+                try:
+                    judge = strength.RouterJudge(
+                        Router(), executor_family=args.executor_family,
+                        synthetic_declared=args.declare_synthetic)
+                except ValueError as exc:
+                    raise SystemExit(str(exc))
+            try:
+                verdict = strength.judge_premises(
+                    reg, args.text, judge=judge,
+                    executor_family=args.executor_family, now=now)
+            except Exception as exc:
+                print(json.dumps({"needs_confirmation": True,
+                                  "error": str(exc)}, indent=2))
+                raise SystemExit(2)
+            if judge is not None:
+                verdict["judge_route"] = judge.last_result
+            print(json.dumps(verdict, indent=2, ensure_ascii=False))
         elif args.cmd == "derive-labels":
             from . import strength
             print(json.dumps(strength.derive_work_labels(reg, now=now),
@@ -553,6 +603,30 @@ def main(argv=None):
                 Path(args.out).write_text(json.dumps(
                     pack, indent=2, ensure_ascii=False))
             print(json.dumps(aggregate, indent=2))
+        elif args.cmd == "labeling-pack":
+            from . import labeling
+            lines = Path(args.input).read_text(
+                encoding="utf-8").splitlines()
+            queue, blind, manifest = labeling.build_pack(
+                lines, n=args.n)
+            labeling.write_pack(args.out, queue, blind, manifest)
+            print(json.dumps(manifest, indent=2))
+        elif args.cmd == "labeling-score":
+            from . import labeling
+            pack = Path(args.pack)
+            queue = [json.loads(l) for l in
+                     (pack / "queue.jsonl").read_text(
+                         encoding="utf-8").splitlines() if l.strip()]
+            manifest = json.loads((pack / "manifest.json").read_text(
+                encoding="utf-8"))
+            gold = [json.loads(l) for l in
+                    Path(args.gold).read_text(
+                        encoding="utf-8").splitlines() if l.strip()]
+            try:
+                print(json.dumps(labeling.score_pack(
+                    queue, gold, manifest), indent=2))
+            except ValueError as exc:
+                raise SystemExit(str(exc))
         elif args.cmd == "thought-add":
             from . import thoughts
             try:
@@ -563,8 +637,8 @@ def main(argv=None):
                     decision_id=args.decision, correction_id=args.correction,
                     domain_labels=[s for s in args.domain.split(",") if s],
                     risk_labels=[s for s in args.risk.split(",") if s],
-                    now=now)
-            except ValueError as exc:
+                    now=now, principal=_owner_principal())
+            except (ValueError, PermissionError) as exc:
                 raise SystemExit(str(exc))
             print(f"{'added' if created else 'already recorded'} "
                   f"thought #{tid} [{args.thought_type}]")
@@ -584,8 +658,8 @@ def main(argv=None):
                 oid, created = thoughts.record_thought_outcome(
                     reg, args.id, args.outcome, detail=args.detail,
                     source=args.source, source_trust=args.source_trust,
-                    now=now)
-            except ValueError as exc:
+                    now=now, principal=_owner_principal())
+            except (ValueError, PermissionError) as exc:
                 raise SystemExit(str(exc))
             print(f"{'recorded' if created else 'already recorded'} "
                   f"outcome #{oid} for thought #{args.id}: {args.outcome}; "

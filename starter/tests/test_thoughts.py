@@ -3,6 +3,8 @@ import json
 import unittest
 
 from chief import core, thoughts
+from chief.identity import authenticate_owner
+OWNER = authenticate_owner("test-token", env={"CHIEF_OWNER_TOKEN": "test-token"})
 from chief.core import Register, parse_dt
 
 NOW = parse_dt("2026-02-01")
@@ -17,11 +19,11 @@ class ThoughtTest(unittest.TestCase):
 
     def test_add_and_idempotent(self):
         tid, created = thoughts.add_thought(
-            self.reg, "premise", "Owner decides spending", source="human",
+            self.reg, "premise", "Owner decides spending", source="human", principal=OWNER,
             confidence=0.95, now=NOW)
         self.assertTrue(created)
         tid2, created2 = thoughts.add_thought(
-            self.reg, "premise", "Owner decides spending", source="human",
+            self.reg, "premise", "Owner decides spending", source="human", principal=OWNER,
             confidence=0.95, now=NOW)
         self.assertEqual(tid, tid2)
         self.assertFalse(created2)
@@ -56,7 +58,7 @@ class ThoughtTest(unittest.TestCase):
             thoughts.add_thought_label(self.reg, tid, "reporting", "domain",
                                        weight=1.0, source="auto", now=NOW)
         thoughts.add_thought_label(self.reg, tid, "reporting", "domain",
-                                   weight=0.4, source="human", now=NOW)
+                                   weight=0.4, source="human", principal=OWNER, now=NOW)
         state = thoughts.thought_label_state(self.reg, tid, now=NOW)
         # Human assertion outranks auto and weighs 10x: 0.4 * 10.
         self.assertAlmostEqual(state["reporting"]["score"], 4.0, places=6)
@@ -64,7 +66,7 @@ class ThoughtTest(unittest.TestCase):
     def test_weight_updates_from_outcomes_bounded(self):
         tid, _ = thoughts.add_thought(
             self.reg, "decision", "Proxy the reversible step",
-            source="executor", source_trust=0.7, confidence=0.7, now=NOW)
+            source="decision-proxy", source_trust=0.7, confidence=0.7, now=NOW)
         base = thoughts.thought_weight(self.reg, tid)
         self.assertAlmostEqual(base["weight"], 0.49, places=4)
         thoughts.record_thought_outcome(self.reg, tid, "correct",
@@ -139,7 +141,7 @@ class ThoughtTest(unittest.TestCase):
 
     def test_stats_aggregates_have_no_text(self):
         thoughts.add_thought(self.reg, "premise", "secret reasoning text",
-                             source="human", confidence=0.9, now=NOW)
+                             source="human", principal=OWNER, confidence=0.9, now=NOW)
         blob = json.dumps(thoughts.thought_stats(self.reg))
         self.assertNotIn("secret reasoning", blob)
         stats = thoughts.thought_stats(self.reg)

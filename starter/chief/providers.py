@@ -2,9 +2,11 @@
 
 Design rules, learned the hard way:
 - Free tiers change weekly and prompts may be used to improve the
-  provider's service. Every free provider here defaults to
-  ``synthetic-only`` privacy: the router refuses private payloads
-  unless a provider is explicitly re-tiered after a terms review.
+  provider's service. Privacy refusal is DEFAULT-ON (v1.26): chat()
+  refuses every payload unless the caller explicitly declares it
+  synthetic (synthetic_declared=True) or explicitly requests
+  private-ok routing, which only private-ok providers may serve.
+  Forgetting the argument can no longer leak private content.
 - Keys come from environment variables only, never from config files.
 - The premise judge must be a different model family than the
   executor; same-family judging is refused, not warned about.
@@ -139,7 +141,7 @@ class Router:
     transport: object = _urllib_transport
     timeout: float = 60.0
 
-    def candidates(self, privacy=PRIVACY_SYNTHETIC, role="executor",
+    def candidates(self, privacy=None, role="executor",
                    executor_family=None, author_family=None,
                    attacker_family=None, exclude_families=()):
         # Family-counting review (crucible import): a judge must
@@ -163,11 +165,30 @@ class Router:
             out.append(p)
         return out
 
-    def chat(self, messages, privacy=PRIVACY_SYNTHETIC, role="executor",
+    def chat(self, messages, privacy=None, role="executor",
              executor_family=None, max_tokens=800, author_family=None,
-             attacker_family=None, exclude_families=()):
+             attacker_family=None, exclude_families=(),
+             synthetic_declared=False):
         """Return dict(content, provider, requested_model, served_model,
-        latency_s, attempts). Fail over on 429/5xx/transport error."""
+        latency_s, attempts). Fail over on 429/5xx/transport error.
+
+        Default-on refusal: with neither synthetic_declared=True nor
+        privacy=PRIVACY_PRIVATE, the payload is treated as private
+        and refused before any network call. Declaring synthetic is
+        an explicit caller assertion, recorded in the result."""
+        if privacy is None:
+            if synthetic_declared:
+                privacy = PRIVACY_SYNTHETIC
+            else:
+                raise ProviderError(
+                    "refused: payload privacy undeclared. Free routes "
+                    "are synthetic-only; pass synthetic_declared=True "
+                    "only for synthetic content, or privacy="
+                    "'private-ok' to restrict to private-ok providers")
+        elif privacy == PRIVACY_SYNTHETIC and not synthetic_declared:
+            raise ProviderError(
+                "refused: privacy='synthetic-only' requires explicit "
+                "synthetic_declared=True")
         attempts = []
         for p in self.candidates(privacy, role, executor_family,
                                  author_family, attacker_family,
@@ -207,6 +228,8 @@ class Router:
                 continue
             attempts.append({"provider": p.name, "status": status})
             return {"content": content, "provider": p.name,
+                    "privacy": privacy,
+                    "synthetic_declared": bool(synthetic_declared),
                     "family": p.family, "requested_model": p.model,
                     "served_model": data.get("model"),
                     "latency_s": latency, "attempts": attempts}

@@ -11,6 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from chief import core
+from chief.identity import authenticate_owner
+OWNER = authenticate_owner("test-token", env={"CHIEF_OWNER_TOKEN": "test-token"})
 from chief.core import Register, RuleExtractor, Record, parse_dt
 
 T0 = parse_dt("2026-01-12")
@@ -171,7 +173,7 @@ class CompetitionFixesTest(unittest.TestCase):
         self.assertAlmostEqual(state["risk"]["score"], 0.45)
         self.assertEqual(state["risk"]["assertions"], 5)
         # Human assertion supersedes auto on the same label.
-        self.reg.add_label(item, "risk", weight=0.2, source="manual",
+        self.reg.add_label(item, "risk", weight=0.2, source="manual", principal=OWNER,
                            now=T0)
         state = self.reg.label_state(item, now=T0)
         # Human label weighs 10x (v1.20): 0.2 * 10.

@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from .identity import check_write
 from .prediction import (INITIAL_WEIGHTS, WEIGHT_LEARNING_RATE,
                          WEIGHT_REGULARIZATION, WEIGHT_SHRINKAGE_N0,
                          compute_weight_steps, raw_score)
@@ -333,13 +334,16 @@ class Register:
     def add_item(self, kind, title, owner=None, due=None, deliverable=None,
                  definition_of_done=None, status="open", blocker=None,
                  source_ref=None, source_ts=None, needs_confirmation=False,
-                 meta=None, now=None, dedup=True, check_premises=True):
+                 meta=None, now=None, dedup=True, check_premises=True,
+                 actor=None, principal=None):
         """Add an item. With dedup, a matching open item (same kind,
         normalized title, compatible owner) is merged instead of duplicated.
         Returns (item_id, merged_bool). Contradictory owner/due on a match
         records a conflict and does not overwrite."""
         if kind not in KINDS:
             raise ValueError(f"unknown kind: {kind}")
+        if actor is not None:
+            check_write(actor, principal, item_kind=kind)
         if status not in STATUSES:
             raise ValueError(f"unknown status: {status}")
         now = now or utcnow()
@@ -663,8 +667,12 @@ class Register:
     # deletion is an invalidation assertion. Current state is a
     # weighted distribution computed on read with freshness decay, so
     # label evolution needs no migration and costs one insert.
-    def add_label(self, item_id, label, weight=1.0, source="manual",
-                  source_trust=1.0, invalidate=False, now=None):
+    def add_label(self, item_id, label, weight=1.0, source="auto",
+                  source_trust=1.0, invalidate=False, now=None,
+                  principal=None):
+        # Identity gate: human priority needs authenticated principal;
+        # role sources stay inside role write permissions.
+        check_write(source, principal, label=True)
         label = str(label).strip().lower()
         if not label:
             raise ValueError("label must not be empty")

@@ -2,6 +2,8 @@
 import unittest
 
 from chief import atlas, core, dialectic, thoughts
+from chief.identity import authenticate_owner
+OWNER = authenticate_owner("test-token", env={"CHIEF_OWNER_TOKEN": "test-token"})
 from chief.core import Register, parse_dt
 
 NOW = parse_dt("2026-02-01")
@@ -176,7 +178,7 @@ class AtlasTest(unittest.TestCase):
     def test_quality_dimensions_separate_no_aggregate(self):
         item_id, _ = self.reg.add_item("action", "do thing", now=NOW)
         tid, _ = thoughts.add_thought(
-            self.reg, "decision", "proceed with plan", source="executor",
+            self.reg, "decision", "proceed with plan", source="decision-proxy",
             confidence=0.8, item_id=item_id,
             domain_labels=["ops", "risk"], now=NOW)
         thoughts.add_thought(
@@ -192,14 +194,14 @@ class AtlasTest(unittest.TestCase):
         self.assertIsNone(
             quality["dimensions"]["prediction_usefulness"])
         thoughts.record_thought_outcome(self.reg, tid, "correct",
-                                        source="human", now=NOW)
+                                        source="human", principal=OWNER, now=NOW)
         quality = atlas.thought_quality_dimensions(self.reg, tid)
         self.assertEqual(
             quality["dimensions"]["prediction_usefulness"], 1.0)
 
     def test_quality_aggregate_per_dimension(self):
         thoughts.add_thought(self.reg, "premise", "users first",
-                             source="human", now=NOW)
+                             source="human", principal=OWNER, now=NOW)
         agg = atlas.quality_aggregate(self.reg)
         self.assertEqual(agg["thoughts"], 1)
         self.assertEqual(set(agg["dimensions"]),

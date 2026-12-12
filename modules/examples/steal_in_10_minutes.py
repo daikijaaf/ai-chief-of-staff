@@ -21,7 +21,7 @@ print("safe:", proxy_decision("Draft the weekly summary",
 
 led = ThoughtLedger()
 tid = led.add("counterargument", "Keyword gates miss paraphrase", source="supervisor")
-led.label(tid, "known-limit", source="human")
+led.label(tid, "known-limit", source="supervisor")
 led.outcome(tid, "correct")
 print("ledger:", led.stats(), led.verify_chain())
 

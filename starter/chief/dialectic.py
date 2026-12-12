@@ -42,8 +42,15 @@ Anti-echo guards:
     prediction-backtest state at freeze time, so later outcomes can
     be scored against what the conversation claimed, not hindsight.
 
-Participants are pluggable. The default local participants are
-deterministic and spend $0: they argue from register state (open
+Participants are pluggable. TEMPLATE MODE WARNING (v1.26): the
+default local participants are deterministic templates, NOT
+intelligent agents and NOT twelve opinions. They rephrase register
+counts in role-shaped sentences. Results carry
+mode="template-non-intelligent" and opinions_claim_allowed=False;
+claiming multi-role deliberation from a template run is refused by
+the result contract. Only runs with model-backed participants may
+claim opinions. The templates spend $0 and argue from register
+state (open
 gaps, corrections, premises, metrics, decision queue). An LLM
 participant implements speak(role, topic, context) -> turn dict;
 the engine validates shape, records thoughts, and enforces stops
@@ -316,6 +323,9 @@ def converse(register, topic, rounds=6, max_thoughts=120,
         raise ValueError("rounds>=1 and max_thoughts>=5 required")
     local = LocalParticipants(register, now=now)
     participants = participants or {}
+    model_roles = sorted(r for r, p in participants.items()
+                         if not isinstance(p, LocalParticipants))
+    template_mode = not model_roles
     judge = participants.get("premise-judge", local)
     # Local premise check is the keyword gate, a different mechanism
     # from local claim generation; declare it as its own family so
@@ -343,11 +353,11 @@ def converse(register, topic, rounds=6, max_thoughts=120,
         ("uncertainty", "predictor"), ("decision", "decision-proxy"),
         ("claim", "pmo"), ("counterargument", "evolution-competition"),
         ("evidence", "extractor"), ("premise-check", "premise-judge"),
-        ("uncertainty", "labeler"), ("decision", "reporter"),
+        ("uncertainty", "labeler"), ("evidence", "reporter"),
         ("claim", "market-researcher"),
         ("counterargument", "supervisor"),
         ("evidence", "predictor"), ("premise-check", "premise-judge"),
-        ("uncertainty", "data-quality"), ("decision", "executor"),
+        ("uncertainty", "data-quality"), ("decision", "decision-proxy"),
     ]
     session = _hash(f"{topic}|{fmt_dt(now)}")
     turns, seen_counter, seen_evidence = [], set(), set()
@@ -667,7 +677,7 @@ def converse(register, topic, rounds=6, max_thoughts=120,
                    + f" Backtest at freeze: "
                      f"{json.dumps(backtest_link, sort_keys=True)}.")
     frozen_id, frozen_created = thoughts.add_thought(
-        register, "decision", frozen_text, source="reporter",
+        register, "decision", frozen_text, source="decision-proxy",
         source_trust=0.8, confidence=round(0.7 * confidence_factor, 4),
         item_id=item_id,
         domain_labels=["dialectic", "reporter", "frozen-conclusion"],
@@ -683,6 +693,15 @@ def converse(register, topic, rounds=6, max_thoughts=120,
                    f"thoughts+{thoughts_added}", now, reversible=True)
     roles_spoken = sorted({t["role"] for t in turns})
     return {
+        "mode": ("template-non-intelligent" if template_mode
+                 else "model-participants"),
+        "intelligent": not template_mode,
+        "opinions_claim_allowed": not template_mode,
+        "model_backed_roles": model_roles,
+        "template_warning": (
+            "deterministic templates rephrasing register counts; "
+            "not twelve opinions, not deliberation"
+            if template_mode else ""),
         "topic": topic, "session": session, "rounds_run": rnd,
         "stop_reason": stop_reason, "turns": len(turns),
         "thoughts_added": thoughts_added,
@@ -718,6 +737,11 @@ def converse_aggregate(result):
     for f in result["premise_fates"]:
         fates[f["fate"]] = fates.get(f["fate"], 0) + 1
     return {
+        "mode": result.get("mode", "unknown"),
+        "intelligent": result.get("intelligent", False),
+        "opinions_claim_allowed":
+            result.get("opinions_claim_allowed", False),
+        "model_backed_roles": result.get("model_backed_roles", []),
         "rounds_run": result["rounds_run"],
         "stop_reason": result["stop_reason"],
         "turns": result["turns"],

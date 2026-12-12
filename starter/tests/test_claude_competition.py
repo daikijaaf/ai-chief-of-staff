@@ -5,6 +5,8 @@ import json
 import unittest
 
 from chief import calibration, core, dialectic, thoughts
+from chief.identity import authenticate_owner
+OWNER = authenticate_owner("test-token", env={"CHIEF_OWNER_TOKEN": "test-token"})
 from chief.core import Register, parse_dt
 
 NOW = parse_dt("2026-02-01")
@@ -145,7 +147,7 @@ class HumanLabelWeightTest(unittest.TestCase):
         item, _ = reg.add_item("action", "x", now=NOW)
         reg.add_label(item, "auto-label", weight=1.0, source="auto",
                       now=NOW)
-        reg.add_label(item, "human-label", weight=1.0, source="human",
+        reg.add_label(item, "human-label", weight=1.0, source="human", principal=OWNER,
                       now=NOW)
         state = reg.label_state(item, now=NOW)
         self.assertAlmostEqual(state["human-label"]["score"], 10.0)
@@ -159,7 +161,7 @@ class HumanLabelWeightTest(unittest.TestCase):
                                       domain_labels=["reporting"],
                                       now=NOW)
         thoughts.add_thought_label(reg, tid, "reporting", "domain",
-                                   weight=0.4, source="human", now=NOW)
+                                   weight=0.4, source="human", principal=OWNER, now=NOW)
         state = thoughts.thought_label_state(reg, tid, now=NOW)
         self.assertAlmostEqual(state["reporting"]["score"], 4.0)
         reg.close()

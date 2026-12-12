@@ -19,6 +19,7 @@ Design rules, stated plainly:
 """
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
 
@@ -87,6 +88,73 @@ class CallableJudge(PremiseJudge):
 
     def judge(self, text, premises):
         return self.fn(text, premises)
+
+
+class RouterJudge(PremiseJudge):
+    """Semantic premise judge backed by the free-provider router.
+
+    Wires chief.providers.Router into the premise-gate path
+    (v1.26; previously the router existed but nothing called it).
+    Family is the family that actually answers, resolved from the
+    router candidate list before the call and recorded after.
+    Privacy: free routes are synthetic-only and refusal is
+    default-on, so this judge refuses to run unless the caller
+    explicitly declares the judged text synthetic. Private premise
+    text needs a private-ok provider or a local model instead."""
+
+    def __init__(self, router, executor_family,
+                 synthetic_declared=False, author_family=None,
+                 attacker_family=None):
+        if not executor_family:
+            raise ValueError("executor_family required for judge "
+                             "independence")
+        self.router = router
+        self.executor_family = executor_family
+        self.author_family = author_family
+        self.attacker_family = attacker_family
+        self.synthetic_declared = synthetic_declared
+        cands = router.candidates(role="judge",
+                                  executor_family=executor_family,
+                                  author_family=author_family,
+                                  attacker_family=attacker_family)
+        if not cands:
+            raise ValueError("no different-family judge provider "
+                             "eligible")
+        self.family = cands[0].family
+        self.last_result = None
+
+    def judge(self, text, premises):
+        if not self.synthetic_declared:
+            raise RuntimeError(
+                "free-router judge refused: judged text not declared "
+                "synthetic (free routes may train on prompts); "
+                "declare synthetic or use a private-ok/local judge")
+        premise_lines = "\n".join(
+            f"- {p.get('subject','')}: {p.get('rule','')}"
+            for p in premises) or "(no premises recorded)"
+        prompt = (
+            "You are a premise judge. Flag only a clear semantic "
+            "conflict between the proposal and a premise. Reply "
+            "with JSON only: {\"flag\": true|false, \"reason\": "
+            "\"...\", \"confidence\": 0..1}.\nPremises:\n"
+            + premise_lines + "\nProposal:\n" + str(text))
+        out = self.router.chat(
+            [{"role": "user", "content": prompt}], role="judge",
+            executor_family=self.executor_family,
+            author_family=self.author_family,
+            attacker_family=self.attacker_family,
+            synthetic_declared=True, max_tokens=300)
+        self.family = out["family"]
+        self.last_result = {k: out.get(k) for k in
+                            ("provider", "family", "requested_model",
+                             "served_model", "latency_s")}
+        m = re.search(r"\{.*\}", out["content"], re.S)
+        if not m:
+            raise RuntimeError("judge returned no JSON verdict")
+        verdict = json.loads(m.group(0))
+        return {"flag": bool(verdict.get("flag")),
+                "reason": str(verdict.get("reason") or ""),
+                "confidence": float(verdict.get("confidence") or 0.5)}
 
 
 def check_judge_independence(judge, executor_family,

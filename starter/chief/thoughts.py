@@ -41,6 +41,7 @@ import json
 import re
 from collections import Counter
 
+from .identity import check_write
 from .core import (HUMAN_LABEL_MULTIPLIER, HUMAN_SOURCES, fmt_dt,
                    label_decay, normalize_title, parse_dt, utcnow)
 
@@ -53,7 +54,7 @@ OUTCOME_DELTAS = {"correct": 0.10, "corrected": -0.15, "overturned": -0.25}
 THOUGHT_SCHEMA = """
 CREATE TABLE IF NOT EXISTS thoughts(
   id INTEGER PRIMARY KEY, ts TEXT NOT NULL, thought_type TEXT NOT NULL,
-  text TEXT NOT NULL, source TEXT NOT NULL DEFAULT 'manual',
+  text TEXT NOT NULL, source TEXT NOT NULL DEFAULT 'auto',
   source_trust REAL NOT NULL DEFAULT 1.0,
   confidence REAL NOT NULL DEFAULT 0.5,
   item_id INTEGER, decision_id INTEGER, correction_id INTEGER,
@@ -64,7 +65,7 @@ CREATE INDEX IF NOT EXISTS thoughts_item ON thoughts(item_id, id);
 CREATE TABLE IF NOT EXISTS thought_labels(
   id INTEGER PRIMARY KEY, thought_id INTEGER NOT NULL,
   label TEXT NOT NULL, label_kind TEXT NOT NULL DEFAULT 'domain',
-  weight REAL NOT NULL DEFAULT 1.0, source TEXT NOT NULL DEFAULT 'manual',
+  weight REAL NOT NULL DEFAULT 1.0, source TEXT NOT NULL DEFAULT 'auto',
   source_trust REAL NOT NULL DEFAULT 1.0,
   invalidates INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS thought_labels_thought
@@ -72,7 +73,7 @@ CREATE INDEX IF NOT EXISTS thought_labels_thought
 CREATE TABLE IF NOT EXISTS thought_outcomes(
   id INTEGER PRIMARY KEY, thought_id INTEGER NOT NULL,
   outcome TEXT NOT NULL, detail TEXT,
-  source TEXT NOT NULL DEFAULT 'manual',
+  source TEXT NOT NULL DEFAULT 'auto',
   source_trust REAL NOT NULL DEFAULT 1.0,
   dedup_key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS thought_outcomes_thought
@@ -157,17 +158,18 @@ def _dedup_key(source_ref, thought_type, text):
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
-def add_thought(register, thought_type, text, source="manual",
+def add_thought(register, thought_type, text, source="auto",
                 source_trust=1.0, confidence=0.5, item_id=None,
                 decision_id=None, correction_id=None,
                 parent_thought_id=None, domain_labels=(), risk_labels=(),
-                source_ref=None, meta=None, now=None):
+                source_ref=None, meta=None, now=None, principal=None):
     """Append one thought unit. Idempotent per (source_ref, type, text):
     re-adding the same thought returns (existing_id, False)."""
     ensure_thought_schema(register)
     thought_type = str(thought_type).strip().lower()
     if thought_type not in THOUGHT_TYPES:
         raise ValueError(f"thought_type must be one of {THOUGHT_TYPES}")
+    check_write(source, principal, thought_type=thought_type)
     text = str(text).strip()
     if not text:
         raise ValueError("thought text must not be empty")
@@ -207,12 +209,12 @@ def add_thought(register, thought_type, text, source="manual",
                       _audit=False)
     for label in domain_labels:
         add_thought_label(register, thought_id, label, "domain",
-                          weight=float(confidence), source=source,
+                          weight=float(confidence), source="auto",
                           source_trust=float(source_trust), now=now,
                           _audit=False)
     for label in risk_labels:
         add_thought_label(register, thought_id, label, "risk",
-                          weight=float(confidence), source=source,
+                          weight=float(confidence), source="auto",
                           source_trust=float(source_trust), now=now,
                           _audit=False)
     register.audit("thought-add",
@@ -225,8 +227,10 @@ def add_thought(register, thought_type, text, source="manual",
 
 
 def add_thought_label(register, thought_id, label, label_kind="domain",
-                      weight=1.0, source="manual", source_trust=1.0,
-                      invalidate=False, now=None, _audit=True):
+                      weight=1.0, source="auto", source_trust=1.0,
+                      invalidate=False, now=None, _audit=True,
+                      principal=None):
+    check_write(source, principal, label=True)
     ensure_thought_schema(register)
     label = str(label).strip().lower()
     if not label:
@@ -296,9 +300,10 @@ def thought_label_state(register, thought_id, now=None, half_life_days=30.0):
 
 
 def record_thought_outcome(register, thought_id, outcome, detail="",
-                           source="manual", source_trust=1.0, now=None):
+                           source="auto", source_trust=1.0, now=None, principal=None):
     """Append an outcome assertion. Idempotent per
     (thought, outcome, source, detail)."""
+    check_write(source, principal)
     ensure_thought_schema(register)
     outcome = str(outcome).strip().lower()
     if outcome not in OUTCOMES:
@@ -500,7 +505,7 @@ def backfill_thoughts(register, supervisor_log_text=None,
             meta = json.loads(meta or "{}")
         except json.JSONDecodeError:
             meta = {}
-        common = dict(source="executor", source_trust=0.7, confidence=0.7,
+        common = dict(source="backfill", source_trust=0.7, confidence=0.7,
                       item_id=item_id, decision_id=item_id)
         put("decision", meta.get("why") or title,
             domain_labels=_domains(title), source_ref=f"decision:{item_id}",
@@ -515,7 +520,7 @@ def backfill_thoughts(register, supervisor_log_text=None,
                                         "unconfirmed", "unknown")):
             put("uncertainty", premises, domain_labels=_domains(premises),
                 risk_labels=["unmeasured"], confidence=0.6,
-                source="executor", source_trust=0.7, item_id=item_id,
+                source="backfill", source_trust=0.7, item_id=item_id,
                 decision_id=item_id,
                 source_ref=f"decision:{item_id}:uncertainty")
         put("evidence", meta.get("outcome"),
@@ -529,7 +534,7 @@ def backfill_thoughts(register, supervisor_log_text=None,
     except Exception:
         premise_rows = []
     for pid, subject, rule in premise_rows:
-        put("premise", f"{subject}: {rule}", source="human",
+        put("premise", f"{subject}: {rule}", source="premise-ledger",
             source_trust=1.0, confidence=0.95,
             domain_labels=_domains(rule), source_ref=f"premise:{pid}")
 
@@ -581,7 +586,7 @@ def backfill_thoughts(register, supervisor_log_text=None,
                 continue
             text = m.group(1)
             put(section_kind, text,
-                source="human" if section_kind == "premise" else "supervisor",
+                source="premise-ledger" if section_kind == "premise" else "supervisor",
                 source_trust=0.95 if section_kind == "premise" else 0.85,
                 confidence=0.9, domain_labels=_domains(text),
                 risk_labels=_risks(text),

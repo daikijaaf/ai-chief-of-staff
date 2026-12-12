@@ -35,7 +35,7 @@ python3 modules/examples/steal_in_10_minutes.py
 | Japanese accuracy, frozen 1M holdout | **0.494** (overall 0.916) | weakest language, binding constraint |
 | Real-chat extraction precision/recall | **unmeasured** | human gold = 11 corrections; tool above closes it |
 | Prediction calibration | **unproven** | 2/80 predictions resolved; Brier 0.2459 |
-| Tests | 184 starter + 14 module | stdlib only, CI on push |
+| Tests | 192 starter + 14 module | stdlib only, CI on push |
 | External scores | Claude 71/100 strict rubric; competing build 49; independent review 80 different rubric | [SCORECARD.md](SCORECARD.md), do not average |
 
 ### Limitations an expert should know before adopting

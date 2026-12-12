@@ -55,13 +55,13 @@ class RouterTests(unittest.TestCase):
                          "choices": [{"message": {"content": "hi"}}]}
 
         r = Router(env={"GROQ_API_KEY": "x"}, transport=transport)
-        out = r.chat(MSG)
+        out = r.chat(MSG, synthetic_declared=True)
         self.assertEqual(out["provider"], "groq")
         self.assertEqual(len(out["attempts"]), 6)
 
     def test_served_model_recorded_when_substituted(self):
         r = Router(env={}, transport=ok_transport("other-model"))
-        out = r.chat(MSG)
+        out = r.chat(MSG, synthetic_declared=True)
         self.assertEqual(out["served_model"], "other-model")
         self.assertNotEqual(out["requested_model"], out["served_model"])
 
@@ -73,7 +73,7 @@ class RouterTests(unittest.TestCase):
             return 200, {"model": "m",
                          "choices": [{"message": {"content": "hi"}}]}
 
-        out = Router(env={}, transport=transport).chat(MSG)
+        out = Router(env={}, transport=transport).chat(MSG, synthetic_declared=True)
         self.assertEqual(out["provider"], "ai-horde")
 
     def test_no_account_judge_families(self):
@@ -93,7 +93,7 @@ class RouterTests(unittest.TestCase):
 
         horde = [p for p in Router(env={}).candidates()
                  if p.name == "ai-horde"]
-        Router(providers=horde, env={}, transport=transport).chat(MSG)
+        Router(providers=horde, env={}, transport=transport).chat(MSG, synthetic_declared=True)
         self.assertEqual(seen["Authorization"], "Bearer 0000000000")
         self.assertIn("X-Title", seen)
 
